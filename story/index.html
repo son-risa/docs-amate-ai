@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Story — docs.amate.ai</title>
+<meta name="description" content="Give an AI agent a long task and some failures happen every time. What we learned from our own records, and why we built maynae and req-tools.">
+<link rel="canonical" href="https://docs.amate.ai/story/">
+<link rel="alternate" hreflang="en" href="https://docs.amate.ai/story/">
+<link rel="alternate" hreflang="ja" href="https://docs.amate.ai/ja/story/">
+<link rel="stylesheet" href="/top.css">
+</head>
+<body>
+<main>
+  <header class="hero">
+    <p class="eyebrow"><a href="/">docs.amate.ai</a> · Story <a class="lang" href="/ja/story/" hreflang="ja" lang="ja">日本語</a></p>
+    <h1>From an AI that stops to ask, to an AI that follows policies</h1>
+    <p class="lead">What we learned by reading back the records of our own AI agents, and the tools we built from it.</p>
+  </header>
+
+  <section>
+    <h2>1. The AI that stops</h2>
+    <p>We started giving AI agents tasks of dozens of steps that run for hours. Some things then happen every time. The agent finishes one step and sits there instead of going on. Someone asks a short side question, and it answers and never returns to the task. A failure that was fixed comes back on another day.</p>
+    <p>Since July 2026 we have kept a record of every run of our own AI agents and read it back. What we saw was not that the AI was not smart enough, but that <strong>the experience of the workplace was not reaching the AI</strong>.</p>
+  </section>
+
+  <section>
+    <h2>2. "Not sure" — maynae</h2>
+    <p>maynae is a Thai word meaning "not sure". We borrowed it from a teacher of the Thai forest monasteries, who used it to say: stop and look again at exactly the moment you feel certain.</p>
+    <p>maynae turns failures we have lived through into three forms and applies them to the AI.</p>
+    <div class="grid grid3">
+      <article class="card"><h3>Manners</h3><p>A procedure: in this situation, go this way. Example: before saying "there is none", write where you looked.</p></article>
+      <article class="card"><h3>Gates</h3><p>A mechanism that stops a forbidden move on the spot. Example: do not let the agent open a secret file, or ship without passing the tests.</p></article>
+      <article class="card"><h3>Bodies</h3><p>A small AI that reads with other eyes. Example: have a reader who is not the author review the work.</p></article>
+    </div>
+    <p class="actions"><a class="button primary" href="/maynae/">About maynae</a></p>
+  </section>
+
+  <section>
+    <h2>3. Policies — from an AI that stops to ask, to one that chooses by policy</h2>
+    <p>When we started keeping records (July and August 2026), in more than 7 out of 10 cases where the AI stopped and a person pushed it on with "go ahead", the AI had stopped to ask "what would you like to do?". The person's answer was usually a single phrase: "go with your recommendation" or "go ahead".</p>
+    <p>Tell an AI "ask when in doubt", and it asks even about small choices that can be undone. So we started writing down why a person chose what they chose, as a policy, and growing those policies together with the person. The AI checks the policies, chooses by itself, writes the reason in a line, and goes on. It asks only about steps that cannot be undone, money, law or secrets, and forks no policy covers yet.</p>
+    <p>After we added the manners, stopping to ask fell to 1 to 3 cases out of 10. It does not reach zero. Other ways of stopping remain too: stopping after only a report, or after announcing "next I will…". So we now have a gate count, at the end of each turn, whether the agent stopped to ask about a choice that could be undone.</p>
+  </section>
+
+  <section>
+    <h2>4. Promises — req-tools</h2>
+    <p>When upstream code or the AI model is updated, a system's requirements can break without anyone noticing. This is not the AI agent misbehaving; it is about the quality of the system that was built.</p>
+    <p>AMATE takes in <a href="https://github.com/yc-software/qm">qm</a>, an agent harness that Y Combinator publishes under the MIT license, as its upstream, and adds its own requirements on top. The upstream changes fast. Every time we take it in, we need to know whether our requirements still hold.</p>
+    <p>req-tools splits requirements into 7 lists (objects × operations × permissions, screens, settings, external systems, external objects × operations, data model, and non-functional requirements). It combines them into use-case steps and into "promises" fine-grained enough to test in code. With each promise tied to a test, every take-in shows which requirements broke.</p>
+  </section>
+
+  <section>
+    <h2>5. The layer that does not change</h2>
+    <p>AI models will keep getting better quickly. Much of today's ingenuity will not be needed by tomorrow's AI.</p>
+    <p>Yet one layer does not change: <strong>what counts as a failure in your workplace, and what must be kept</strong>. It changes with your work, not with the progress of AI. AMATE is a system for handling that layer.</p>
+    <p class="actions"><a class="button" href="/">Back to the top</a></p>
+  </section>
+</main>
+</body>
+</html>
