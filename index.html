@@ -3,50 +3,87 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>docs.amate.ai</title>
-<meta name="description" content="Documentation for AMATE and related products: the AMATE app, maynae and rust-idp.">
+<title>docs.amate.ai — Cut AI failures with your own field experience</title>
+<meta name="description" content="However smart AI becomes, your rules and your experience of failure stay yours. The entrance to the docs for AMATE, maynae, req-tools and rust-idp.">
 <link rel="canonical" href="https://docs.amate.ai/">
-<style>
-  :root { color-scheme: light dark; --fg: #1d1d1f; --muted: #5f6368; --line: #d9d9de; --bg: #ffffff; --card: #f6f6f8; }
-  @media (prefers-color-scheme: dark) { :root { --fg: #ececef; --muted: #a0a0a8; --line: #3a3a40; --bg: #161618; --card: #1f1f23; } }
-  * { box-sizing: border-box; }
-  body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; color: var(--fg); background: var(--bg); }
-  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
-  h1 { font-size: 1.6rem; margin: 0 0 4px; }
-  .lead { color: var(--muted); margin: 0 0 32px; }
-  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
-  li { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
-  h2 { font-size: 1.1rem; margin: 0 0 4px; }
-  p { margin: 0 0 8px; }
-  .ja { color: var(--muted); font-size: .95rem; }
-  a { color: inherit; }
-  .links a { margin-right: 14px; }
-</style>
+<link rel="alternate" hreflang="en" href="https://docs.amate.ai/">
+<link rel="alternate" hreflang="ja" href="https://docs.amate.ai/ja/">
+<link rel="stylesheet" href="/top.css">
 </head>
 <body>
 <main>
-  <h1>docs.amate.ai</h1>
-  <p class="lead">Documentation for AMATE and related products. ／ AMATE と関連の製品の説明です。</p>
-  <ul>
-    <li>
-      <h2>AMATE app</h2>
-      <p>Ask AMATE's AI to do the work, from your iPhone and Mac.</p>
-      <p class="ja">AMATE の AI に、iPhone と Mac から仕事を頼む窓口です。</p>
-      <p class="links"><a href="/apple/">English</a><a href="/apple/ja/">日本語</a></p>
-    </li>
-    <li>
-      <h2>maynae</h2>
-      <p>Hooks, skills and subagents that keep an AI agent from repeating failures.</p>
-      <p class="ja">AI のエージェントが同じ失敗を繰り返さないための、フック・スキル・サブエージェントです。</p>
-      <p class="links"><a href="/maynae/">English</a><a href="/maynae/ja/">日本語</a></p>
-    </li>
-    <li>
-      <h2>rust-idp</h2>
-      <p>A passkey-first OpenID Provider in Rust.</p>
-      <p class="ja">パスキーでログインする OpenID Provider です（Rust）。</p>
-      <p class="links"><a href="/idp/">English</a><a href="/idp/ja/">日本語</a></p>
-    </li>
-  </ul>
+  <header class="hero">
+    <p class="eyebrow">docs.amate.ai <a class="lang" href="/ja/" hreflang="ja" lang="ja">日本語</a></p>
+    <h1>However smart AI becomes, your rules and your experience of failure stay yours.</h1>
+    <p class="lead">Tools for handing long work to AI agents, and the docs for them.</p>
+  </header>
+
+  <section>
+    <h2>What an AI agent is</h2>
+    <p>A conversational AI answers one question at a time, and a person decides the next step. An AI agent is given only a goal. For tens of minutes to hours, it keeps deciding what to do next, which tool to use and when to stop, and asks a person only when it needs to.</p>
+  </section>
+
+  <section>
+    <h2>Failures that happen where no one is watching</h2>
+    <p>The longer the work is handed over, the more failures happen where no one is watching. There are many patterns, and smarter models do not make them go away. A few from our own records:</p>
+    <div class="grid">
+      <article class="card"><h3>Reporting</h3><p>Stating something as certain without checking. Saying "all" after seeing part of the output. Saying "none" without saying where it looked. Passing on what it heard without checking.</p></article>
+      <article class="card"><h3>Operations</h3><p>Throwing away a person's unfinished work. Putting a secret where it can be read. Pushing without checking. Shipping without review.</p></article>
+      <article class="card"><h3>How work moves</h3><p>Stopping to ask when it already has a recommendation. Announcing the next step and stopping. Not replying in the language it was asked in.</p></article>
+      <article class="card"><h3>Asking another AI</h3><p>A blind reader peeking at the answer. Saying "checked" without using a tool.</p></article>
+    </div>
+  </section>
+
+  <section>
+    <h2>maynae: catch failure patterns with manners, gates and bodies</h2>
+    <p>Failure patterns that were experienced are turned into three forms that work while the agent runs. New patterns come from the audit log.</p>
+    <div class="grid grid3">
+      <article class="card"><h3>Manners</h3><p>Procedures for what to do in a given situation. Example: before saying "none", write where you looked.</p></article>
+      <article class="card"><h3>Gates</h3><p>Checks that stop a forbidden step on the spot. Example: do not let the agent open a secret file.</p></article>
+      <article class="card"><h3>Bodies</h3><p>Small AIs that read with another pair of eyes. Example: have someone other than the author review.</p></article>
+    </div>
+    <p class="actions"><a class="button primary" href="/maynae/">About maynae</a></p>
+  </section>
+
+  <section>
+    <h2>Five kinds of grounds</h2>
+    <p>Each procedure or rule given to an AI rests on some ground. We choose which ground backs each statement, and record it. This is our own way of sorting, not an academic answer.</p>
+    <ul class="list">
+      <li><strong>Regulation</strong>: set from outside and not ours to change</li>
+      <li><strong>Norm</strong>: decided by the organisation</li>
+      <li><strong>Experience</strong>: learned by measuring</li>
+      <li><strong>Example</strong>: shown by samples, for what is hard to put in words</li>
+      <li><strong>Reference</strong>: outside knowledge with a source</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Make promises</h2>
+    <p>When upstream code or the AI model is updated, a system's requirements can quietly break. req-tools splits a system's requirements into lists and turns them into "promises" fine-grained enough to test in code, so that each update can be checked against them.</p>
+  </section>
+
+  <section>
+    <h2>Products</h2>
+    <h3 class="sub">Tools</h3>
+    <div class="grid">
+      <article class="card"><h3>maynae</h3><p>Manners, gates and bodies (hooks, skills and subagents) that keep an AI agent from repeating failures. Open source.</p><p class="links"><a href="/maynae/">English</a><a href="/maynae/ja/">日本語</a></p></article>
+      <article class="card"><h3>req-tools</h3><p>Rules and tools for writing requirement lists, including non-functional requirements. Works without maynae.</p><p class="links">Docs page in preparation</p></article>
+    </div>
+    <h3 class="sub">Services</h3>
+    <div class="grid">
+      <article class="card"><h3>AMATE</h3><p>An AI harness for business work. It is planned to ship with maynae.</p><p class="links">Docs page in preparation</p></article>
+      <article class="card"><h3>AMATE app</h3><p>Ask AMATE's AI to do the work, from your iPhone and Mac.</p><p class="links"><a href="/apple/">English</a><a href="/apple/ja/">日本語</a></p></article>
+      <article class="card"><h3>rust-idp</h3><p>A passkey-first OpenID Provider in Rust. Open source.</p><p class="links"><a href="/idp/">English</a><a href="/idp/ja/">日本語</a></p></article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Coming next</h2>
+    <ul class="list">
+      <li>A course that teaches by building a harness step by step, and an entrance page by purpose.</li>
+      <li>A page that tells our thinking as a story, published after the numbers in it are checked.</li>
+    </ul>
+  </section>
 </main>
 </body>
 </html>
