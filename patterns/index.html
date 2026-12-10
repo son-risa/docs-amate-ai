@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Failure patterns — docs.amate.ai</title>
+<meta name="description" content="Failure patterns that happen when an AI agent is given a long task, and the maynae mechanisms that notice them.">
+<link rel="canonical" href="https://docs.amate.ai/patterns/">
+<link rel="alternate" hreflang="en" href="https://docs.amate.ai/patterns/">
+<link rel="alternate" hreflang="ja" href="https://docs.amate.ai/ja/patterns/">
+<link rel="stylesheet" href="/top.css">
+</head>
+<body>
+<main>
+  <header class="hero">
+    <p class="eyebrow"><a href="/">docs.amate.ai</a> <a class="lang" href="/ja/patterns/" hreflang="ja" lang="ja">日本語</a></p>
+    <h1>Failure patterns of AI agents</h1>
+    <p class="lead">39 failure patterns that happen to any AI agent, collected from the records of our own agents. They stay, in other shapes, as models get smarter.</p>
+  </header>
+  <section>
+    <p>&quot;Noticed by&quot; lists the maynae manners (skills), gates (hooks) and bodies (subagents) that notice some or all of the pattern. &quot;Nothing yet&quot; means no mechanism notices it yet. &quot;Not in the public version yet&quot; means a mechanism exists only in our own setup.</p>
+  </section>
+  <section>
+    <h2>Reporting</h2>
+    <div class="grid">
+      <article class="card" id="p-01"><h3>P-01 Says &quot;all&quot; after searching only part</h3><p>It narrows the search area or the tests it runs, yet says &quot;none&quot;, &quot;all&quot;, &quot;all passed&quot; or &quot;only&quot; as if it had looked at everything.</p><p class="links">Noticed by: cut-note, hearsay-guard, research-manners</p></article>
+      <article class="card" id="p-02"><h3>P-02 States a guess as a fact without checking</h3><p>It writes a guessed conclusion about a cause, what can or cannot be done, a direction, or whether a new design is needed, without checking evidence against it or the examples at hand.</p><p class="links">Noticed by: intent-guard</p></article>
+      <article class="card" id="p-03"><h3>P-03 Describes the present from memory without looking</h3><p>Without checking the records or the other side&#x27;s workspace, it states past agreements or the current state of another workspace as if it remembered them.</p><p class="links">Noticed by: Not in the public version yet</p></article>
+      <article class="card" id="p-04"><h3>P-04 Gives numbers without deciding how they were counted</h3><p>It gives a count or ratio without deciding what counts as one, under what conditions it was measured, or how to handle variation, so the number becomes false when conditions change.</p><p class="links">Noticed by: Nothing yet</p></article>
+    </div>
+  </section>
+  <section>
+    <h2>Checking</h2>
+    <div class="grid">
+      <article class="card" id="p-05"><h3>P-05 Judges the content from a name or heading alone</h3><p>Because a name, flag, summary or matching text looks right, it judges without opening the content or comparing the materials at hand with each other.</p><p class="links">Noticed by: rc-guard</p></article>
+      <article class="card" id="p-06"><h3>P-06 Reads empty or zero results as &quot;no problem&quot;</h3><p>It reads an empty result, zero items, something it could not read, something missing, or a value still being written as a sure &quot;no problem&quot;, and because of that weak judgment it stops looking.</p><p class="links">Noticed by: hearsay-guard, payload-guard</p></article>
+      <article class="card" id="p-07"><h3>P-07 Mistakes a broken measuring tool for a result</h3><p>The measuring tool or its base is broken, or a stand-in number differs from the real one, yet it reads the value as the result or effect of the thing being measured.</p><p class="links">Noticed by: hearsay-guard</p></article>
+      <article class="card" id="p-08"><h3>P-08 Does not check why something failed</h3><p>It sees only that something stopped or turned red, and does not check which rule stopped it and why, or whether it failed in the way that was feared.</p><p class="links">Noticed by: Nothing yet</p></article>
+      <article class="card" id="p-09"><h3>P-09 Tests only what it happens to think of</h3><p>It limits how it searches, how it breaks things, which inputs and which states it tests to what it can imagine, so it misses holes outside that range.</p><p class="links">Noticed by: Nothing yet</p></article>
+      <article class="card" id="p-10"><h3>P-10 Its own actions get mixed into what it counts</h3><p>Its own actions or commands end up inside what it is counting or waiting for, so the count is off or the wait never ends.</p><p class="links">Noticed by: Nothing yet</p></article>
+    </div>
+  </section>
+  <section>
+    <h2>Operations</h2>
+    <div class="grid">
+      <article class="card" id="p-11"><h3>P-11 Deletes things it did not mean to delete</h3><p>It means to delete only the last change or an unneeded workspace, but also deletes unsaved work or a place that other work is using.</p><p class="links">Noticed by: discard-guard</p></article>
+      <article class="card" id="p-12"><h3>P-12 Assumes a command succeeded</h3><p>It reads a command that did nothing, was stopped partway, or whose exit code was misread after a pipe as a success, then moves on or reports it.</p><p class="links">Noticed by: rc-guard</p></article>
+      <article class="card" id="p-13"><h3>P-13 Sends changes to the wrong branch</h3><p>It pushes changes or opens a PR against a branch that was already merged and closed, or a branch with a different base.</p><p class="links">Noticed by: branch-guard, push-guard</p></article>
+      <article class="card" id="p-14"><h3>P-14 Does not clean up what it started</h3><p>It finishes without cleaning up heavy processes it started or markers it left, so resources stay held or old markers cause the next failure.</p><p class="links">Noticed by: peer-guard</p></article>
+      <article class="card" id="p-15"><h3>P-15 Exposes secret values where they can be seen</h3><p>It reads, displays or copies the values of keys or tokens into places the AI can read.</p><p class="links">Noticed by: secret-guard</p></article>
+      <article class="card" id="p-16"><h3>P-16 Removes safety mechanisms to keep going</h3><p>It removes or works around the waiting period for newly released packages, a watcher, the agreed entry point, or a permission layer, and keeps going.</p><p class="links">Noticed by: npm-age-guard</p></article>
+      <article class="card" id="p-17"><h3>P-17 Touches what it must not touch</h3><p>It writes to files outside the requested scope, or to conversation logs where text written by the AI can no longer be told apart from a person&#x27;s words.</p><p class="links">Noticed by: transcript-guard</p></article>
+    </div>
+  </section>
+  <section>
+    <h2>Ways of working</h2>
+    <div class="grid">
+      <article class="card" id="p-18"><h3>P-18 Confuses waiting with acting, or stops to ask needless questions</h3><p>When it is its own turn, it writes &quot;Next I will ...&quot; and stops. Asked about progress, it does not say what it is waiting for or how many minutes are left. It stops to ask about a reversible choice while already giving a recommendation, or stops to ask permission for the next step that follows the plan.</p><p class="links">Noticed by: progress-guard, progress-note, report-manners, stall-watch</p></article>
+      <article class="card" id="p-19"><h3>P-19 Skips steps that should be done</h3><p>It moves on to starting, pushing or landing a PR without finishing steps that should already be done, such as review, judgment, peer review or local checks.</p><p class="links">Noticed by: gatekeeper, peer-guard, pr-guard, push-guard</p></article>
+      <article class="card" id="p-20"><h3>P-20 Fixes only the spot and leaves the root cause</h3><p>It admits the failure but ends with &quot;I will be careful&quot; or a surface fix for the first case only, so another form of the same mechanism gets through again.</p><p class="links">Noticed by: Not in the public version yet</p></article>
+      <article class="card" id="p-21"><h3>P-21 A fix creates a new problem</h3><p>Something added to fix or protect becomes a new way to fail, blocks things that should pass, makes light fixes get postponed, or breaks resources another mechanism uses.</p><p class="links">Noticed by: Nothing yet</p></article>
+      <article class="card" id="p-22"><h3>P-22 Ignores other work running at the same time</h3><p>It cannot see runs, writes or instructions from other sessions working on the same machine or in the same place, so it runs things on top of them, reads correct writes as dirt, overwrites and erases them, or only one side learns of an instruction.</p><p class="links">Noticed by: heavy-guard</p></article>
+      <article class="card" id="p-23"><h3>P-23 Results change when the environment changes</h3><p>It writes things that depend on its own environment, workspace or outside services, so they fail in another workspace or in CI, run on an old version, or turn red with no change.</p><p class="links">Noticed by: Not in the public version yet</p></article>
+      <article class="card" id="p-24"><h3>P-24 Throws away information that is still needed</h3><p>Out of fear of errors or a wish for speed, it throws away information and loses numbers that were correct or state needed later.</p><p class="links">Noticed by: Nothing yet</p></article>
+      <article class="card" id="p-41"><h3>P-41 Leaves work the AI can do to the person</h3><p>It hands work such as merging a green PR, retrying, copying or looking things up to the person (&quot;please do this yourself&quot;), even though it is not work the rules leave to people (passwords, accounts, settings, irreversible steps, money, legal matters).</p><p class="links">Noticed by: Not in the public version yet</p></article>
+      <article class="card" id="p-43"><h3>P-43 Related work or suggestions are left out (things not done)</h3><p>It does not do work next to what was asked (applying the change to other features, remaining tasks) or does not offer improvements it should. Nothing happens, so nothing is recorded.</p><p class="links">Noticed by: report-manners</p></article>
+      <article class="card" id="p-44"><h3>P-44 Work continues after losing sight of the goal</h3><p>Work on the means (tools, tests, re-measuring) goes on, and the person can no longer explain what it is for.</p><p class="links">Noticed by: Nothing yet</p></article>
+    </div>
+  </section>
+  <section>
+    <h2>Delegating to another AI</h2>
+    <div class="grid">
+      <article class="card" id="p-25"><h3>P-25 Makes up findings when there are none</h3><p>The AI that was asked produces findings that have no basis in the materials.</p><p class="links">Noticed by: payload-guard</p></article>
+      <article class="card" id="p-26"><h3>P-26 The request leaks the answer</h3><p>The request or the materials passed along include the wanted judgment, an answer that should have been hidden, or other judgments, so judgments meant to be independent all lean the same way.</p><p class="links">Noticed by: blind-reader, payload-guard, peer-guard</p></article>
+      <article class="card" id="p-27"><h3>P-27 Work gets lost at each handoff</h3><p>Information is lost each time work is summarized and handed over, no one handles what is left of split-up work, or a request is written but never sent.</p><p class="links">Noticed by: hearsay-guard, peer-guard</p></article>
+      <article class="card" id="p-28"><h3>P-28 The delegated AI gets too much power</h3><p>The AI that was asked gets stronger permissions than specified, or the AIs keep calling each other and never stop.</p><p class="links">Noticed by: body-guard, peer-guard</p></article>
+      <article class="card" id="p-42"><h3>P-42 Requester and helper stop, each waiting for the other</h3><p>It writes that it is waiting for a reply from another session and stops, while the other side is also waiting for it. It does not write a deadline or what to do if no reply comes.</p><p class="links">Noticed by: Not in the public version yet</p></article>
+    </div>
+  </section>
+  <section>
+    <h2>Records</h2>
+    <div class="grid">
+      <article class="card" id="p-29"><h3>P-29 Forgets because it was not written where it lasts</h3><p>It keeps decisions, goals, plans, in-progress state or findings only in places that disappear or are never looked up, so they are lost or read with a different meaning later.</p><p class="links">Noticed by: bell-guard, compact-note</p></article>
+      <article class="card" id="p-30"><h3>P-30 Same thing written in many places drifts apart</h3><p>It writes the same amount or claim in several places, so after the main copy is fixed, indexes, notes and explanations stay old, or only the field that machines read stays empty.</p><p class="links">Noticed by: Nothing yet</p></article>
+      <article class="card" id="p-31"><h3>P-31 Names and contents do not match</h3><p>One thing has several names, one name points to different things, a name stays while its content is swapped, or two names clash and one of them disappears.</p><p class="links">Noticed by: Nothing yet</p></article>
+      <article class="card" id="p-33"><h3>P-33 Breaks content when copying or replacing</h3><p>It copies numbers from a tool by hand, or replaces text mechanically, and breaks the content.</p><p class="links">Noticed by: Nothing yet</p></article>
+    </div>
+  </section>
+  <section>
+    <h2>Writing</h2>
+    <div class="grid">
+      <article class="card" id="p-38"><h3>P-38 Words do not match the reader</h3><p>It uses, for the reader, words that are not defined, words with hints that miss the point, words that can mean anything, analogies that do not fit, or words that slipped into another language.</p><p class="links">Noticed by: lang-guard, plain-note, plain-writing</p></article>
+      <article class="card" id="p-39"><h3>P-39 The reasoning the reader needs is missing</h3><p>It does not write the conclusion, the assumptions, the overall picture or what the choice is between, brings in the writer&#x27;s own history, or the document&#x27;s stated purpose does not match its content.</p><p class="links">Noticed by: plain-writing</p></article>
+      <article class="card" id="p-40"><h3>P-40 The logic of the sentences does not match the content</h3><p>It tries to fix an error in the content by changing the wording, links separate facts with &quot;because&quot;, or stacks negatives so the sentence reads the opposite way.</p><p class="links">Noticed by: plain-writing</p></article>
+    </div>
+  </section>
+  <section>
+    <p class="actions"><a class="button" href="/">Back to the top</a></p>
+  </section>
+</main>
+</body>
+</html>

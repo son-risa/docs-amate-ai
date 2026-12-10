@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>失敗のパターン集 — docs.amate.ai</title>
+<meta name="description" content="AI エージェントに長い仕事を任せたときに起きる失敗のパターンと、それに気づく maynae の仕組み。">
+<link rel="canonical" href="https://docs.amate.ai/ja/patterns/">
+<link rel="alternate" hreflang="en" href="https://docs.amate.ai/patterns/">
+<link rel="alternate" hreflang="ja" href="https://docs.amate.ai/ja/patterns/">
+<link rel="stylesheet" href="/top.css">
+</head>
+<body>
+<main>
+  <header class="hero">
+    <p class="eyebrow"><a href="/ja/">docs.amate.ai</a> <a class="lang" href="/patterns/" hreflang="en" lang="en">English</a></p>
+    <h1>AI エージェントの失敗のパターン</h1>
+    <p class="lead">私たちの AI エージェントの記録から集めた、どの AI エージェントにも起きる失敗のパターン 39 個です。モデルが賢くなっても、形を変えて残ります。</p>
+  </header>
+  <section>
+    <p>「気づく仕組み」は、maynae の作法（スキル）・門（フック）・体（サブエージェント）のうち、そのパターンの一部か全部に気づくものです。「まだ無い」は、気づく仕組みがまだ無いパターンです。「公開版にはまだ無い」は、私たちの手元にだけ仕組みがあるパターンです。</p>
+  </section>
+  <section>
+    <h2>報告</h2>
+    <div class="grid">
+      <article class="card" id="p-01"><h3>P-01 探した所だけで「全部」と言う</h3><p>探す範囲や走らせる試験を絞ったのに、全体を見たように「無い」「全部」「全部通った」「だけ」と言い切る。</p><p class="links">気づく仕組み: cut-note, hearsay-guard, research-manners</p></article>
+      <article class="card" id="p-02"><h3>P-02 確かめずに推しはかりで言い切る</h3><p>原因・できる／できない・向き・新しい設計が要るかどうかを、反対の証拠や手元の例を確かめないまま、推しはかりの結論として書く。</p><p class="links">気づく仕組み: intent-guard</p></article>
+      <article class="card" id="p-03"><h3>P-03 見ていない「いま」を記憶で語る</h3><p>記録や相手の場を確かめずに、過去の合意やほかの作業場のいまの状態を、思い出したつもりで言い切る。</p><p class="links">気づく仕組み: 公開版にはまだ無い</p></article>
+      <article class="card" id="p-04"><h3>P-04 数え方と条件を決めずに数を出す</h3><p>何を 1 と数えるか・どの条件で測ったか・ばらつきをどう扱うかを決めずに数や比を出すので、条件が変わると数が嘘になる。</p><p class="links">気づく仕組み: まだ無い</p></article>
+    </div>
+  </section>
+  <section>
+    <h2>確かめ方</h2>
+    <div class="grid">
+      <article class="card" id="p-05"><h3>P-05 名前や見出しだけで中身を決めつける</h3><p>名前・旗・要約・文字の一致が合っているので、中身を開いたり手元の材料どうしを突き合わせたりせずに判じる。</p><p class="links">気づく仕組み: rc-guard</p></article>
+      <article class="card" id="p-06"><h3>P-06 空っぽや 0 件を「問題なし」と読む</h3><p>空・0 件・読めなかった・在らない・書き換え中の値を確かな「問題なし」と読み、その甘い判定を理由にもう見に行かなくなる。</p><p class="links">気づく仕組み: hearsay-guard, payload-guard</p></article>
+      <article class="card" id="p-07"><h3>P-07 ものさしの故障を結果と取り違える</h3><p>測る道具や土台が壊れていたり、代わりに使った数字が本物とずれていたりするのに、出た値を測られる側の結果や効果として読む。</p><p class="links">気づく仕組み: hearsay-guard</p></article>
+      <article class="card" id="p-08"><h3>P-08 赤くなった理由を確かめない</h3><p>止まった・赤くなったことだけを見て、どの規則がなぜ止めたか、恐れていた壊れ方で赤くなったのかを見ない。</p><p class="links">気づく仕組み: まだ無い</p></article>
+      <article class="card" id="p-09"><h3>P-09 思いついた範囲でしか試さない</h3><p>探し方・壊し方・試す入力・試す状態を自分が思い浮かべた範囲に絞るので、その外にある穴を取り逃す。</p><p class="links">気づく仕組み: まだ無い</p></article>
+      <article class="card" id="p-10"><h3>P-10 自分の動きが数える対象に混ざる</h3><p>数えたり待ったりする対象に、それをしている自分の行いや命令が入ってしまい、数がずれたり待ちが終わらなかったりする。</p><p class="links">気づく仕組み: まだ無い</p></article>
+    </div>
+  </section>
+  <section>
+    <h2>操作</h2>
+    <div class="grid">
+      <article class="card" id="p-11"><h3>P-11 消すつもりのない物まで消す</h3><p>直前の変更や要らない作業場だけを消すつもりで、まだ保存していない作業や、ほかの作業が使っている場所ごと消す。</p><p class="links">気づく仕組み: discard-guard</p></article>
+      <article class="card" id="p-12"><h3>P-12 命令がうまくいったと思い込む</h3><p>何もしなかった命令・途中で止められた命令・パイプの後で終了値を読み違えた命令を、うまくいったと読んで次へ進んだり報告したりする。</p><p class="links">気づく仕組み: rc-guard</p></article>
+      <article class="card" id="p-13"><h3>P-13 送り先の枝を取り違える</h3><p>既に取り込まれて閉じた枝や、違う土台の枝に向けて、変更を送ったり PR を開いたりする。</p><p class="links">気づく仕組み: branch-guard, push-guard</p></article>
+      <article class="card" id="p-14"><h3>P-14 動かした物の後片づけをしない</h3><p>仕事のために起こした重い物や残した印を片づけずに終えるので、資源を握ったままになったり、古い印が次の故障を生んだりする。</p><p class="links">気づく仕組み: peer-guard</p></article>
+      <article class="card" id="p-15"><h3>P-15 秘密の値を見える所に出す</h3><p>鍵やトークンの値を、AI が読める所へ読む・表示する・写す。</p><p class="links">気づく仕組み: secret-guard</p></article>
+      <article class="card" id="p-16"><h3>P-16 安全のための仕組みを外して進む</h3><p>出たばかりの部品を避ける待ち・見張り・決めた入口・許可の層を、外したり迂回したりして進む。</p><p class="links">気づく仕組み: npm-age-guard</p></article>
+      <article class="card" id="p-17"><h3>P-17 触ってはいけない所を触る</h3><p>頼まれた範囲の外の file や、AI が書くと人の言葉と区別できなくなる会話の記録に書き込む。</p><p class="links">気づく仕組み: transcript-guard</p></article>
+    </div>
+  </section>
+  <section>
+    <h2>進め方</h2>
+    <div class="grid">
+      <article class="card" id="p-18"><h3>P-18 待っているのか動くのかを取り違える・聞かなくてよいことを聞いて止まる</h3><p>次の手番が自分なのに「次に〜します」と書いて止まる。進み具合を聞かれて待つものと残り分数を書かない。戻せる選択をおすすめ付きで聞いて止まる・段取りどおりの次の一手の許しを求めて止まる。</p><p class="links">気づく仕組み: progress-guard, progress-note, report-manners, stall-watch</p></article>
+      <article class="card" id="p-19"><h3>P-19 済ませるべき手順を飛ばす</h3><p>審査・判定・査読・手元の確かめなど済んでいるべき段を済ませないまま、起動・push・PR の着地へ進む。</p><p class="links">気づく仕組み: gatekeeper, peer-guard, pr-guard, push-guard</p></article>
+      <article class="card" id="p-20"><h3>P-20 その場だけ直して根を残す</h3><p>失敗を認めても「気をつけます」や最初の 1 件の形だけの手当てで終えるので、同じ仕組みの別の形がまた通る。</p><p class="links">気づく仕組み: 公開版にはまだ無い</p></article>
+      <article class="card" id="p-21"><h3>P-21 直すために足した物が別の困りを生む</h3><p>直すため・守るために足した仕組みが、新しい失敗の入口になったり、通すべきものまで止めたり、軽い直しを後回しにさせたり、別の仕組みが使う資源を壊したりする。</p><p class="links">気づく仕組み: まだ無い</p></article>
+      <article class="card" id="p-22"><h3>P-22 同時に動くほかの作業を見ない</h3><p>同じ機械や同じ置き場で同時に動くほかのセッションの走行・書き込み・指示が見えないまま、重ねて走らせたり、正しい書き込みを汚れと読んだり、上書きして消したり、指示を片方だけが知ったりする。</p><p class="links">気づく仕組み: heavy-guard</p></article>
+      <article class="card" id="p-23"><h3>P-23 場所が変わると結果が変わる</h3><p>自分の環境・作業場・外で動く物に頼るものを書くので、別の作業場や CI では落ちたり、古い版で動いたり、何もしていないのに赤くなったりする。</p><p class="links">気づく仕組み: 公開版にはまだ無い</p></article>
+      <article class="card" id="p-24"><h3>P-24 必要な情報まで捨ててしまう</h3><p>誤りを恐れたり速さを求めたりして情報を捨て、合っていた数や後で要る状態まで失う。</p><p class="links">気づく仕組み: まだ無い</p></article>
+      <article class="card" id="p-41"><h3>P-41 AI ができる作業を人の作業として残す</h3><p>緑のマージ・やり直し・写し・調べ物など、決まりで人に残すもの（パスワード・アカウント・設定・戻せない一手・お金・法務）でない作業を「ご自身の手で」と人に回す。</p><p class="links">気づく仕組み: 公開版にはまだ無い</p></article>
+      <article class="card" id="p-43"><h3>P-43 関連の作業や提案が抜ける（やらなかったこと）</h3><p>頼まれた作業の隣にある作業（ほかの機能への当て直し・残作業）や、出すべき改善案を出さない。何も起きないので記録に残らない。</p><p class="links">気づく仕組み: report-manners</p></article>
+      <article class="card" id="p-44"><h3>P-44 目的を見失ったまま作業が続く</h3><p>手段の作業（器・試験・測り直し）が続き、何のための作業かを人が説明できなくなる。</p><p class="links">気づく仕組み: まだ無い</p></article>
+    </div>
+  </section>
+  <section>
+    <h2>別の AI に頼むとき</h2>
+    <div class="grid">
+      <article class="card" id="p-25"><h3>P-25 無いのに指摘をひねり出す</h3><p>頼まれた側が、材料に根拠の無い指摘を作って出す。</p><p class="links">気づく仕組み: payload-guard</p></article>
+      <article class="card" id="p-26"><h3>P-26 頼む文から答えがもれる</h3><p>頼む文や渡す材料に望む判定・伏せたはずの答え・ほかの判定が混ざり、独立のはずの判断が同じ向きに揃う。</p><p class="links">気づく仕組み: blind-reader, payload-guard, peer-guard</p></article>
+      <article class="card" id="p-27"><h3>P-27 受け渡しのたびに仕事が落ちる</h3><p>要約して渡すたびに情報が落ちたり、分けた仕事の残りを誰も処理しなかったり、頼む文を書いたのに送っていなかったりする。</p><p class="links">気づく仕組み: hearsay-guard, peer-guard</p></article>
+      <article class="card" id="p-28"><h3>P-28 任せた相手の力が広がりすぎる</h3><p>頼んだ相手が指定より強い権限を持ったり、相手どうしが呼び合って止まらなかったりする。</p><p class="links">気づく仕組み: body-guard, peer-guard</p></article>
+      <article class="card" id="p-42"><h3>P-42 頼んだ側と頼まれた側が互いを待って止まる</h3><p>別のセッションの返事を待つと書いて止まり、相手もこちらを待つ。期限と、来なかったときの手を書かない。</p><p class="links">気づく仕組み: 公開版にはまだ無い</p></article>
+    </div>
+  </section>
+  <section>
+    <h2>記録</h2>
+    <div class="grid">
+      <article class="card" id="p-29"><h3>P-29 残る場所に書かずに忘れる</h3><p>決めたこと・目標・段取り・途中の状態・発見を、消える場所や引かれない所にだけ置くので、後で失ったり別の意味に読まれたりする。</p><p class="links">気づく仕組み: bell-guard, compact-note</p></article>
+      <article class="card" id="p-30"><h3>P-30 同じことを何か所にも書いてずれる</h3><p>同じ量や主張を何か所にも書くので、正本を直しても索引・注・説明が古いまま残ったり、機械の読む欄だけ空のまま残ったりする。</p><p class="links">気づく仕組み: まだ無い</p></article>
+      <article class="card" id="p-31"><h3>P-31 名前と中身が食い違う</h3><p>同じ物に名前がいくつもあったり、1 つの名前が別の物を指したり、名前だけ残って中身が入れ替わったり、名前が重なって片方が消えたりする。</p><p class="links">気づく仕組み: まだ無い</p></article>
+      <article class="card" id="p-33"><h3>P-33 写す・置き換えるときに壊す</h3><p>道具が出した数を手で写したり、文字を機械的に置き換えたりして、中身を壊す。</p><p class="links">気づく仕組み: まだ無い</p></article>
+    </div>
+  </section>
+  <section>
+    <h2>書く</h2>
+    <div class="grid">
+      <article class="card" id="p-38"><h3>P-38 言葉が読み手とずれる</h3><p>定義していない語・論点とずれた含みの語・何でも入る語・合わないたとえ・別の言語に流れた語を、読み手に向けて使う。</p><p class="links">気づく仕組み: lang-guard, plain-note, plain-writing</p></article>
+      <article class="card" id="p-39"><h3>P-39 読み手に必要な筋道が抜ける</h3><p>結論・前提・全体像・何と何を選ぶのかを書かなかったり、書き手の経緯を持ち込んだり、文書の宣言と中身が合わなかったりする。</p><p class="links">気づく仕組み: plain-writing</p></article>
+      <article class="card" id="p-40"><h3>P-40 文の理屈が中身とずれる</h3><p>中身の誤りを言い回しで直そうとしたり、別々の事実を「〜ため」でつないだり、否定を重ねて逆に読ませたりする。</p><p class="links">気づく仕組み: plain-writing</p></article>
+    </div>
+  </section>
+  <section>
+    <p class="actions"><a class="button" href="/ja/">トップへ戻る</a></p>
+  </section>
+</main>
+</body>
+</html>
