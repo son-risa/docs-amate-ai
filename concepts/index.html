@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Concepts — docs.amate.ai</title>
+<meta name="description" content="What an AI agent is. How we sort the procedures and rules given to an AI along two axes: five kinds of grounds, and three forms (manners, gates, bodies).">
+<link rel="canonical" href="https://docs.amate.ai/concepts/">
+<link rel="alternate" hreflang="en" href="https://docs.amate.ai/concepts/">
+<link rel="alternate" hreflang="ja" href="https://docs.amate.ai/ja/concepts/">
+<link rel="stylesheet" href="/top.css">
+<style>table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--card)}.scroll{overflow-x:auto}</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <p class="eyebrow"><a href="/">docs.amate.ai</a> · Concepts <a class="lang" href="/ja/concepts/" hreflang="ja" lang="ja">日本語</a></p>
+    <h1>Concepts</h1>
+    <p class="lead">How we sort the procedures and rules we give to AI agents. This is our own way of sorting them, not an academic answer.</p>
+  </header>
+
+  <section>
+    <h2>What an AI agent is</h2>
+    <p>A conversational AI answers one question at a time, and a person decides the next step. An AI agent is given only a goal, and keeps deciding by itself what to do next, which tool to use and when to stop. It goes on for tens of minutes to hours without a person's hand, and asks a person only when it needs to.</p>
+    <div class="grid">
+      <article class="card"><h3>Conversational AI</h3><p>A person asks → the AI answers → the person decides what comes next. A person sees every turn, so a failure is noticed on the spot.</p></article>
+      <article class="card"><h3>AI agent</h3><p>A person gives a goal → the AI uses tools, looks at the results and decides the next step, dozens of times over → it reports when done. Failures happen in the steps no one is watching.</p></article>
+    </div>
+    <p>The longer the task, the more failures happen where no one is watching. So we give procedures and rules to the AI, and make them work while it runs.</p>
+  </section>
+
+  <section>
+    <h2>Two axes</h2>
+    <p>The procedures and rules given to an AI can be sorted along two axes: the <strong>kind of grounds</strong> (why do it this way), and the <strong>form that makes it work</strong> (manners, gates, bodies).</p>
+    <div class="scroll"><table>
+      <tr><th>Kind of grounds</th><th>Manners (procedures)</th><th>Gates (stopping)</th><th>Bodies (other eyes)</th></tr>
+      <tr><td><strong>Rules</strong>: set from outside, cannot be changed</td><td>Procedures that follow the law and the terms</td><td>Stop a move that breaks the terms</td><td>—</td></tr>
+      <tr><td><strong>Norms</strong>: decided by the organization</td><td>A list of policies</td><td>Stop a move against a decision</td><td>—</td></tr>
+      <tr><td><strong>Experience</strong>: learned by measuring</td><td>Procedures learned from the records</td><td>Stop failure patterns</td><td>A checker</td></tr>
+      <tr><td><strong>Examples</strong>: what is good or bad but hard to put into words, shown by samples</td><td>Samples</td><td>—</td><td>Compare with a person and choose</td></tr>
+      <tr><td><strong>References</strong>: outside knowledge with a source</td><td>Procedures with sources</td><td>—</td><td>Check the source</td></tr>
+    </table></div>
+    <p>Above these five kinds there is a <strong>layer of choosing</strong>: choosing which grounds each written rule rests on, and keeping a record of that choice. When the grounds are known, a new AI version tells us which procedures are no longer needed and which must stay. Rules and norms stay however smart the AI becomes; some procedures built from experience stop being needed.</p>
+    <p class="actions"><a class="button primary" href="/patterns/">Failure patterns</a> <a class="button" href="/maynae/">About maynae</a></p>
+  </section>
+
+  <section>
+    <h2>Next: a way of solving (cover, judge, compress)</h2>
+    <p>For a hard problem that can be reduced to a finite number of cases (the four color theorem is an earlier example), the AI works through the cases one by one (cover), a machine such as a proof assistant judges whether each is right (judge), and the overlaps are cut into a form a person can read (compress).</p>
+    <p>It applies maynae's idea, "free only up to the candidates; the machine judges", to the work of discovery. We have not yet solved an example ourselves, so this page gives only the shape.</p>
+    <p class="actions"><a class="button" href="/">Back to the top</a></p>
+  </section>
+</main>
+</body>
+</html>

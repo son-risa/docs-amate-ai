@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>考え方 — docs.amate.ai</title>
+<meta name="description" content="AI エージェントとは何か。AI に渡す手順や決めごとを、根拠の 5 種と、作法・門・体の 3 つの形の 2 つの軸で整理します。">
+<link rel="canonical" href="https://docs.amate.ai/ja/concepts/">
+<link rel="alternate" hreflang="en" href="https://docs.amate.ai/concepts/">
+<link rel="alternate" hreflang="ja" href="https://docs.amate.ai/ja/concepts/">
+<link rel="stylesheet" href="/top.css">
+<style>table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--card)}.scroll{overflow-x:auto}</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <p class="eyebrow"><a href="/ja/">docs.amate.ai</a> · 考え方 <a class="lang" href="/concepts/" hreflang="en" lang="en">English</a></p>
+    <h1>考え方</h1>
+    <p class="lead">AI エージェントに渡す手順や決めごとを、どう整理しているか。私たちの整理であって、学術の正解ではありません。</p>
+  </header>
+
+  <section>
+    <h2>AI エージェントとは</h2>
+    <p>従来の対話型の AI は一問一答で、次の一手は人が決めていました。AI エージェントは、目的だけを渡すと、次に何をするか・どの道具を使うか・いつ止めるかを自分で決め続けます。数十分から数時間、人の手を借りずに進み、必要なときだけ人に聞きます。</p>
+    <div class="grid">
+      <article class="card"><h3>対話型の AI</h3><p>人が聞く → AI が答える → 人が次を決める。1 回ごとに人が見ているので、失敗はその場で気づけます。</p></article>
+      <article class="card"><h3>AI エージェント</h3><p>人が目的を渡す → AI が道具を使い、結果を見て、次を決める、を何十回もくり返す → 終わったら報告する。人が見ていない間の一手一手で、失敗が起きます。</p></article>
+    </div>
+    <p>任せる時間が長いほど、人が見ていない所での失敗が増えます。そこで、手順や決めごとを AI に渡し、走っている間に効かせます。</p>
+  </section>
+
+  <section>
+    <h2>2 つの軸</h2>
+    <p>AI に渡す手順や決めごとは、2 つの軸で整理できます。1 つは<strong>根拠の種類</strong>（なぜそうするのか）、もう 1 つは<strong>効かせる形</strong>（作法・門・体）です。</p>
+    <div class="scroll"><table>
+      <tr><th>根拠の種類</th><th>作法（手順）</th><th>門（止める）</th><th>体（別の目）</th></tr>
+      <tr><td><strong>規則</strong>: 外が定めて、変えられないもの</td><td>法・規約に沿う手順</td><td>規約違反の操作を止める</td><td>—</td></tr>
+      <tr><td><strong>規範</strong>: 組織が決めたもの</td><td>方針の一覧</td><td>決めに反する一手を止める</td><td>—</td></tr>
+      <tr><td><strong>経験</strong>: 測って分かったもの</td><td>記録から学んだ手順</td><td>失敗のパターンを止める</td><td>確かめ役</td></tr>
+      <tr><td><strong>例示</strong>: 言葉にしにくい良し悪しを、見本で示すもの</td><td>見本</td><td>—</td><td>人と見比べて選ぶ</td></tr>
+      <tr><td><strong>参照</strong>: 出典つきの外の知見</td><td>出典つきの手順</td><td>—</td><td>出典を確かめる</td></tr>
+    </table></div>
+    <p>この 5 種の上に、<strong>選ぶ層</strong>があります。どの記述にどの根拠を当てるかを選び、その選び方を記録しておく層です。根拠が分かっていれば、AI の版が上がったときに、どの手順が要らなくなり、どれが残るべきかを判断できます。規則と規範は AI が賢くなっても残り、経験から作った手順の一部は要らなくなります。</p>
+    <p class="actions"><a class="button primary" href="/ja/patterns/">失敗のパターン集</a> <a class="button" href="/maynae/ja/">maynae の説明</a></p>
+  </section>
+
+  <section>
+    <h2>これから: 解き方の型（網羅・判定・圧縮）</h2>
+    <p>有限個の場合分けに落とせる難問（四色定理などの先例があります）では、AI が場合を片端から解き（網羅）、証明支援系などの機械が正しさを判じ（判定）、重複を削って人が読める形にまとめます（圧縮）。</p>
+    <p>「自由なのは候補まで、判定は機械」という maynae の考え方を、発見の仕事に当てた形です。まだ私たちが自分で解いた実例は無いので、ここでは型だけを書きます。</p>
+    <p class="actions"><a class="button" href="/ja/">トップへ戻る</a></p>
+  </section>
+</main>
+</body>
+</html>
