@@ -14,3 +14,7 @@ The failure patterns pages (`patterns/`, `ja/patterns/`) and every `<!--gen:NAME
 ## Checks
 
 `python3 tools/check.py` (also in CI) checks what needs no judgment: every page has its English or Japanese pair, the pair has the same card ids, links inside the site point at pages in this repo, and every page has the head it needs (lang, title, description, canonical, hreflang).
+
+## Page templates
+
+`data/page-types.json` holds the template of each kind of page (top, story, concepts, list): its parts in order, whether each part is required and why, and the pages it must link to. Each `<section>` carries `data-part="NAME"`. A new page must be added to one kind, or `tools/check.py` fails.

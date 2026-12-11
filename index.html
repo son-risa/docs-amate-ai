@@ -18,13 +18,13 @@
     <p class="lead">Tools for handing long work to AI agents, and the docs for them.</p>
   </header>
 
-  <section>
+  <section data-part="agent">
     <h2>What an AI agent is</h2>
     <p>A conversational AI answers one question at a time, and a person decides the next step. An AI agent is given only a goal. For tens of minutes to hours, it keeps deciding what to do next, which tool to use and when to stop, and asks a person only when it needs to.</p>
     <figure class="figure"><img src="/img/ai-agent-en.png" alt="Diagram comparing a chat LLM and an AI agent. Left: a person sends a request and the chat LLM returns a response. Right: a person gives a goal, to move a store's online shop to a new platform by the March sale; the AI agent keeps reasoning and deciding, uses tools on the online shop, asks only what it needs and reports back." width="2000" height="800" loading="lazy"></figure>
   </section>
 
-  <section>
+  <section data-part="patterns">
     <h2>Failures that happen where no one is watching</h2>
     <p>The longer the work is handed over, the more failures happen where no one is watching. There are many patterns, and smarter models do not make them go away. Here they are by group, from our own records:</p>
     <!--gen:pattern-groups--><div class="grid">
@@ -39,7 +39,7 @@
     <p class="actions"><a class="button primary" href="/patterns/">All failure patterns (<!--gen:patterns-count-->39<!--/gen-->)</a></p>
   </section>
 
-  <section>
+  <section data-part="maynae">
     <h2>maynae: catch failure patterns with manners, gates and bodies</h2>
     <p>Failure patterns that were experienced are turned into three forms that work while the agent runs. New patterns come from the audit log.</p>
     <div class="grid grid3">
@@ -50,7 +50,7 @@
     <p class="actions"><a class="button primary" href="/maynae/">About maynae</a></p>
   </section>
 
-  <section>
+  <section data-part="grounds">
     <h2>Five kinds of grounds</h2>
     <p>Each procedure or rule given to an AI rests on some ground. We choose which ground backs each statement, and record it. This is our own way of sorting, not an academic answer.</p>
     <ul class="list">
@@ -63,12 +63,12 @@
     <p class="actions"><a class="button" href="/concepts/">Concepts (two axes)</a></p>
   </section>
 
-  <section>
+  <section data-part="promises">
     <h2>Make promises</h2>
     <p>When upstream code or the AI model is updated, a system's requirements can quietly break. req-tools splits a system's requirements into lists and turns them into "promises" fine-grained enough to test in code, so that each update can be checked against them.</p>
   </section>
 
-  <section>
+  <section data-part="products">
     <h2>Products</h2>
     <h3 class="sub">Tools</h3>
     <div class="grid">
@@ -83,7 +83,7 @@
     </div>
   </section>
 
-  <section>
+  <section data-part="next">
     <h2>Coming next</h2>
     <ul class="list">
       <li>A course that teaches by building a harness step by step, and an entrance page by purpose.</li>

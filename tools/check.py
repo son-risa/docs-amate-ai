@@ -5,10 +5,13 @@
   2. A page and its pair have the same card ids (id="...") in the same order.
   4. Every page (404.html excepted) has the head every page needs: <html lang> that matches its folder, a <title>, a
      meta description, a canonical link to its own URL, and hreflang links to both the English and the Japanese page.
+  5. Every page (404.html excepted) belongs to one kind in data/page-types.json and follows its template: each <section>
+     has a data-part the kind defines, in the kind's order; required parts are there; only "repeat" parts appear more than
+     once; and the page links to the pages the kind lists (the Japanese page to the ja/ ones).
   3. Every link inside the site (href="/...") points at a page or file in this repo. Paths the router sends to other
      products (/idp/, /apple/, /maynae/) are skipped: they are not in this repo.
 """
-import re, sys
+import json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -71,6 +74,40 @@ def main() -> int:
         for k, v in want.items():
             if v not in s:
                 bad.append(f"head without {k}: {p}")
+    kinds = json.loads((ROOT / "data/page-types.json").read_text())["types"]
+    owner = {}
+    for kn, k in kinds.items():
+        for p in k["pages"]:
+            owner[p] = kn
+            owner["ja/" + p] = kn
+    for p in ps:
+        if p in SKIP:
+            continue
+        if p not in owner:
+            bad.append(f"page of no kind (add it to data/page-types.json): {p}")
+            continue
+        k = kinds[owner[p]]
+        s = (ROOT / p).read_text()
+        sections = re.findall(r"<section([^>]*)>", s)
+        got = [re.search(r'data-part="([^"]+)"', a).group(1) if "data-part=" in a else "" for a in sections]
+        order = [x["name"] for x in k["parts"]]
+        for g in got:
+            if g not in order:
+                bad.append(f"part not in the template of {owner[p]}: {p} {g or '(no data-part)'}")
+        idx = [order.index(g) for g in got if g in order]
+        if idx != sorted(idx):
+            bad.append(f"parts out of order: {p} {got}")
+        for x in k["parts"]:
+            n = got.count(x["name"])
+            if x["required"] and n == 0:
+                bad.append(f"required part missing: {p} {x['name']}")
+            if n > 1 and not x.get("repeat"):
+                bad.append(f"part repeated: {p} {x['name']}")
+        base = "/ja/" if p.startswith("ja/") else "/"
+        hrefs = set(re.findall(r'href="([^"#]*)', s))
+        for l in k["links"]:
+            if base + l not in hrefs:
+                bad.append(f"missing link: {p} -> {base + l}")
     for b_ in bad:
         print(b_)
     print(f"{len(ps)} pages, {len(bad)} problems")

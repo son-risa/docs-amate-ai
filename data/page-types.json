@@ -1,0 +1,43 @@
+{
+ "_about": "The template of each kind of page: its parts in order, whether each part is required, and the links it must have to other pages. Each <section> carries data-part=\"NAME\". tools/check.py checks every page against this file. A part may repeat when it has \"repeat\": true.",
+ "types": {
+  "top": {
+   "pages": ["index.html"],
+   "parts": [
+    {"name": "agent", "required": true, "why": "Readers need to know what an AI agent is before the failures make sense."},
+    {"name": "patterns", "required": true, "why": "The main message: failures happen where no one is watching."},
+    {"name": "maynae", "required": true, "why": "The answer to the failures; every product page hangs from it."},
+    {"name": "grounds", "required": false, "why": "A short pointer to the concepts page; the concepts page holds the full idea."},
+    {"name": "promises", "required": false, "why": "A short pointer to req-tools; may be left out while req-tools has no public page."},
+    {"name": "products", "required": true, "why": "The only way from the top to each product's documentation."},
+    {"name": "next", "required": false, "why": "Plans change; the section may be empty for a while."}
+   ],
+   "links": ["patterns/", "concepts/", "story/"]
+  },
+  "story": {
+   "pages": ["story/index.html"],
+   "parts": [
+    {"name": "chapter", "required": true, "repeat": true, "why": "The story is told in chapters, in order."}
+   ],
+   "links": [""]
+  },
+  "concepts": {
+   "pages": ["concepts/index.html"],
+   "parts": [
+    {"name": "agent", "required": true, "why": "The concepts start from what an AI agent is."},
+    {"name": "axes", "required": true, "why": "The two axes (kinds of grounds and forms) are the core of the page."},
+    {"name": "next", "required": false, "why": "Ideas not yet tried by us; may be left out."}
+   ],
+   "links": ["patterns/", ""]
+  },
+  "list": {
+   "pages": ["patterns/index.html"],
+   "parts": [
+    {"name": "intro", "required": true, "why": "Says what the list is and how to read the column of mechanisms."},
+    {"name": "group", "required": true, "repeat": true, "why": "One section per group, built from data/patterns.json."},
+    {"name": "back", "required": true, "why": "A long list needs a way back to the top at its end."}
+   ],
+   "links": [""]
+  }
+ }
+}

@@ -47,18 +47,18 @@ def patterns_page(lang: str) -> str:
     <h1>{E(t['h1'])}</h1>
     <p class="lead">{E(t['lead'].format(n=len(PATS)))}</p>
   </header>
-  <section>
+  <section data-part="intro">
     <p>{E(t['note'])}</p>
   </section>"""]
     for g in GROUPS:
-        o.append(f"  <section>\n    <h2>{E(g[lang])}</h2>\n    <div class=\"grid\">")
+        o.append(f"  <section data-part=\"group\">\n    <h2>{E(g[lang])}</h2>\n    <div class=\"grid\">")
         for p in PATS:
             if p["group"] != g["ja"]:
                 continue
             m = ", ".join(p["noticed_by"]) if p["noticed_by"] else (t["priv"] if p["private_only"] else t["none"])
             o.append(f'      <article class="card" id="{p["id"].lower()}"><h3>{E(p["id"])} {E(p["name"][lang])}</h3><p>{E(p["what"][lang])}</p><p class="links">{E(t["mech"])}: {E(m)}</p></article>')
         o.append("    </div>\n  </section>")
-    o.append(f"""  <section>
+    o.append(f"""  <section data-part="back">
     <p class="actions"><a class="button" href="{t['top']}">{E(t['toplabel'])}</a></p>
   </section>
 </main>

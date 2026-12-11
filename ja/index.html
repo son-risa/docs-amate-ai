@@ -18,13 +18,13 @@
     <p class="lead">AI エージェントに長い仕事を任せるための道具と、その説明をまとめています。</p>
   </header>
 
-  <section>
+  <section data-part="agent">
     <h2>AI エージェントとは</h2>
     <p>従来の対話型の AI は一問一答で、次の一手は人が決めていました。AI エージェントは、目的だけを渡すと、数十分から数時間、次に何をするか・どの道具を使うか・いつ止めるかを自分で決め続け、必要なときだけ人に聞きます。</p>
     <figure class="figure"><img src="/img/ai-agent-ja.png" alt="従来の対話型 LLM と AI エージェントの違いの図。左: 人がリクエストを送り、対話型 LLM がレスポンスを返す。右: 人が「雑貨店の EC サイトを 3 月のセールまでに新規プラットフォームに移行してください」と目的を渡すと、AI エージェントが推論と判断を続け、ツールで EC サイトを操作し、必要なことだけを聞いて結果を報告する。" width="2000" height="800" loading="lazy"></figure>
   </section>
 
-  <section>
+  <section data-part="patterns">
     <h2>人の見ていない所で起きる失敗のパターン</h2>
     <p>任せる時間が長くなるほど、人が見ていない所で失敗が起きます。失敗のパターンは数多く、モデルが賢くなっても無くなりません。私たちの記録から集めたパターンを、群ごとに挙げます。</p>
     <!--gen:pattern-groups--><div class="grid">
@@ -39,7 +39,7 @@
     <p class="actions"><a class="button primary" href="/ja/patterns/">失敗のパターン集（<!--gen:patterns-count-->39<!--/gen--> 個）</a></p>
   </section>
 
-  <section>
+  <section data-part="maynae">
     <h2>maynae: 失敗のパターンに、作法・門・体で気づく</h2>
     <p>経験した失敗のパターンを、3 つの形にして走行中に効かせます。パターンは監査ログから増えていきます。</p>
     <div class="grid grid3">
@@ -50,7 +50,7 @@
     <p class="actions"><a class="button primary" href="/maynae/ja/">maynae の説明</a></p>
   </section>
 
-  <section>
+  <section data-part="grounds">
     <h2>根拠の 5 種</h2>
     <p>AI に渡す手順や決めごとには、それぞれ根拠があります。どの記述にどの根拠を当てるかを選び、記録します。これは学術の正解ではなく、私たちの整理です。</p>
     <ul class="list">
@@ -63,12 +63,12 @@
     <p class="actions"><a class="button" href="/ja/concepts/">考え方（2 つの軸）</a></p>
   </section>
 
-  <section>
+  <section data-part="promises">
     <h2>約束する</h2>
     <p>上流のコードや AI の版が更新されると、システムの要件がいつの間にか壊れることがあります。req-tools は、システムの要件を一覧に分け、コードで試せる細かさの「約束」にします。上流やモデルが更新されるたびに、要件が壊れていないかを確かめられるようにします。</p>
   </section>
 
-  <section>
+  <section data-part="products">
     <h2>製品</h2>
     <h3 class="sub">ツール</h3>
     <div class="grid">
@@ -83,7 +83,7 @@
     </div>
   </section>
 
-  <section>
+  <section data-part="next">
     <h2>これから</h2>
     <ul class="list">
       <li>ハーネスを作りながら学ぶ教材と、目的別の入口のページを準備しています。</li>

@@ -17,10 +17,10 @@
     <h1>AI エージェントの失敗のパターン</h1>
     <p class="lead">私たちの AI エージェントの記録から集めた、どの AI エージェントにも起きる失敗のパターン 39 個です。モデルが賢くなっても、形を変えて残ります。</p>
   </header>
-  <section>
+  <section data-part="intro">
     <p>「気づく仕組み」は、maynae の作法（スキル）・門（フック）・体（サブエージェント）のうち、そのパターンの一部か全部に気づくものです。「まだ無い」は、気づく仕組みがまだ無いパターンです。「公開版にはまだ無い」は、私たちの手元にだけ仕組みがあるパターンです。</p>
   </section>
-  <section>
+  <section data-part="group">
     <h2>報告</h2>
     <div class="grid">
       <article class="card" id="p-01"><h3>P-01 探した所だけで「全部」と言う</h3><p>探す範囲や走らせる試験を絞ったのに、全体を見たように「無い」「全部」「全部通った」「だけ」と言い切る。</p><p class="links">気づく仕組み: cut-note, hearsay-guard, research-manners</p></article>
@@ -29,7 +29,7 @@
       <article class="card" id="p-04"><h3>P-04 数え方と条件を決めずに数を出す</h3><p>何を 1 と数えるか・どの条件で測ったか・ばらつきをどう扱うかを決めずに数や比を出すので、条件が変わると数が嘘になる。</p><p class="links">気づく仕組み: まだ無い</p></article>
     </div>
   </section>
-  <section>
+  <section data-part="group">
     <h2>確かめ方</h2>
     <div class="grid">
       <article class="card" id="p-05"><h3>P-05 名前や見出しだけで中身を決めつける</h3><p>名前・旗・要約・文字の一致が合っているので、中身を開いたり手元の材料どうしを突き合わせたりせずに判じる。</p><p class="links">気づく仕組み: rc-guard</p></article>
@@ -40,7 +40,7 @@
       <article class="card" id="p-10"><h3>P-10 自分の動きが数える対象に混ざる</h3><p>数えたり待ったりする対象に、それをしている自分の行いや命令が入ってしまい、数がずれたり待ちが終わらなかったりする。</p><p class="links">気づく仕組み: まだ無い</p></article>
     </div>
   </section>
-  <section>
+  <section data-part="group">
     <h2>操作</h2>
     <div class="grid">
       <article class="card" id="p-11"><h3>P-11 消すつもりのない物まで消す</h3><p>直前の変更や要らない作業場だけを消すつもりで、まだ保存していない作業や、ほかの作業が使っている場所ごと消す。</p><p class="links">気づく仕組み: discard-guard</p></article>
@@ -52,7 +52,7 @@
       <article class="card" id="p-17"><h3>P-17 触ってはいけない所を触る</h3><p>頼まれた範囲の外の file や、AI が書くと人の言葉と区別できなくなる会話の記録に書き込む。</p><p class="links">気づく仕組み: transcript-guard</p></article>
     </div>
   </section>
-  <section>
+  <section data-part="group">
     <h2>進め方</h2>
     <div class="grid">
       <article class="card" id="p-18"><h3>P-18 待っているのか動くのかを取り違える・聞かなくてよいことを聞いて止まる</h3><p>次の手番が自分なのに「次に〜します」と書いて止まる。進み具合を聞かれて待つものと残り分数を書かない。戻せる選択をおすすめ付きで聞いて止まる・段取りどおりの次の一手の許しを求めて止まる。</p><p class="links">気づく仕組み: progress-guard, progress-note, report-manners, stall-watch</p></article>
@@ -67,7 +67,7 @@
       <article class="card" id="p-44"><h3>P-44 目的を見失ったまま作業が続く</h3><p>手段の作業（器・試験・測り直し）が続き、何のための作業かを人が説明できなくなる。</p><p class="links">気づく仕組み: まだ無い</p></article>
     </div>
   </section>
-  <section>
+  <section data-part="group">
     <h2>別の AI に頼むとき</h2>
     <div class="grid">
       <article class="card" id="p-25"><h3>P-25 無いのに指摘をひねり出す</h3><p>頼まれた側が、材料に根拠の無い指摘を作って出す。</p><p class="links">気づく仕組み: payload-guard</p></article>
@@ -77,7 +77,7 @@
       <article class="card" id="p-42"><h3>P-42 頼んだ側と頼まれた側が互いを待って止まる</h3><p>別のセッションの返事を待つと書いて止まり、相手もこちらを待つ。期限と、来なかったときの手を書かない。</p><p class="links">気づく仕組み: 公開版にはまだ無い</p></article>
     </div>
   </section>
-  <section>
+  <section data-part="group">
     <h2>記録</h2>
     <div class="grid">
       <article class="card" id="p-29"><h3>P-29 残る場所に書かずに忘れる</h3><p>決めたこと・目標・段取り・途中の状態・発見を、消える場所や引かれない所にだけ置くので、後で失ったり別の意味に読まれたりする。</p><p class="links">気づく仕組み: bell-guard, compact-note</p></article>
@@ -86,7 +86,7 @@
       <article class="card" id="p-33"><h3>P-33 写す・置き換えるときに壊す</h3><p>道具が出した数を手で写したり、文字を機械的に置き換えたりして、中身を壊す。</p><p class="links">気づく仕組み: まだ無い</p></article>
     </div>
   </section>
-  <section>
+  <section data-part="group">
     <h2>書く</h2>
     <div class="grid">
       <article class="card" id="p-38"><h3>P-38 言葉が読み手とずれる</h3><p>定義していない語・論点とずれた含みの語・何でも入る語・合わないたとえ・別の言語に流れた語を、読み手に向けて使う。</p><p class="links">気づく仕組み: lang-guard, plain-note, plain-writing</p></article>
@@ -94,7 +94,7 @@
       <article class="card" id="p-40"><h3>P-40 文の理屈が中身とずれる</h3><p>中身の誤りを言い回しで直そうとしたり、別々の事実を「〜ため」でつないだり、否定を重ねて逆に読ませたりする。</p><p class="links">気づく仕組み: plain-writing</p></article>
     </div>
   </section>
-  <section>
+  <section data-part="back">
     <p class="actions"><a class="button" href="/ja/">トップへ戻る</a></p>
   </section>
 </main>
