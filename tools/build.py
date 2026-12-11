@@ -76,8 +76,24 @@ def fill(text: str, values: dict) -> str:
     return re.sub(r"<!--gen:([a-z-]+)-->.*?<!--/gen-->", one, text, flags=re.S)
 
 
+def group_cards(lang: str) -> str:
+    """One card per group: its name and count, then the first three patterns linked to the patterns page."""
+    t = T[lang]
+    more = {"ja": "ほか {n} 個", "en": "and {n} more"}[lang]
+    o = ['<div class="grid">']
+    for g in GROUPS:
+        ps = [p for p in PATS if p["group"] == g["ja"]]
+        links = [f'<a href="{t["path"]}#{p["id"].lower()}">{E(p["name"][lang])}</a>' for p in ps[:3]]
+        rest = more.format(n=len(ps) - 3) if len(ps) > 3 else ""
+        if lang == "ja":
+            o.append(f'      <article class="card"><h3>{E(g[lang])}（{len(ps)}）</h3><p>{"。".join(links)}。{rest}</p></article>')
+        else:
+            o.append(f'      <article class="card"><h3>{E(g[lang])} ({len(ps)})</h3><p>{". ".join(links)}.{" " + rest if rest else ""}</p></article>')
+    o.append("    </div>")
+    return "\n".join(o)
+
+
 def outputs() -> dict:
-    vals = {"patterns-count": str(len(PATS))}
     out = {"patterns/index.html": patterns_page("en"), "ja/patterns/index.html": patterns_page("ja")}
     for f in sorted(ROOT.glob("**/*.html")):
         rel = str(f.relative_to(ROOT))
@@ -85,7 +101,8 @@ def outputs() -> dict:
             continue
         s = f.read_text()
         if "<!--gen:" in s:
-            out[rel] = fill(s, vals)
+            lang = "ja" if rel.startswith("ja/") else "en"
+            out[rel] = fill(s, {"patterns-count": str(len(PATS)), "pattern-groups": group_cards(lang)})
     return out
 
 
