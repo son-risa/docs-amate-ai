@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""Checks that need no judgment, run in CI.
+
+  1. Every English page has a Japanese page at ja/<same path>, and the other way round (404.html excepted).
+  2. A page and its pair have the same card ids (id="...") in the same order.
+  4. Every page (404.html excepted) has the head every page needs: <html lang> that matches its folder, a <title>, a
+     meta description, a canonical link to its own URL, and hreflang links to both the English and the Japanese page.
+  3. Every link inside the site (href="/...") points at a page or file in this repo. Paths the router sends to other
+     products (/idp/, /apple/, /maynae/) are skipped: they are not in this repo.
+"""
+import re, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OTHER = ("/idp/", "/apple/", "/maynae/")
+SKIP = {"404.html"}
+
+
+def pages() -> list:
+    return sorted(str(p.relative_to(ROOT)) for p in ROOT.glob("**/*.html") if not any(x.startswith(".") for x in p.parts))
+
+
+def exists(href: str) -> bool:
+    path = href.split("#", 1)[0].split("?", 1)[0]
+    if not path or path == "/":
+        return (ROOT / "index.html").exists()
+    f = ROOT / path.lstrip("/")
+    return (f / "index.html").exists() if path.endswith("/") else f.exists()
+
+
+def main() -> int:
+    bad = []
+    ps = pages()
+    en = [p for p in ps if not p.startswith("ja/") and p not in SKIP]
+    ja = [p for p in ps if p.startswith("ja/")]
+    for p in en:
+        if "ja/" + p not in ps:
+            bad.append(f"no Japanese pair: {p}")
+    for p in ja:
+        if p[3:] not in ps:
+            bad.append(f"no English pair: {p}")
+    for p in en:
+        q = "ja/" + p
+        if q in ps:
+            a = re.findall(r'<article[^>]* id="([^"]+)"', (ROOT / p).read_text())
+            b = re.findall(r'<article[^>]* id="([^"]+)"', (ROOT / q).read_text())
+            if a != b:
+                bad.append(f"card ids differ: {p} {len(a)} / {q} {len(b)}")
+    for p in ps:
+        for href in re.findall(r'href="(/[^"]*)"', (ROOT / p).read_text()):
+            if href.startswith(OTHER) or href.startswith("//"):
+                continue
+            if not exists(href):
+                bad.append(f"broken link in {p}: {href}")
+    for p in ps:
+        if p in SKIP:
+            continue
+        s = (ROOT / p).read_text()
+        url = "https://docs.amate.ai/" + p.removesuffix("index.html")
+        enp = p[3:] if p.startswith("ja/") else p
+        en_url = "https://docs.amate.ai/" + enp.removesuffix("index.html")
+        ja_url = "https://docs.amate.ai/ja/" + enp.removesuffix("index.html")
+        want = {
+            "lang": f'<html lang="{"ja" if p.startswith("ja/") else "en"}"',
+            "title": "<title>",
+            "description": '<meta name="description" content="',
+            "canonical": f'<link rel="canonical" href="{url}">',
+            "hreflang en": f'<link rel="alternate" hreflang="en" href="{en_url}">',
+            "hreflang ja": f'<link rel="alternate" hreflang="ja" href="{ja_url}">',
+        }
+        for k, v in want.items():
+            if v not in s:
+                bad.append(f"head without {k}: {p}")
+    for b_ in bad:
+        print(b_)
+    print(f"{len(ps)} pages, {len(bad)} problems")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

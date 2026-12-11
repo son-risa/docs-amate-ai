@@ -10,3 +10,7 @@ The top page of https://docs.amate.ai/ .
 ## Generated parts
 
 The failure patterns pages (`patterns/`, `ja/patterns/`) and every `<!--gen:NAME-->…<!--/gen-->` span (for example the pattern count on the top pages) are built from `data/patterns.json`. Edit the data, then run `python3 tools/build.py`. CI runs `python3 tools/build.py --check` and fails if a generated file is out of date.
+
+## Checks
+
+`python3 tools/check.py` (also in CI) checks what needs no judgment: every page has its English or Japanese pair, the pair has the same card ids, links inside the site point at pages in this repo, and every page has the head it needs (lang, title, description, canonical, hreflang).
