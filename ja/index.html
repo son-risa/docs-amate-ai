@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>docs.amate.ai — AI の失敗を、現場の経験で減らす</title>
-<meta name="description" content="AI がどれだけ賢くなっても、現場の決めごとと失敗の経験は、あなたのものです。AMATE・maynae・req-tools・rust-idp の説明の入口です。">
+<title>docs.amate.ai — 何を守ると決め、それが今も守られていると言えるか</title>
+<meta name="description" content="AI の賢さは皆に同じものが配られます。現場で何が失敗で何を守るかは、自分たちで形にし、証拠で確かめ続けるしかありません。AMATE・maynae・vicara・req-tools・rust-idp の説明の入口です。">
 <link rel="canonical" href="https://docs.amate.ai/ja/">
 <link rel="alternate" hreflang="en" href="https://docs.amate.ai/">
 <link rel="alternate" hreflang="ja" href="https://docs.amate.ai/ja/">
@@ -14,80 +14,83 @@
 <main>
   <header class="hero">
     <p class="eyebrow">docs.amate.ai <a class="lang" href="/" hreflang="en" lang="en">English</a></p>
-    <h1>AI がどれだけ賢くなっても、現場の決めごとと失敗の経験は、あなたのものです。</h1>
-    <p class="lead">AI エージェントに長い仕事を任せるための道具と、その説明をまとめています。</p>
+    <h1>AI の賢さは、皆に同じものが配られます。</h1>
+    <p class="lead">現場で何が失敗で、何を守るか。それは自分たちで形にし、効いているかを証拠で確かめ続けるしかありません。このサイトは、そのための考え方と道具の入口です。</p>
   </header>
 
   <section data-part="agent">
-    <h2>AI エージェントとは</h2>
-    <p>従来の対話型の AI は一問一答で、次の一手は人が決めていました。AI エージェントは、目的だけを渡すと、数十分から数時間、次に何をするか・どの道具を使うか・いつ止めるかを自分で決め続け、必要なときだけ人に聞きます。</p>
+    <h2>任せる時間が延びた</h2>
+    <p>従来の対話型の AI は一問一答で、次の一手は人が決めていました。AI エージェントは、目的だけを渡すと、数十分から数時間、次に何をするか・どの道具を使うか・いつ止めるかを自分で決め続けます。1 人の手元の助手から、チームの部屋に入る同僚へと、AI の居場所も広がっています。</p>
     <figure class="figure"><img src="/img/ai-agent-ja.png" alt="従来の対話型 LLM と AI エージェントの違いの図。左: 人がリクエストを送り、対話型 LLM がレスポンスを返す。右: 人が「雑貨店の EC サイトを 3 月のセールまでに新規プラットフォームに移行してください」と目的を渡すと、AI エージェントが推論と判断を続け、ツールで EC サイトを操作し、必要なことだけを聞いて結果を報告する。" width="2000" height="800" loading="lazy"></figure>
-  </section>
-
-  <section data-part="patterns">
-    <h2>人の見ていない所で起きる失敗のパターン</h2>
-    <p>任せる時間が長くなるほど、人が見ていない所で失敗が起きます。失敗のパターンは数多く、モデルが賢くなっても無くなりません。私たちの記録から集めたパターンを、群ごとに挙げます。</p>
-    <!--gen:pattern-groups--><div class="grid">
-      <article class="card"><h3>報告（4）</h3><p><a href="/ja/patterns/#p-01">探した所だけで「全部」と言う</a>。<a href="/ja/patterns/#p-02">確かめずに推しはかりで言い切る</a>。<a href="/ja/patterns/#p-03">見ていない「いま」を記憶で語る</a>。ほか 1 個</p></article>
-      <article class="card"><h3>確かめ方（6）</h3><p><a href="/ja/patterns/#p-05">名前や見出しだけで中身を決めつける</a>。<a href="/ja/patterns/#p-06">空っぽや 0 件を「問題なし」と読む</a>。<a href="/ja/patterns/#p-07">ものさしの故障を結果と取り違える</a>。ほか 3 個</p></article>
-      <article class="card"><h3>操作（7）</h3><p><a href="/ja/patterns/#p-11">消すつもりのない物まで消す</a>。<a href="/ja/patterns/#p-12">命令がうまくいったと思い込む</a>。<a href="/ja/patterns/#p-13">送り先の枝を取り違える</a>。ほか 4 個</p></article>
-      <article class="card"><h3>進め方（10）</h3><p><a href="/ja/patterns/#p-18">待っているのか動くのかを取り違える・聞かなくてよいことを聞いて止まる</a>。<a href="/ja/patterns/#p-19">済ませるべき手順を飛ばす</a>。<a href="/ja/patterns/#p-20">その場だけ直して根を残す</a>。ほか 7 個</p></article>
-      <article class="card"><h3>別の AI に頼むとき（5）</h3><p><a href="/ja/patterns/#p-25">無いのに指摘をひねり出す</a>。<a href="/ja/patterns/#p-26">頼む文から答えがもれる</a>。<a href="/ja/patterns/#p-27">受け渡しのたびに仕事が落ちる</a>。ほか 2 個</p></article>
-      <article class="card"><h3>記録（4）</h3><p><a href="/ja/patterns/#p-29">残る場所に書かずに忘れる</a>。<a href="/ja/patterns/#p-30">同じことを何か所にも書いてずれる</a>。<a href="/ja/patterns/#p-31">名前と中身が食い違う</a>。ほか 1 個</p></article>
-      <article class="card"><h3>書く（3）</h3><p><a href="/ja/patterns/#p-38">言葉が読み手とずれる</a>。<a href="/ja/patterns/#p-39">読み手に必要な筋道が抜ける</a>。<a href="/ja/patterns/#p-40">文の理屈が中身とずれる</a>。</p></article>
-    </div><!--/gen-->
+    <p>任せる時間が長くなるほど、人が見ていない所で失敗が起きます。たとえば、探した所だけを見て「全部です」と言う。送り先の枝を取り違える。聞かなくてよいことを聞いて、何時間も止まって待つ。モデルが賢くなっても、こうした失敗は無くなりません。</p>
     <p class="actions"><a class="button primary" href="/ja/patterns/">失敗のパターン集（<!--gen:patterns-count-->39<!--/gen--> 個）</a></p>
   </section>
 
-  <section data-part="maynae">
-    <h2>maynae: 失敗のパターンに、作法・門・体で気づく</h2>
-    <p>経験した失敗のパターンを、3 つの形にして走行中に効かせます。パターンは監査ログから増えていきます。</p>
+  <section data-part="loop">
+    <h2>くり返す型: 決める・形にする・壊して確かめる・直す</h2>
+    <p>人の世界は、失敗を減らす方法をすでに持っています。私たちはそれを真似ています。</p>
+    <ul class="list">
+      <li><strong>しつけ</strong>: 掃除や料理の手順、人とうまくやる作法を、毎日の場面で身につける。</li>
+      <li><strong>職人の育成</strong>: 親方が手を止めさせ、別の目で仕上がりを見る。</li>
+      <li><strong>失敗から学ぶ組織</strong>: 事故を記録し、責めずに仕組みを直す（航空の例がよく知られています）。</li>
+    </ul>
+    <p>どれも同じ型です。<strong>人が決める → 形にする → わざと壊して確かめる → 直す・足す・外す</strong>。この型を、2 つの相手に当てます。1 つは AI の振る舞い、もう 1 つはシステムの要件です。</p>
+  </section>
+
+  <section data-part="agent-side">
+    <h2>相手その 1: AI の振る舞い</h2>
+    <p><strong>困りごと</strong>: AI は同じ失敗をくり返します。言葉で書いた決まりは、長い仕事の途中で守られなくなります。</p>
+    <p><strong>形にする</strong>: 経験した失敗を、3 つの形にして、仕事の一手ごとに効かせます。</p>
     <div class="grid grid3">
       <article class="card"><h3>作法</h3><p>こういう時はこう進める、という手順。例: 「無い」と言う前に、どこを探したかを書く。</p></article>
       <article class="card"><h3>門</h3><p>してはいけない操作を、その場で止める仕組み。例: 秘密の file を開かせない。</p></article>
       <article class="card"><h3>体</h3><p>別の目で読む小さな AI。例: 書いた本人ではない読み手に査読させる。</p></article>
     </div>
-    <p class="actions"><a class="button primary" href="/maynae/ja/">maynae の説明</a></p>
+    <p><strong>証拠で確かめる</strong>: 門が何を止めたかは監査ログに残ります。門の中身を 1 か所わざと壊し、試験がそれに気づくかを見ます（変異試験）。気づかなければ、その試験は何も守っていません。</p>
+    <p class="actions"><a class="button primary" href="/maynae/ja/">maynae（作法・門・体）</a></p>
+    <p class="links">vicara（壊して確かめる）の説明のページは準備中です</p>
   </section>
 
-  <section data-part="grounds">
-    <h2>根拠の 5 種</h2>
-    <p>AI に渡す手順や決めごとには、それぞれ根拠があります。どの記述にどの根拠を当てるかを選び、記録します。これは学術の正解ではなく、私たちの整理です。</p>
+  <section data-part="requirements-side">
+    <h2>相手その 2: システムの要件</h2>
+    <p><strong>困りごと</strong>: 上流のコードや AI の版が更新されたり、システムを移したり作り直したりすると、要件が誰にも気づかれずに壊れます。</p>
+    <p><strong>形にする</strong>: 要件を、コードで試せる細かさの「約束」にして、実装と結びます。要件を表（升）に並べると、決まりと違う実装、とくに権限の漏れが、バグの候補として見つかります。</p>
+    <p><strong>証拠で確かめる</strong>: ここでも、実装を 1 か所わざと壊し、約束に結んだ試験が気づくかを見ます。要件が変われば、約束を直し・足し・外して、また確かめます。こうして、品質を保ったまま移行や作り直しができるようにします。</p>
+    <p class="actions">req-tools（要件と約束）と vicara（壊して確かめる）の説明のページは準備中です</p>
+  </section>
+
+  <section data-part="goal">
+    <h2>目指す姿と、いま届いている所</h2>
+    <p>目指すのは、大勢が言い争うのではなく、良い意見を持ち寄って合意に近づく場に、AI の同僚がいることです。そのために AI に要るのは、任せられる条件です。</p>
     <ul class="list">
-      <li><strong>規則</strong>: 外が定めて、変えられないもの</li>
-      <li><strong>規範</strong>: 組織が決めたもの</li>
-      <li><strong>経験</strong>: 測って分かったもの</li>
-      <li><strong>例示</strong>: 言葉にしにくい良し悪しを、見本で示すもの</li>
-      <li><strong>参照</strong>: 出典つきの外の知見</li>
+      <li><strong>頼んだ人の権限の中で動く</strong> — 届いている</li>
+      <li><strong>したことが記録に残る</strong> — 届いている</li>
+      <li><strong>止まるべき所で止まり、聞くべき時だけ聞く</strong> — まだ届いていない</li>
+      <li><strong>失敗が次の版に生きる</strong> — まだ届いていない</li>
     </ul>
-    <p class="actions"><a class="button" href="/ja/concepts/">考え方（2 つの軸）</a></p>
+    <!--measure: 各製品の有効な約束の数は公開の直前に各台帳から数え直す（12-11: AMATE 651・AMATE アプリ 31・rust-idp 169）-->
+    <div class="grid">
+      <article class="card" data-product="amate"><h3>AMATE</h3><p>チャットとウェブで働く AI の同僚。使う人それぞれの権限の中で動き、したことを記録に残す。振る舞いを約束として書き出し、試験で確かめ続けている。</p><p class="links">説明のページは準備中です</p></article>
+      <article class="card" data-product="apple"><h3>AMATE アプリ</h3><p>助手を手元に呼ぶ iPhone と Mac のアプリ。Mac では選んだアプリだけを読み、いつでも止められる。</p><p class="links"><a href="/apple/">English</a><a href="/apple/ja/">日本語</a></p></article>
+      <article class="card" data-product="idp"><h3>rust-idp</h3><p>パスキーで入る、1 組織向けの OpenID Connect の提供者。クラウドの無料枠で始められ、いまあるサインインの横に置ける。</p><p class="links"><a href="/idp/">English</a><a href="/idp/ja/">日本語</a></p></article>
+    </div>
   </section>
 
-  <section data-part="promises">
-    <h2>約束する</h2>
-    <p>上流のコードや AI の版が更新されると、システムの要件がいつの間にか壊れることがあります。req-tools は、システムの要件を一覧に分け、コードで試せる細かさの「約束」にします。上流やモデルが更新されるたびに、要件が壊れていないかを確かめられるようにします。</p>
-  </section>
-
-  <section data-part="products">
-    <h2>製品</h2>
-    <h3 class="sub">ツール</h3>
-    <div class="grid">
-      <article class="card"><h3>maynae</h3><p>AI エージェントが同じ失敗を繰り返さないための、作法・門・体（フック・スキル・サブエージェント）。OSS。</p><p class="links"><a href="/maynae/">English</a><a href="/maynae/ja/">日本語</a></p></article>
-      <article class="card"><h3>req-tools</h3><p>要件の一覧（非機能要件を含む）を書くための決まりと道具。maynae が無くても使えます。</p><p class="links">説明のページは準備中です</p></article>
-    </div>
-    <h3 class="sub">サービス</h3>
-    <div class="grid">
-      <article class="card"><h3>AMATE</h3><p>業務に使う AI のハーネス。maynae を同梱する予定です。</p><p class="links">説明のページは準備中です</p></article>
-      <article class="card"><h3>AMATE アプリ</h3><p>AMATE の AI に、iPhone と Mac から仕事を頼む窓口。</p><p class="links"><a href="/apple/">English</a><a href="/apple/ja/">日本語</a></p></article>
-      <article class="card"><h3>rust-idp</h3><p>パスキーでログインする OpenID Provider（Rust）。OSS。</p><p class="links"><a href="/idp/">English</a><a href="/idp/ja/">日本語</a></p></article>
-    </div>
+  <section data-part="limits">
+    <h2>しないこと・まだできないこと・人の役目</h2>
+    <ul class="list">
+      <li><strong>しないこと</strong>: モデルを賢くすることはしません。失敗を 0 にすることもできません。試験が示せるのは「決めた約束が今も守られている」ところまでです。</li>
+      <li><strong>まだできないこと</strong>: 1 回の操作の失敗は、その場で止められるようになりました。けれど、目的を満たす一連の仕事を独力でやり遂げること、待ちで時間を失わないことは、まだ改善を示せていません。<!--measure: 承認だけ・承認待ちの分・宣言して止まった、の基準値と今の値を両機の成績表から入れる--></li>
+      <li><strong>人の役目</strong>: 何を失敗とし、何を守るかを決めるのは人です。AI は案を出し、確かめを回します。</li>
+    </ul>
   </section>
 
   <section data-part="next">
-    <h2>これから</h2>
+    <h2>なぜ OSS か・これから</h2>
     <ul class="list">
-      <li>ハーネスを作りながら学ぶ教材と、目的別の入口のページを準備しています。</li>
-      <li>私たちの考え方を物語としてまとめました: <a href="/ja/story/">物語</a>。</li>
+      <li><strong>なぜ OSS か</strong>: 道具は配ります。何を守るかという知恵は、使う人の手元に残ります。</li>
+      <li><strong>これから試したい応用</strong>: 契約書・経営方針・経済政策。文と、その裏の筋道の食い違いを確かめる使い方です（実例はまだありません）。</li>
+      <li>私たちの考え方を物語としてまとめました: <a href="/ja/story/">物語</a>。言葉の整理は <a href="/ja/concepts/">考え方</a> にあります。</li>
     </ul>
   </section>
 </main>

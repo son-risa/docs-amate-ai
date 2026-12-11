@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>docs.amate.ai — Cut AI failures with your own field experience</title>
-<meta name="description" content="However smart AI becomes, your rules and your experience of failure stay yours. The entrance to the docs for AMATE, maynae, req-tools and rust-idp.">
+<title>docs.amate.ai — What you decided to keep, and how you know it still holds</title>
+<meta name="description" content="Every team gets the same smart AI. What counts as a failure in your work, and what you must keep, you have to give a form yourself and keep checking with evidence. The entrance to the docs for AMATE, maynae, vicara, req-tools and rust-idp.">
 <link rel="canonical" href="https://docs.amate.ai/">
 <link rel="alternate" hreflang="en" href="https://docs.amate.ai/">
 <link rel="alternate" hreflang="ja" href="https://docs.amate.ai/ja/">
@@ -14,80 +14,83 @@
 <main>
   <header class="hero">
     <p class="eyebrow">docs.amate.ai <a class="lang" href="/ja/" hreflang="ja" lang="ja">日本語</a></p>
-    <h1>However smart AI becomes, your rules and your experience of failure stay yours.</h1>
-    <p class="lead">Tools for handing long work to AI agents, and the docs for them.</p>
+    <h1>Every team gets the same smart AI.</h1>
+    <p class="lead">What counts as a failure in your work, and what you must keep, is yours to give a form, and to keep checking with evidence that it still works. This site is the entrance to the ideas and tools for that.</p>
   </header>
 
   <section data-part="agent">
-    <h2>What an AI agent is</h2>
-    <p>A conversational AI answers one question at a time, and a person decides the next step. An AI agent is given only a goal. For tens of minutes to hours, it keeps deciding what to do next, which tool to use and when to stop, and asks a person only when it needs to.</p>
+    <h2>We hand AI longer work</h2>
+    <p>A conversational AI answers one question at a time, and a person decides the next step. An AI agent is given only a goal. For tens of minutes to hours, it keeps deciding what to do next, which tool to use and when to stop. AI is also moving from one person's assistant to a teammate in the team's room.</p>
     <figure class="figure"><img src="/img/ai-agent-en.png" alt="Diagram comparing a chat LLM and an AI agent. Left: a person sends a request and the chat LLM returns a response. Right: a person gives a goal, to move a store's online shop to a new platform by the March sale; the AI agent keeps reasoning and deciding, uses tools on the online shop, asks only what it needs and reports back." width="2000" height="800" loading="lazy"></figure>
+    <p>The longer the work, the more failures happen where no one is watching. It looks only where it searched and says "that is all". It pushes to the wrong branch. It asks what it need not ask, and waits for hours. Smarter models do not make these failures go away.</p>
+    <p class="actions"><a class="button primary" href="/patterns/">Failure patterns (<!--gen:patterns-count-->39<!--/gen-->)</a></p>
   </section>
 
-  <section data-part="patterns">
-    <h2>Failures that happen where no one is watching</h2>
-    <p>The longer the work is handed over, the more failures happen where no one is watching. There are many patterns, and smarter models do not make them go away. Here they are by group, from our own records:</p>
-    <!--gen:pattern-groups--><div class="grid">
-      <article class="card"><h3>Reporting (4)</h3><p><a href="/patterns/#p-01">Says &quot;all&quot; after searching only part</a>. <a href="/patterns/#p-02">States a guess as a fact without checking</a>. <a href="/patterns/#p-03">Describes the present from memory without looking</a>. and 1 more</p></article>
-      <article class="card"><h3>Checking (6)</h3><p><a href="/patterns/#p-05">Judges the content from a name or heading alone</a>. <a href="/patterns/#p-06">Reads empty or zero results as &quot;no problem&quot;</a>. <a href="/patterns/#p-07">Mistakes a broken measuring tool for a result</a>. and 3 more</p></article>
-      <article class="card"><h3>Operations (7)</h3><p><a href="/patterns/#p-11">Deletes things it did not mean to delete</a>. <a href="/patterns/#p-12">Assumes a command succeeded</a>. <a href="/patterns/#p-13">Sends changes to the wrong branch</a>. and 4 more</p></article>
-      <article class="card"><h3>Ways of working (10)</h3><p><a href="/patterns/#p-18">Confuses waiting with acting, or stops to ask needless questions</a>. <a href="/patterns/#p-19">Skips steps that should be done</a>. <a href="/patterns/#p-20">Fixes only the spot and leaves the root cause</a>. and 7 more</p></article>
-      <article class="card"><h3>Delegating to another AI (5)</h3><p><a href="/patterns/#p-25">Makes up findings when there are none</a>. <a href="/patterns/#p-26">The request leaks the answer</a>. <a href="/patterns/#p-27">Work gets lost at each handoff</a>. and 2 more</p></article>
-      <article class="card"><h3>Records (4)</h3><p><a href="/patterns/#p-29">Forgets because it was not written where it lasts</a>. <a href="/patterns/#p-30">Same thing written in many places drifts apart</a>. <a href="/patterns/#p-31">Names and contents do not match</a>. and 1 more</p></article>
-      <article class="card"><h3>Writing (3)</h3><p><a href="/patterns/#p-38">Words do not match the reader</a>. <a href="/patterns/#p-39">The reasoning the reader needs is missing</a>. <a href="/patterns/#p-40">The logic of the sentences does not match the content</a>.</p></article>
-    </div><!--/gen-->
-    <p class="actions"><a class="button primary" href="/patterns/">All failure patterns (<!--gen:patterns-count-->39<!--/gen-->)</a></p>
-  </section>
-
-  <section data-part="maynae">
-    <h2>maynae: catch failure patterns with manners, gates and bodies</h2>
-    <p>Failure patterns that were experienced are turned into three forms that work while the agent runs. New patterns come from the audit log.</p>
-    <div class="grid grid3">
-      <article class="card"><h3>Manners</h3><p>Procedures for what to do in a given situation. Example: before saying "none", write where you looked.</p></article>
-      <article class="card"><h3>Gates</h3><p>Checks that stop a forbidden step on the spot. Example: do not let the agent open a secret file.</p></article>
-      <article class="card"><h3>Bodies</h3><p>Small AIs that read with another pair of eyes. Example: have someone other than the author review.</p></article>
-    </div>
-    <p class="actions"><a class="button primary" href="/maynae/">About maynae</a></p>
-  </section>
-
-  <section data-part="grounds">
-    <h2>Five kinds of grounds</h2>
-    <p>Each procedure or rule given to an AI rests on some ground. We choose which ground backs each statement, and record it. This is our own way of sorting, not an academic answer.</p>
+  <section data-part="loop">
+    <h2>One loop: decide, give it a form, break it to check, fix</h2>
+    <p>People already know how to make fewer mistakes. We copy them.</p>
     <ul class="list">
-      <li><strong>Regulation</strong>: set from outside and not ours to change</li>
-      <li><strong>Norm</strong>: decided by the organisation</li>
-      <li><strong>Experience</strong>: learned by measuring</li>
-      <li><strong>Example</strong>: shown by samples, for what is hard to put in words</li>
-      <li><strong>Reference</strong>: outside knowledge with a source</li>
+      <li><strong>Upbringing</strong>: children learn how to clean, cook and get along with others, scene by scene, every day.</li>
+      <li><strong>Training a craftsperson</strong>: the master stops the hand, and another pair of eyes checks the work.</li>
+      <li><strong>Organizations that learn from failure</strong>: record each accident and fix the system instead of blaming people (aviation is the well-known example).</li>
     </ul>
-    <p class="actions"><a class="button" href="/concepts/">Concepts (two axes)</a></p>
+    <p>All three share one loop: <strong>people decide → give it a form → break it on purpose to check → fix, add or remove</strong>. We apply this loop to two things: how AI agents act, and what a system must do.</p>
   </section>
 
-  <section data-part="promises">
-    <h2>Make promises</h2>
-    <p>When upstream code or the AI model is updated, a system's requirements can quietly break. req-tools splits a system's requirements into lists and turns them into "promises" fine-grained enough to test in code, so that each update can be checked against them.</p>
+  <section data-part="agent-side">
+    <h2>Side one: how AI agents act</h2>
+    <p><strong>The trouble</strong>: AI repeats the same mistakes. Rules written in words are dropped in the middle of long work.</p>
+    <p><strong>Give it a form</strong>: each failure we lived through becomes one of three forms that act at every step of the work.</p>
+    <div class="grid grid3">
+      <article class="card"><h3>Manners</h3><p>How to proceed in a given situation. Example: before saying "there is none", write where you looked.</p></article>
+      <article class="card"><h3>Gates</h3><p>Stop a forbidden step on the spot. Example: do not let it open a secrets file.</p></article>
+      <article class="card"><h3>Bodies</h3><p>A small AI that reads with other eyes. Example: a reviewer who is not the writer.</p></article>
+    </div>
+    <p><strong>Check with evidence</strong>: what each gate stopped is kept in the audit log. We break one spot of a gate on purpose and see whether a test notices (mutation testing). If no test notices, that test keeps nothing.</p>
+    <p class="actions"><a class="button primary" href="/maynae/">maynae (manners, gates, bodies)</a></p>
+    <p class="links">The docs for vicara (break to check) are in preparation.</p>
   </section>
 
-  <section data-part="products">
-    <h2>Products</h2>
-    <h3 class="sub">Tools</h3>
+  <section data-part="requirements-side">
+    <h2>Side two: what a system must do</h2>
+    <p><strong>The trouble</strong>: when upstream code or the AI's version changes, or a system is moved or rebuilt, requirements break without anyone noticing.</p>
+    <p><strong>Give it a form</strong>: each requirement becomes a "promise" small enough to test in code, tied to the code that keeps it. Laid out on a grid, requirements show code that differs from the rules, permission gaps above all, as bug candidates.</p>
+    <p><strong>Check with evidence</strong>: here too, we break one spot of the code on purpose and see whether the test tied to the promise notices. When a requirement changes, we fix, add or remove promises and check again. This is how a system can be moved or rebuilt without losing quality.</p>
+    <p class="actions">The docs for req-tools (requirements and promises) and vicara (break to check) are in preparation.</p>
+  </section>
+
+  <section data-part="goal">
+    <h2>Where we aim, and how far we have reached</h2>
+    <p>We aim for rooms where many people bring good ideas together and move toward agreement instead of quarrelling, with an AI teammate among them. For that, an AI needs to meet the conditions for being trusted with work.</p>
+    <ul class="list">
+      <li><strong>Acts within the permissions of whoever asked</strong> — reached</li>
+      <li><strong>Leaves a record of what it did</strong> — reached</li>
+      <li><strong>Stops where it should, and asks only when it must</strong> — not yet</li>
+      <li><strong>Turns each failure into the next version</strong> — not yet</li>
+    </ul>
+    <!--measure: count each product's active promises from its ledger just before publishing (12-11: AMATE 651, AMATE app 31, rust-idp 169)-->
     <div class="grid">
-      <article class="card"><h3>maynae</h3><p>Manners, gates and bodies (hooks, skills and subagents) that keep an AI agent from repeating failures. Open source.</p><p class="links"><a href="/maynae/">English</a><a href="/maynae/ja/">日本語</a></p></article>
-      <article class="card"><h3>req-tools</h3><p>Rules and tools for writing requirement lists, including non-functional requirements. Works without maynae.</p><p class="links">Docs page in preparation</p></article>
+      <article class="card" data-product="amate"><h3>AMATE</h3><p>An AI teammate in chat and on the web that stays within each person's permissions, records what it does in an audit log, and keeps its behavior pinned to written promises checked by tests.</p><p class="links">Docs in preparation</p></article>
+      <article class="card" data-product="apple"><h3>AMATE app</h3><p>iPhone and Mac apps that bring the assistant to you; on the Mac it reads only the apps you choose, and you can stop it at any time.</p><p class="links"><a href="/apple/">English</a><a href="/apple/ja/">日本語</a></p></article>
+      <article class="card" data-product="idp"><h3>rust-idp</h3><p>A single-organization OpenID Connect provider with passkeys that starts on a free cloud tier and sits beside the sign-in you already have.</p><p class="links"><a href="/idp/">English</a><a href="/idp/ja/">日本語</a></p></article>
     </div>
-    <h3 class="sub">Services</h3>
-    <div class="grid">
-      <article class="card"><h3>AMATE</h3><p>An AI harness for business work. It is planned to ship with maynae.</p><p class="links">Docs page in preparation</p></article>
-      <article class="card"><h3>AMATE app</h3><p>Ask AMATE's AI to do the work, from your iPhone and Mac.</p><p class="links"><a href="/apple/">English</a><a href="/apple/ja/">日本語</a></p></article>
-      <article class="card"><h3>rust-idp</h3><p>A passkey-first OpenID Provider in Rust. Open source.</p><p class="links"><a href="/idp/">English</a><a href="/idp/ja/">日本語</a></p></article>
-    </div>
+  </section>
+
+  <section data-part="limits">
+    <h2>What we do not do, what we cannot do yet, and what people decide</h2>
+    <ul class="list">
+      <li><strong>We do not</strong> make models smarter, and failures do not go to zero. A test can show only that the promises we made still hold.</li>
+      <li><strong>Not yet</strong>: a single wrong step can now be stopped on the spot. But finishing a whole piece of work toward its goal alone, and not losing time to waiting, we cannot yet show to have improved.<!--measure: approve-only, minutes waiting for approval, declared-and-stopped: baseline and current values from both machines' scorecards--></li>
+      <li><strong>People decide</strong> what counts as a failure and what to keep. AI proposes and runs the checks.</li>
+    </ul>
   </section>
 
   <section data-part="next">
-    <h2>Coming next</h2>
+    <h2>Why open source, and what comes next</h2>
     <ul class="list">
-      <li>A course that teaches by building a harness step by step, and an entrance page by purpose.</li>
-      <li>Our thinking, told as a story: <a href="/story/">Story</a>.</li>
+      <li><strong>Why open source</strong>: we give the tools away. The knowledge of what to keep stays with you.</li>
+      <li><strong>What we want to try next</strong>: contracts, management policies and economic policies, checking where a text and the reasoning behind it disagree (no case yet).</li>
+      <li>Our thinking as a story: <a href="/story/">Story</a>. The words we use: <a href="/concepts/">Concepts</a>.</li>
     </ul>
   </section>
 </main>

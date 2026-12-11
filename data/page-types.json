@@ -4,13 +4,13 @@
   "top": {
    "pages": ["index.html"],
    "parts": [
-    {"name": "agent", "required": true, "why": "Readers need to know what an AI agent is before the failures make sense."},
-    {"name": "patterns", "required": true, "why": "The main message: failures happen where no one is watching."},
-    {"name": "maynae", "required": true, "why": "The answer to the failures; every product page hangs from it."},
-    {"name": "grounds", "required": false, "why": "A short pointer to the concepts page; the concepts page holds the full idea."},
-    {"name": "promises", "required": false, "why": "A short pointer to req-tools; may be left out while req-tools has no public page."},
-    {"name": "products", "required": true, "why": "The only way from the top to each product's documentation."},
-    {"name": "next", "required": false, "why": "Plans change; the section may be empty for a while."}
+    {"name": "agent", "required": true, "why": "Readers need to know what an AI agent is, and that its failures happen where no one is watching, before the rest makes sense."},
+    {"name": "loop", "required": true, "why": "The one pattern every later section repeats: decide, give it a form, break it on purpose to check, fix. Shown first so the two sides read as one method."},
+    {"name": "agent-side", "required": true, "why": "The pattern applied to how AI agents act (maynae, vicara)."},
+    {"name": "requirements-side", "required": true, "why": "The same pattern applied to what a system must do (req-tools, vicara)."},
+    {"name": "goal", "required": true, "why": "What we aim for and how far each service has reached, so no claim is read as more than it is."},
+    {"name": "limits", "required": true, "why": "What we do not do, what we cannot do yet, and what people decide."},
+    {"name": "next", "required": false, "why": "Why open source, what we want to try next, and where to read more."}
    ],
    "links": ["patterns/", "concepts/", "story/"]
   },
