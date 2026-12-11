@@ -6,3 +6,7 @@ The top page of https://docs.amate.ai/ .
 - `/apple/`, `/maynae/` and `/idp/` are served from each product's own site. Do not put files under those paths here.
 - Paths in pages are written from the root (`/maynae/`), because the pages are served at https://docs.amate.ai/ .
 - GitHub Pages publishes the `main` branch as is.
+
+## Generated parts
+
+The failure patterns pages (`patterns/`, `ja/patterns/`) and every `<!--gen:NAME-->…<!--/gen-->` span (for example the pattern count on the top pages) are built from `data/patterns.json`. Edit the data, then run `python3 tools/build.py`. CI runs `python3 tools/build.py --check` and fails if a generated file is out of date.

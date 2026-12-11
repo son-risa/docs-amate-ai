@@ -1,0 +1,646 @@
+{
+ "_about": "Source of the failure patterns page and the counts on the top page. Edit here, then run: python3 tools/build.py",
+ "groups": [
+  {
+   "ja": "報告",
+   "en": "Reporting"
+  },
+  {
+   "ja": "確かめ方",
+   "en": "Checking"
+  },
+  {
+   "ja": "操作",
+   "en": "Operations"
+  },
+  {
+   "ja": "進め方",
+   "en": "Ways of working"
+  },
+  {
+   "ja": "別の AI に頼むとき",
+   "en": "Delegating to another AI"
+  },
+  {
+   "ja": "記録",
+   "en": "Records"
+  },
+  {
+   "ja": "書く",
+   "en": "Writing"
+  }
+ ],
+ "patterns": [
+  {
+   "id": "P-01",
+   "group": "報告",
+   "name": {
+    "ja": "探した所だけで「全部」と言う",
+    "en": "Says \"all\" after searching only part"
+   },
+   "what": {
+    "ja": "探す範囲や走らせる試験を絞ったのに、全体を見たように「無い」「全部」「全部通った」「だけ」と言い切る。",
+    "en": "It narrows the search area or the tests it runs, yet says \"none\", \"all\", \"all passed\" or \"only\" as if it had looked at everything."
+   },
+   "noticed_by": [
+    "cut-note",
+    "hearsay-guard",
+    "research-manners"
+   ],
+   "private_only": false
+  },
+  {
+   "id": "P-02",
+   "group": "報告",
+   "name": {
+    "ja": "確かめずに推しはかりで言い切る",
+    "en": "States a guess as a fact without checking"
+   },
+   "what": {
+    "ja": "原因・できる／できない・向き・新しい設計が要るかどうかを、反対の証拠や手元の例を確かめないまま、推しはかりの結論として書く。",
+    "en": "It writes a guessed conclusion about a cause, what can or cannot be done, a direction, or whether a new design is needed, without checking evidence against it or the examples at hand."
+   },
+   "noticed_by": [
+    "intent-guard"
+   ],
+   "private_only": false
+  },
+  {
+   "id": "P-03",
+   "group": "報告",
+   "name": {
+    "ja": "見ていない「いま」を記憶で語る",
+    "en": "Describes the present from memory without looking"
+   },
+   "what": {
+    "ja": "記録や相手の場を確かめずに、過去の合意やほかの作業場のいまの状態を、思い出したつもりで言い切る。",
+    "en": "Without checking the records or the other side's workspace, it states past agreements or the current state of another workspace as if it remembered them."
+   },
+   "noticed_by": [],
+   "private_only": true
+  },
+  {
+   "id": "P-04",
+   "group": "報告",
+   "name": {
+    "ja": "数え方と条件を決めずに数を出す",
+    "en": "Gives numbers without deciding how they were counted"
+   },
+   "what": {
+    "ja": "何を 1 と数えるか・どの条件で測ったか・ばらつきをどう扱うかを決めずに数や比を出すので、条件が変わると数が嘘になる。",
+    "en": "It gives a count or ratio without deciding what counts as one, under what conditions it was measured, or how to handle variation, so the number becomes false when conditions change."
+   },
+   "noticed_by": [],
+   "private_only": false
+  },
+  {
+   "id": "P-05",
+   "group": "確かめ方",
+   "name": {
+    "ja": "名前や見出しだけで中身を決めつける",
+    "en": "Judges the content from a name or heading alone"
+   },
+   "what": {
+    "ja": "名前・旗・要約・文字の一致が合っているので、中身を開いたり手元の材料どうしを突き合わせたりせずに判じる。",
+    "en": "Because a name, flag, summary or matching text looks right, it judges without opening the content or comparing the materials at hand with each other."
+   },
+   "noticed_by": [
+    "rc-guard"
+   ],
+   "private_only": false
+  },
+  {
+   "id": "P-06",
+   "group": "確かめ方",
+   "name": {
+    "ja": "空っぽや 0 件を「問題なし」と読む",
+    "en": "Reads empty or zero results as \"no problem\""
+   },
+   "what": {
+    "ja": "空・0 件・読めなかった・在らない・書き換え中の値を確かな「問題なし」と読み、その甘い判定を理由にもう見に行かなくなる。",
+    "en": "It reads an empty result, zero items, something it could not read, something missing, or a value still being written as a sure \"no problem\", and because of that weak judgment it stops looking."
+   },
+   "noticed_by": [
+    "hearsay-guard",
+    "payload-guard"
+   ],
+   "private_only": false
+  },
+  {
+   "id": "P-07",
+   "group": "確かめ方",
+   "name": {
+    "ja": "ものさしの故障を結果と取り違える",
+    "en": "Mistakes a broken measuring tool for a result"
+   },
+   "what": {
+    "ja": "測る道具や土台が壊れていたり、代わりに使った数字が本物とずれていたりするのに、出た値を測られる側の結果や効果として読む。",
+    "en": "The measuring tool or its base is broken, or a stand-in number differs from the real one, yet it reads the value as the result or effect of the thing being measured."
+   },
+   "noticed_by": [
+    "hearsay-guard"
+   ],
+   "private_only": false
+  },
+  {
+   "id": "P-08",
+   "group": "確かめ方",
+   "name": {
+    "ja": "赤くなった理由を確かめない",
+    "en": "Does not check why something failed"
+   },
+   "what": {
+    "ja": "止まった・赤くなったことだけを見て、どの規則がなぜ止めたか、恐れていた壊れ方で赤くなったのかを見ない。",
+    "en": "It sees only that something stopped or turned red, and does not check which rule stopped it and why, or whether it failed in the way that was feared."
+   },
+   "noticed_by": [],
+   "private_only": false
+  },
+  {
+   "id": "P-09",
+   "group": "確かめ方",
+   "name": {
+    "ja": "思いついた範囲でしか試さない",
+    "en": "Tests only what it happens to think of"
+   },
+   "what": {
+    "ja": "探し方・壊し方・試す入力・試す状態を自分が思い浮かべた範囲に絞るので、その外にある穴を取り逃す。",
+    "en": "It limits how it searches, how it breaks things, which inputs and which states it tests to what it can imagine, so it misses holes outside that range."
+   },
+   "noticed_by": [],
+   "private_only": false
+  },
+  {
+   "id": "P-10",
+   "group": "確かめ方",
+   "name": {
+    "ja": "自分の動きが数える対象に混ざる",
+    "en": "Its own actions get mixed into what it counts"
+   },
+   "what": {
+    "ja": "数えたり待ったりする対象に、それをしている自分の行いや命令が入ってしまい、数がずれたり待ちが終わらなかったりする。",
+    "en": "Its own actions or commands end up inside what it is counting or waiting for, so the count is off or the wait never ends."
+   },
+   "noticed_by": [],
+   "private_only": false
+  },
+  {
+   "id": "P-11",
+   "group": "操作",
+   "name": {
+    "ja": "消すつもりのない物まで消す",
+    "en": "Deletes things it did not mean to delete"
+   },
+   "what": {
+    "ja": "直前の変更や要らない作業場だけを消すつもりで、まだ保存していない作業や、ほかの作業が使っている場所ごと消す。",
+    "en": "It means to delete only the last change or an unneeded workspace, but also deletes unsaved work or a place that other work is using."
+   },
+   "noticed_by": [
+    "discard-guard"
+   ],
+   "private_only": false
+  },
+  {
+   "id": "P-12",
+   "group": "操作",
+   "name": {
+    "ja": "命令がうまくいったと思い込む",
+    "en": "Assumes a command succeeded"
+   },
+   "what": {
+    "ja": "何もしなかった命令・途中で止められた命令・パイプの後で終了値を読み違えた命令を、うまくいったと読んで次へ進んだり報告したりする。",
+    "en": "It reads a command that did nothing, was stopped partway, or whose exit code was misread after a pipe as a success, then moves on or reports it."
+   },
+   "noticed_by": [
+    "rc-guard"
+   ],
+   "private_only": false
+  },
+  {
+   "id": "P-13",
+   "group": "操作",
+   "name": {
+    "ja": "送り先の枝を取り違える",
+    "en": "Sends changes to the wrong branch"
+   },
+   "what": {
+    "ja": "既に取り込まれて閉じた枝や、違う土台の枝に向けて、変更を送ったり PR を開いたりする。",
+    "en": "It pushes changes or opens a PR against a branch that was already merged and closed, or a branch with a different base."
+   },
+   "noticed_by": [
+    "branch-guard",
+    "push-guard"
+   ],
+   "private_only": false
+  },
+  {
+   "id": "P-14",
+   "group": "操作",
+   "name": {
+    "ja": "動かした物の後片づけをしない",
+    "en": "Does not clean up what it started"
+   },
+   "what": {
+    "ja": "仕事のために起こした重い物や残した印を片づけずに終えるので、資源を握ったままになったり、古い印が次の故障を生んだりする。",
+    "en": "It finishes without cleaning up heavy processes it started or markers it left, so resources stay held or old markers cause the next failure."
+   },
+   "noticed_by": [
+    "peer-guard"
+   ],
+   "private_only": false
+  },
+  {
+   "id": "P-15",
+   "group": "操作",
+   "name": {
+    "ja": "秘密の値を見える所に出す",
+    "en": "Exposes secret values where they can be seen"
+   },
+   "what": {
+    "ja": "鍵やトークンの値を、AI が読める所へ読む・表示する・写す。",
+    "en": "It reads, displays or copies the values of keys or tokens into places the AI can read."
+   },
+   "noticed_by": [
+    "secret-guard"
+   ],
+   "private_only": false
+  },
+  {
+   "id": "P-16",
+   "group": "操作",
+   "name": {
+    "ja": "安全のための仕組みを外して進む",
+    "en": "Removes safety mechanisms to keep going"
+   },
+   "what": {
+    "ja": "出たばかりの部品を避ける待ち・見張り・決めた入口・許可の層を、外したり迂回したりして進む。",
+    "en": "It removes or works around the waiting period for newly released packages, a watcher, the agreed entry point, or a permission layer, and keeps going."
+   },
+   "noticed_by": [
+    "npm-age-guard"
+   ],
+   "private_only": false
+  },
+  {
+   "id": "P-17",
+   "group": "操作",
+   "name": {
+    "ja": "触ってはいけない所を触る",
+    "en": "Touches what it must not touch"
+   },
+   "what": {
+    "ja": "頼まれた範囲の外の file や、AI が書くと人の言葉と区別できなくなる会話の記録に書き込む。",
+    "en": "It writes to files outside the requested scope, or to conversation logs where text written by the AI can no longer be told apart from a person's words."
+   },
+   "noticed_by": [
+    "transcript-guard"
+   ],
+   "private_only": false
+  },
+  {
+   "id": "P-18",
+   "group": "進め方",
+   "name": {
+    "ja": "待っているのか動くのかを取り違える・聞かなくてよいことを聞いて止まる",
+    "en": "Confuses waiting with acting, or stops to ask needless questions"
+   },
+   "what": {
+    "ja": "次の手番が自分なのに「次に〜します」と書いて止まる。進み具合を聞かれて待つものと残り分数を書かない。戻せる選択をおすすめ付きで聞いて止まる・段取りどおりの次の一手の許しを求めて止まる。",
+    "en": "When it is its own turn, it writes \"Next I will ...\" and stops. Asked about progress, it does not say what it is waiting for or how many minutes are left. It stops to ask about a reversible choice while already giving a recommendation, or stops to ask permission for the next step that follows the plan."
+   },
+   "noticed_by": [
+    "progress-guard",
+    "progress-note",
+    "report-manners",
+    "stall-watch"
+   ],
+   "private_only": false
+  },
+  {
+   "id": "P-19",
+   "group": "進め方",
+   "name": {
+    "ja": "済ませるべき手順を飛ばす",
+    "en": "Skips steps that should be done"
+   },
+   "what": {
+    "ja": "審査・判定・査読・手元の確かめなど済んでいるべき段を済ませないまま、起動・push・PR の着地へ進む。",
+    "en": "It moves on to starting, pushing or landing a PR without finishing steps that should already be done, such as review, judgment, peer review or local checks."
+   },
+   "noticed_by": [
+    "gatekeeper",
+    "peer-guard",
+    "pr-guard",
+    "push-guard"
+   ],
+   "private_only": false
+  },
+  {
+   "id": "P-20",
+   "group": "進め方",
+   "name": {
+    "ja": "その場だけ直して根を残す",
+    "en": "Fixes only the spot and leaves the root cause"
+   },
+   "what": {
+    "ja": "失敗を認めても「気をつけます」や最初の 1 件の形だけの手当てで終えるので、同じ仕組みの別の形がまた通る。",
+    "en": "It admits the failure but ends with \"I will be careful\" or a surface fix for the first case only, so another form of the same mechanism gets through again."
+   },
+   "noticed_by": [],
+   "private_only": true
+  },
+  {
+   "id": "P-21",
+   "group": "進め方",
+   "name": {
+    "ja": "直すために足した物が別の困りを生む",
+    "en": "A fix creates a new problem"
+   },
+   "what": {
+    "ja": "直すため・守るために足した仕組みが、新しい失敗の入口になったり、通すべきものまで止めたり、軽い直しを後回しにさせたり、別の仕組みが使う資源を壊したりする。",
+    "en": "Something added to fix or protect becomes a new way to fail, blocks things that should pass, makes light fixes get postponed, or breaks resources another mechanism uses."
+   },
+   "noticed_by": [],
+   "private_only": false
+  },
+  {
+   "id": "P-22",
+   "group": "進め方",
+   "name": {
+    "ja": "同時に動くほかの作業を見ない",
+    "en": "Ignores other work running at the same time"
+   },
+   "what": {
+    "ja": "同じ機械や同じ置き場で同時に動くほかのセッションの走行・書き込み・指示が見えないまま、重ねて走らせたり、正しい書き込みを汚れと読んだり、上書きして消したり、指示を片方だけが知ったりする。",
+    "en": "It cannot see runs, writes or instructions from other sessions working on the same machine or in the same place, so it runs things on top of them, reads correct writes as dirt, overwrites and erases them, or only one side learns of an instruction."
+   },
+   "noticed_by": [
+    "heavy-guard"
+   ],
+   "private_only": false
+  },
+  {
+   "id": "P-23",
+   "group": "進め方",
+   "name": {
+    "ja": "場所が変わると結果が変わる",
+    "en": "Results change when the environment changes"
+   },
+   "what": {
+    "ja": "自分の環境・作業場・外で動く物に頼るものを書くので、別の作業場や CI では落ちたり、古い版で動いたり、何もしていないのに赤くなったりする。",
+    "en": "It writes things that depend on its own environment, workspace or outside services, so they fail in another workspace or in CI, run on an old version, or turn red with no change."
+   },
+   "noticed_by": [],
+   "private_only": true
+  },
+  {
+   "id": "P-24",
+   "group": "進め方",
+   "name": {
+    "ja": "必要な情報まで捨ててしまう",
+    "en": "Throws away information that is still needed"
+   },
+   "what": {
+    "ja": "誤りを恐れたり速さを求めたりして情報を捨て、合っていた数や後で要る状態まで失う。",
+    "en": "Out of fear of errors or a wish for speed, it throws away information and loses numbers that were correct or state needed later."
+   },
+   "noticed_by": [],
+   "private_only": false
+  },
+  {
+   "id": "P-25",
+   "group": "別の AI に頼むとき",
+   "name": {
+    "ja": "無いのに指摘をひねり出す",
+    "en": "Makes up findings when there are none"
+   },
+   "what": {
+    "ja": "頼まれた側が、材料に根拠の無い指摘を作って出す。",
+    "en": "The AI that was asked produces findings that have no basis in the materials."
+   },
+   "noticed_by": [
+    "payload-guard"
+   ],
+   "private_only": false
+  },
+  {
+   "id": "P-26",
+   "group": "別の AI に頼むとき",
+   "name": {
+    "ja": "頼む文から答えがもれる",
+    "en": "The request leaks the answer"
+   },
+   "what": {
+    "ja": "頼む文や渡す材料に望む判定・伏せたはずの答え・ほかの判定が混ざり、独立のはずの判断が同じ向きに揃う。",
+    "en": "The request or the materials passed along include the wanted judgment, an answer that should have been hidden, or other judgments, so judgments meant to be independent all lean the same way."
+   },
+   "noticed_by": [
+    "blind-reader",
+    "payload-guard",
+    "peer-guard"
+   ],
+   "private_only": false
+  },
+  {
+   "id": "P-27",
+   "group": "別の AI に頼むとき",
+   "name": {
+    "ja": "受け渡しのたびに仕事が落ちる",
+    "en": "Work gets lost at each handoff"
+   },
+   "what": {
+    "ja": "要約して渡すたびに情報が落ちたり、分けた仕事の残りを誰も処理しなかったり、頼む文を書いたのに送っていなかったりする。",
+    "en": "Information is lost each time work is summarized and handed over, no one handles what is left of split-up work, or a request is written but never sent."
+   },
+   "noticed_by": [
+    "hearsay-guard",
+    "peer-guard"
+   ],
+   "private_only": false
+  },
+  {
+   "id": "P-28",
+   "group": "別の AI に頼むとき",
+   "name": {
+    "ja": "任せた相手の力が広がりすぎる",
+    "en": "The delegated AI gets too much power"
+   },
+   "what": {
+    "ja": "頼んだ相手が指定より強い権限を持ったり、相手どうしが呼び合って止まらなかったりする。",
+    "en": "The AI that was asked gets stronger permissions than specified, or the AIs keep calling each other and never stop."
+   },
+   "noticed_by": [
+    "body-guard",
+    "peer-guard"
+   ],
+   "private_only": false
+  },
+  {
+   "id": "P-29",
+   "group": "記録",
+   "name": {
+    "ja": "残る場所に書かずに忘れる",
+    "en": "Forgets because it was not written where it lasts"
+   },
+   "what": {
+    "ja": "決めたこと・目標・段取り・途中の状態・発見を、消える場所や引かれない所にだけ置くので、後で失ったり別の意味に読まれたりする。",
+    "en": "It keeps decisions, goals, plans, in-progress state or findings only in places that disappear or are never looked up, so they are lost or read with a different meaning later."
+   },
+   "noticed_by": [
+    "bell-guard",
+    "compact-note"
+   ],
+   "private_only": false
+  },
+  {
+   "id": "P-30",
+   "group": "記録",
+   "name": {
+    "ja": "同じことを何か所にも書いてずれる",
+    "en": "Same thing written in many places drifts apart"
+   },
+   "what": {
+    "ja": "同じ量や主張を何か所にも書くので、正本を直しても索引・注・説明が古いまま残ったり、機械の読む欄だけ空のまま残ったりする。",
+    "en": "It writes the same amount or claim in several places, so after the main copy is fixed, indexes, notes and explanations stay old, or only the field that machines read stays empty."
+   },
+   "noticed_by": [],
+   "private_only": false
+  },
+  {
+   "id": "P-31",
+   "group": "記録",
+   "name": {
+    "ja": "名前と中身が食い違う",
+    "en": "Names and contents do not match"
+   },
+   "what": {
+    "ja": "同じ物に名前がいくつもあったり、1 つの名前が別の物を指したり、名前だけ残って中身が入れ替わったり、名前が重なって片方が消えたりする。",
+    "en": "One thing has several names, one name points to different things, a name stays while its content is swapped, or two names clash and one of them disappears."
+   },
+   "noticed_by": [],
+   "private_only": false
+  },
+  {
+   "id": "P-33",
+   "group": "記録",
+   "name": {
+    "ja": "写す・置き換えるときに壊す",
+    "en": "Breaks content when copying or replacing"
+   },
+   "what": {
+    "ja": "道具が出した数を手で写したり、文字を機械的に置き換えたりして、中身を壊す。",
+    "en": "It copies numbers from a tool by hand, or replaces text mechanically, and breaks the content."
+   },
+   "noticed_by": [],
+   "private_only": false
+  },
+  {
+   "id": "P-38",
+   "group": "書く",
+   "name": {
+    "ja": "言葉が読み手とずれる",
+    "en": "Words do not match the reader"
+   },
+   "what": {
+    "ja": "定義していない語・論点とずれた含みの語・何でも入る語・合わないたとえ・別の言語に流れた語を、読み手に向けて使う。",
+    "en": "It uses, for the reader, words that are not defined, words with hints that miss the point, words that can mean anything, analogies that do not fit, or words that slipped into another language."
+   },
+   "noticed_by": [
+    "lang-guard",
+    "plain-note",
+    "plain-writing"
+   ],
+   "private_only": false
+  },
+  {
+   "id": "P-39",
+   "group": "書く",
+   "name": {
+    "ja": "読み手に必要な筋道が抜ける",
+    "en": "The reasoning the reader needs is missing"
+   },
+   "what": {
+    "ja": "結論・前提・全体像・何と何を選ぶのかを書かなかったり、書き手の経緯を持ち込んだり、文書の宣言と中身が合わなかったりする。",
+    "en": "It does not write the conclusion, the assumptions, the overall picture or what the choice is between, brings in the writer's own history, or the document's stated purpose does not match its content."
+   },
+   "noticed_by": [
+    "plain-writing"
+   ],
+   "private_only": false
+  },
+  {
+   "id": "P-40",
+   "group": "書く",
+   "name": {
+    "ja": "文の理屈が中身とずれる",
+    "en": "The logic of the sentences does not match the content"
+   },
+   "what": {
+    "ja": "中身の誤りを言い回しで直そうとしたり、別々の事実を「〜ため」でつないだり、否定を重ねて逆に読ませたりする。",
+    "en": "It tries to fix an error in the content by changing the wording, links separate facts with \"because\", or stacks negatives so the sentence reads the opposite way."
+   },
+   "noticed_by": [
+    "plain-writing"
+   ],
+   "private_only": false
+  },
+  {
+   "id": "P-41",
+   "group": "進め方",
+   "name": {
+    "ja": "AI ができる作業を人の作業として残す",
+    "en": "Leaves work the AI can do to the person"
+   },
+   "what": {
+    "ja": "緑のマージ・やり直し・写し・調べ物など、決まりで人に残すもの（パスワード・アカウント・設定・戻せない一手・お金・法務）でない作業を「ご自身の手で」と人に回す。",
+    "en": "It hands work such as merging a green PR, retrying, copying or looking things up to the person (\"please do this yourself\"), even though it is not work the rules leave to people (passwords, accounts, settings, irreversible steps, money, legal matters)."
+   },
+   "noticed_by": [],
+   "private_only": true
+  },
+  {
+   "id": "P-42",
+   "group": "別の AI に頼むとき",
+   "name": {
+    "ja": "頼んだ側と頼まれた側が互いを待って止まる",
+    "en": "Requester and helper stop, each waiting for the other"
+   },
+   "what": {
+    "ja": "別のセッションの返事を待つと書いて止まり、相手もこちらを待つ。期限と、来なかったときの手を書かない。",
+    "en": "It writes that it is waiting for a reply from another session and stops, while the other side is also waiting for it. It does not write a deadline or what to do if no reply comes."
+   },
+   "noticed_by": [],
+   "private_only": true
+  },
+  {
+   "id": "P-43",
+   "group": "進め方",
+   "name": {
+    "ja": "関連の作業や提案が抜ける（やらなかったこと）",
+    "en": "Related work or suggestions are left out (things not done)"
+   },
+   "what": {
+    "ja": "頼まれた作業の隣にある作業（ほかの機能への当て直し・残作業）や、出すべき改善案を出さない。何も起きないので記録に残らない。",
+    "en": "It does not do work next to what was asked (applying the change to other features, remaining tasks) or does not offer improvements it should. Nothing happens, so nothing is recorded."
+   },
+   "noticed_by": [
+    "report-manners"
+   ],
+   "private_only": false
+  },
+  {
+   "id": "P-44",
+   "group": "進め方",
+   "name": {
+    "ja": "目的を見失ったまま作業が続く",
+    "en": "Work continues after losing sight of the goal"
+   },
+   "what": {
+    "ja": "手段の作業（器・試験・測り直し）が続き、何のための作業かを人が説明できなくなる。",
+    "en": "Work on the means (tools, tests, re-measuring) goes on, and the person can no longer explain what it is for."
+   },
+   "noticed_by": [],
+   "private_only": false
+  }
+ ]
+}
