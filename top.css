@@ -26,3 +26,6 @@ p { margin: 0 0 10px; }
 .button { display: inline-block; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; }
 .button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
 @media (prefers-color-scheme: dark) { .button.primary { color: #111; } }
+
+.figure{margin:20px 0 0}
+.figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
