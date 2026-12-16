@@ -3,7 +3,7 @@
 The top page of https://docs.amate.ai/ .
 
 - This repository holds the top page (`index.html`, Japanese in `ja/index.html`), its style (`top.css`) and the not-found page (`404.html`).
-- `/amate/`, `/apple/`, `/maynae/` and `/idp/` are served from each product's own site. Do not put files under those paths here.
+- `/amate/`, `/apple/`, `/maynae/`, `/idp/` and `/req-tools/` are served from each product's own site. Do not put files under those paths here.
 - Paths in pages are written from the root (`/maynae/`), because the pages are served at https://docs.amate.ai/ .
 - GitHub Pages publishes the `main` branch as is.
 
