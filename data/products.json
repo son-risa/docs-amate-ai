@@ -79,7 +79,7 @@
    "axis": "requirements",
    "solves": "When a system is moved or rebuilt, requirements break without anyone noticing.",
    "how": "Ties each requirement to code through a promise, and lays requirements on a grid to find code that differs from the rules.",
-   "docs": "https://github.com/son-risa/req-tools#readme",
+   "docs": "/req-tools/",
    "public": true,
    "ledger": ".vicara/ledger/",
    "section": "requirements-side"
