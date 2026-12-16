@@ -5,19 +5,19 @@
 :root {
   color-scheme: light;
   --accent: #0b6e69; --accent-ink: #ffffff; --fg: #1b1f23; --muted: #5a6470;
-  --line: #d6dbe0; --bg: #ffffff; --card: #ffffff; --paper: #f7f8f9; --mark: #e8f3f2;
+  --line: #d6dbe0; --bg: #ffffff; --card: #ffffff; --paper: #f7f8f9;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-scheme="light"]) {
     color-scheme: dark;
     --accent: #5cc8bf; --accent-ink: #0d1517; --fg: #e6e9ec; --muted: #9aa5b1;
-    --line: #36404a; --bg: #161b20; --card: #1c2228; --paper: #161b20; --mark: #18302f;
+    --line: #36404a; --bg: #161b20; --card: #1c2228; --paper: #161b20;
   }
 }
 :root[data-scheme="dark"] {
   color-scheme: dark;
   --accent: #5cc8bf; --accent-ink: #0d1517; --fg: #e6e9ec; --muted: #9aa5b1;
-  --line: #36404a; --bg: #161b20; --card: #1c2228; --paper: #161b20; --mark: #18302f;
+  --line: #36404a; --bg: #161b20; --card: #1c2228; --paper: #161b20;
 }
 * { box-sizing: border-box; }
 body {
@@ -27,7 +27,7 @@ body {
 a { color: var(--accent); }
 
 /* ---- The bar at the top ---- */
-.bar { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
+.bar { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid var(--line); }
 .bar-inner { display: flex; align-items: center; gap: 4px; max-width: 1220px; height: 48px; margin: 0 auto; padding: 0 8px; }
 .bar a, .bar button { color: var(--fg); }
 .bar-logo { display: flex; align-items: center; gap: 10px; min-width: 0; margin-right: auto; padding: 0 8px; text-decoration: none; }
