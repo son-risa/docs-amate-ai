@@ -4,7 +4,7 @@
   python3 tools/build.py          write the generated pages and counts
   python3 tools/build.py --check  write nothing; exit 1 if any file differs from what would be generated
 """
-import html, json, re, sys
+import hashlib, html, json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -31,6 +31,20 @@ ICONS = {'logo': '<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="cu
 REPO = "https://github.com/son-risa/docs-amate-ai"
 
 
+def sized(svg: str, px: int) -> str:
+    """An icon with its size written on it, so it stays small even before /top.css arrives."""
+    return svg.replace("<svg ", f'<svg width="{px}" height="{px}" ', 1)
+
+
+def stamp(text: str) -> str:
+    """Point /top.css and /top.js at their current content (?v=<sha256, 10 hex>), so a browser that
+    kept an older copy (top.css is served with a 4-hour max-age) fetches the new one with the page."""
+    for name in ("top.css", "top.js"):
+        v = hashlib.sha256((ROOT / name).read_bytes()).hexdigest()[:10]
+        text = re.sub(rf'"/{re.escape(name)}(\?v=[0-9a-f]*)?"', f'"/{name}?v={v}"', text)
+    return text
+
+
 def bar(rel: str, repo: str = REPO, home: str = "", paths: tuple = ()) -> str:
     """The bar at the top of a page, shaped like the product sites' header: logo and name,
     light/dark switch, language menu, repository link. rel is the page's path in the site.
@@ -50,11 +64,11 @@ def bar(rel: str, repo: str = REPO, home: str = "", paths: tuple = ()) -> str:
     t = {"scheme": "明るい表示と暗い表示を切り替える", "lang": "言語を選ぶ", "repo": "リポジトリを開く"} if ja else \
         {"scheme": "Switch between light and dark", "lang": "Select language", "repo": "Go to repository"}
     return f"""<header class="bar"><nav class="bar-inner" aria-label="{'ヘッダー' if ja else 'Header'}">
-  <a class="bar-logo" href="{home}">{ICONS['logo']}<span class="bar-name">docs.amate.ai</span></a>
-  <button class="bar-icon scheme-toggle" type="button" title="{t['scheme']}" aria-label="{t['scheme']}"><span class="scheme-light">{ICONS['moon']}</span><span class="scheme-dark">{ICONS['sun']}</span></button>
-  <details class="bar-menu"><summary class="bar-icon" title="{t['lang']}" aria-label="{t['lang']}">{ICONS['lang']}</summary>
+  <a class="bar-logo" href="{home}">{sized(ICONS['logo'], 24)}<span class="bar-name">docs.amate.ai</span></a>
+  <button class="bar-icon scheme-toggle" type="button" title="{t['scheme']}" aria-label="{t['scheme']}"><span class="scheme-light">{sized(ICONS['moon'], 22)}</span><span class="scheme-dark">{sized(ICONS['sun'], 22)}</span></button>
+  <details class="bar-menu"><summary class="bar-icon" title="{t['lang']}" aria-label="{t['lang']}">{sized(ICONS['lang'], 22)}</summary>
     <ul><li><a href="{en_path}" hreflang="en" lang="en"{'' if ja else cur}>English</a></li><li><a href="{ja_path}" hreflang="ja" lang="ja"{cur if ja else ''}>日本語</a></li></ul></details>
-  <a class="bar-repo" href="{repo}" title="{t['repo']}">{ICONS['git']}<span>{E(repo.split("github.com/")[1])}</span></a>
+  <a class="bar-repo" href="{repo}" title="{t['repo']}">{sized(ICONS['git'], 20)}<span>{E(repo.split("github.com/")[1])}</span></a>
 </nav></header>"""
 
 
@@ -128,7 +142,7 @@ def group_cards(lang: str) -> str:
 
 
 def outputs() -> dict:
-    out = {"patterns/index.html": patterns_page("en"), "ja/patterns/index.html": patterns_page("ja")}
+    out = {"patterns/index.html": stamp(patterns_page("en")), "ja/patterns/index.html": stamp(patterns_page("ja"))}
     for f in sorted(ROOT.glob("**/*.html")):
         rel = str(f.relative_to(ROOT))
         if rel in out:
@@ -136,7 +150,7 @@ def outputs() -> dict:
         s = f.read_text()
         if "<!--gen:" in s:
             lang = "ja" if rel.startswith("ja/") else "en"
-            out[rel] = fill(s, {"patterns-count": str(len(PATS)), "pattern-groups": group_cards(lang), "bar": bar(rel)})
+            out[rel] = stamp(fill(s, {"patterns-count": str(len(PATS)), "pattern-groups": group_cards(lang), "bar": bar(rel)}))
     return out
 
 
