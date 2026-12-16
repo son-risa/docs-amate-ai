@@ -25,4 +25,10 @@ The failure patterns pages (`patterns/`, `ja/patterns/`) and every `<!--gen:NAME
 
 ## License
 
-MIT (see [`LICENSE`](LICENSE)). The icons in the bar keep their own licenses: Lucide (ISC) and Font Awesome Free (CC BY 4.0; its notice stays inside the SVG, in `ICONS` of `tools/build.py`).
+MIT (see [`LICENSE`](LICENSE)). The icons in the bar (`ICONS` in `tools/build.py`) keep their own licenses:
+
+- book-open, sun, languages: [Lucide](https://lucide.dev), ISC License, Copyright (c) 2026 Lucide Icons and Contributors.
+- moon: Lucide's copy of a [Feather](https://feathericons.com) icon, MIT License, Copyright (c) 2013-present Cole Bemis.
+- git: Font Awesome Free 7.3.1, icons under CC BY 4.0, Copyright 2026 Fonticons, Inc.; its notice stays inside the SVG on every page.
+
+The full license texts are in [`THIRD-PARTY-LICENSES.md`](THIRD-PARTY-LICENSES.md).
