@@ -6,7 +6,7 @@
   "axis": "what it keeps: agent (how AI agents act), requirements (what a system must do), or both",
   "solves": "the trouble it answers, in everyday words, one line",
   "how": "how it answers, one line",
-  "docs": "path of the product's documents on this site",
+  "docs": "path of the product's documents on this site, or its repository's README while it has no pages here",
   "public": "true when the code is public",
   "ledger": "where its promises are kept, relative to its own repository; null when it has none yet",
   "section": "the section of the top page it appears in (see data/page-types.json)"
@@ -20,7 +20,7 @@
    "solves": "In a team chat many people ask at once, but an AI assistant usually serves one person and cannot tell whose request it may act on.",
    "how": "An AI teammate that joins group chats, answers each person in the room, acts within the permissions of whoever asked, and records what it did.",
    "docs": "/amate/",
-   "public": false,
+   "public": true,
    "ledger": ".vicara/ledger/",
    "section": "goal"
   },
@@ -32,7 +32,7 @@
    "solves": "Working with an AI assistant often means leaving what you are doing and copying your screen into a chat.",
    "how": "iPhone and Mac apps that bring the assistant to you; on the Mac it reads only the apps you choose, and you can stop it at any time.",
    "docs": "/apple/",
-   "public": false,
+   "public": true,
    "ledger": ".vicara/ledger/",
    "section": "goal"
   },
@@ -57,7 +57,7 @@
    "how": "Turns experience into manners, gates and bodies that act at the moment of each step.",
    "docs": "/maynae/",
    "public": true,
-   "ledger": null,
+   "ledger": ".vicara/ledger/",
    "section": "agent-side"
   },
   {
@@ -67,8 +67,8 @@
    "axis": "both",
    "solves": "No one can tell whether a rule that was added still works.",
    "how": "Breaks one spot on purpose and checks that a test notices, for each promise.",
-   "docs": "/vicara/",
-   "public": false,
+   "docs": "https://github.com/son-risa/vicara#readme",
+   "public": true,
    "ledger": ".vicara/ledger/",
    "section": "agent-side"
   },
@@ -79,9 +79,9 @@
    "axis": "requirements",
    "solves": "When a system is moved or rebuilt, requirements break without anyone noticing.",
    "how": "Ties each requirement to code through a promise, and lays requirements on a grid to find code that differs from the rules.",
-   "docs": "/req-tools/",
-   "public": false,
-   "ledger": null,
+   "docs": "https://github.com/son-risa/req-tools#readme",
+   "public": true,
+   "ledger": ".vicara/ledger/",
    "section": "requirements-side"
   }
  ]
