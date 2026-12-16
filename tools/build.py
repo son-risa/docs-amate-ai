@@ -26,6 +26,38 @@ T = {
 }
 
 
+ICONS = {'logo': '<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>', 'moon': '<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>', 'sun': '<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>', 'lang': '<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-languages" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>', 'git': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>'}
+
+REPO = "https://github.com/son-risa/docs-amate-ai"
+
+
+def bar(rel: str, repo: str = REPO, home: str = "", paths: tuple = ()) -> str:
+    """The bar at the top of a page, shaped like the product sites' header: logo and name,
+    light/dark switch, language menu, repository link. rel is the page's path in the site.
+    paths gives the English and Japanese pages when they are not / and /ja/ (req-tools copies the
+    bar with ("/req-tools/", "/req-tools/ja/") and its own repo)."""
+    ja = rel.startswith("ja/")
+    path = "/" + re.sub(r"(^|/)index\.html$", r"\1", rel)
+    if rel == "404.html":
+        en_path, ja_path = "/", "/ja/"
+    else:
+        en_path = path[3:] if ja else path
+        ja_path = path if ja else "/ja" + path
+    if paths:
+        en_path, ja_path = paths
+    home = home or ("/ja/" if ja else "/")
+    cur = ' aria-current="page"'
+    t = {"scheme": "明るい表示と暗い表示を切り替える", "lang": "言語を選ぶ", "repo": "リポジトリを開く"} if ja else \
+        {"scheme": "Switch between light and dark", "lang": "Select language", "repo": "Go to repository"}
+    return f"""<header class="bar"><nav class="bar-inner" aria-label="{'ヘッダー' if ja else 'Header'}">
+  <a class="bar-logo" href="{home}">{ICONS['logo']}<span class="bar-name">docs.amate.ai</span></a>
+  <button class="bar-icon scheme-toggle" type="button" title="{t['scheme']}" aria-label="{t['scheme']}"><span class="scheme-light">{ICONS['moon']}</span><span class="scheme-dark">{ICONS['sun']}</span></button>
+  <details class="bar-menu"><summary class="bar-icon" title="{t['lang']}" aria-label="{t['lang']}">{ICONS['lang']}</summary>
+    <ul><li><a href="{en_path}" hreflang="en" lang="en"{'' if ja else cur}>English</a></li><li><a href="{ja_path}" hreflang="ja" lang="ja"{cur if ja else ''}>日本語</a></li></ul></details>
+  <a class="bar-repo" href="{repo}" title="{t['repo']}">{ICONS['git']}<span>{E(repo.split("github.com/")[1])}</span></a>
+</nav></header>"""
+
+
 def patterns_page(lang: str) -> str:
     t = T[lang]
     o = [f"""<!doctype html>
@@ -39,8 +71,10 @@ def patterns_page(lang: str) -> str:
 <link rel="alternate" hreflang="en" href="https://docs.amate.ai/patterns/">
 <link rel="alternate" hreflang="ja" href="https://docs.amate.ai/ja/patterns/">
 <link rel="stylesheet" href="/top.css">
+<script src="/top.js"></script>
 </head>
 <body>
+<!--gen:bar-->{bar(t['path'][1:] + 'index.html')}<!--/gen-->
 <main>
   <header class="hero">
     <p class="eyebrow"><a href="{t['top']}">docs.amate.ai</a> <a class="lang" href="{t['other']}" hreflang="{t['otherlang']}" lang="{t['otherlang']}">{t['otherlabel']}</a></p>
@@ -102,7 +136,7 @@ def outputs() -> dict:
         s = f.read_text()
         if "<!--gen:" in s:
             lang = "ja" if rel.startswith("ja/") else "en"
-            out[rel] = fill(s, {"patterns-count": str(len(PATS)), "pattern-groups": group_cards(lang)})
+            out[rel] = fill(s, {"patterns-count": str(len(PATS)), "pattern-groups": group_cards(lang), "bar": bar(rel)})
     return out
 
 
