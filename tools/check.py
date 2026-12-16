@@ -9,7 +9,7 @@
      has a data-part the kind defines, in the kind's order; required parts are there; only "repeat" parts appear more than
      once; and the page links to the pages the kind lists (the Japanese page to the ja/ ones).
   3. Every link inside the site (href="/...") points at a page or file in this repo. Paths the router sends to other
-     products (/idp/, /apple/, /maynae/, /amate/) are skipped: they are not in this repo.
+     products (/idp/, /apple/, /maynae/, /amate/, /req-tools/) are skipped: they are not in this repo.
 """
 import json, re, sys
 from pathlib import Path
