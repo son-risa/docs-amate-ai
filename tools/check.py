@@ -34,6 +34,12 @@ def exists(href: str) -> bool:
     return (f / "index.html").exists() if path.endswith("/") else f.exists()
 
 
+def has_class(name: str) -> str:
+    """A regex for a class attribute whose value holds the class name (quoted with " or ', or bare)."""
+    n = re.escape(name)
+    return rf"""class\s*=\s*(?:"[^"]*\b{n}\b[^"]*"|'[^']*\b{n}\b[^']*'|{n}(?=[\s>]))"""
+
+
 def main() -> int:
     bad = []
     ps = pages()
@@ -62,8 +68,9 @@ def main() -> int:
         t = (ROOT / p).read_text()
         if "<!--gen:bar-->" not in t or not re.search(r'<script src="/top\.js(\?v=[0-9a-f]+)?"></script>', t):
             bad.append(f"no bar or no /top.js: {p}")
-        outside = re.sub(r"<article\b.*?</article>", "", t, flags=re.S)
-        if 'class="links"' in outside:
+        outside = re.sub(r"<!--.*?-->", "", t, flags=re.S)
+        outside = re.sub(r"<article\b[^>]*\b" + has_class("card") + r"[^>]*>.*?</article>", "", outside, flags=re.S | re.I)
+        if re.search(r"<[a-z]+\b[^>]*\b" + has_class("links"), outside, flags=re.I):
             bad.append(f"links outside a card (make them buttons in <p class=\"actions\">): {p}")
     for p in ps:
         if p in SKIP:
