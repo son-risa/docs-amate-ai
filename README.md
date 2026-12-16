@@ -22,3 +22,13 @@ The failure patterns pages (`patterns/`, `ja/patterns/`) and every `<!--gen:NAME
 ## Page templates
 
 `data/page-types.json` holds the template of each kind of page (top, story, concepts, list): its parts in order, whether each part is required and why, and the pages it must link to. Each `<section>` carries `data-part="NAME"`. A new page must be added to one kind, or `tools/check.py` fails.
+
+## License
+
+MIT (see [`LICENSE`](LICENSE)). The icons in the bar (`ICONS` in `tools/build.py`) keep their own licenses:
+
+- book-open, sun, languages: [Lucide](https://lucide.dev), ISC License, Copyright (c) 2026 Lucide Icons and Contributors.
+- moon: Lucide's copy of a [Feather](https://feathericons.com) icon, MIT License, Copyright (c) 2013-present Cole Bemis.
+- git: Font Awesome Free 7.3.1, icons under CC BY 4.0, Copyright 2026 Fonticons, Inc.; its notice stays inside the SVG on every page.
+
+The full license texts are in [`THIRD-PARTY-LICENSES.md`](THIRD-PARTY-LICENSES.md).
