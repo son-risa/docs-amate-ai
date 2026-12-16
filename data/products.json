@@ -1,5 +1,5 @@
 {
- "_about": "One card per product. The top page and each product page take names, one-line descriptions and links from here, so the same product is never described two ways. Fields marked TODO are filled in by the product's own team. Counts are not written by hand: a tool reads them from the ledger named in \"ledger\" and writes the date it counted.",
+ "_about": "One card per product: names, one-line descriptions and links, kept here so the same product is described one way. No tool reads this file yet: the cards in index.html and ja/index.html are written by hand, so change both pages when a card here changes. Fields marked TODO are filled in by the product's own team.",
  "_fields": {
   "id": "short name used in links and in data-product attributes",
   "kind": "service (people use it) or tool (people build with it)",
@@ -18,7 +18,7 @@
    "kind": "service",
    "axis": "both",
    "solves": "An AI bot colleague for everyone at work.",
-   "how": "Drafts replies and materials from mail, calendars, documents and company data, works on schedules and events, and is used from the web, Slack and the iPhone and Mac apps, acting only within the asker's permissions.",
+   "how": "Drafts replies and materials from mail, calendars, documents and company data, keeps working on a schedule and on incoming events, and is used from the web, Slack and the iPhone and Mac apps, acting only within the asker's permissions.",
    "docs": "/amate/",
    "public": true,
    "ledger": ".vicara/ledger/",

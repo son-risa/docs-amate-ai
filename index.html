@@ -15,7 +15,7 @@
   <header class="hero">
     <p class="eyebrow">docs.amate.ai <a class="lang" href="/ja/" hreflang="ja" lang="ja">日本語</a></p>
     <h1>Even a smart AI makes big mistakes where no one is watching</h1>
-    <p class="lead">AI used to be an assistant that answered one question at a time. Now it is becoming an agent: you hand it a goal, and it works the outside tools itself and carries the work through over <!--measure: length of one handed-over task, from both machines' records-->tens of minutes to hours.</p>
+    <p class="lead">AI used to be an assistant that answered one question at a time. Now it is becoming an agent: you hand it a goal, and it works the outside tools itself and carries the work through over tens of minutes to hours.</p>
     <p class="lead">But the longer you hand it the work, the more troublesome failures start where no one is watching. It searches one part and reports "I checked everything." It sends to the wrong place. It asks what it did not need to ask, and the work stops for hours. A smarter model alone does not make these mistakes go away.</p>
     <p class="lead">What you need is not to ask in words, but to give the rules you must keep the form of a mechanism, and to keep checking with evidence, by breaking it on purpose, that it really works. From here we introduce, in order, the ideas and tools for preventing failures with mechanisms and making the quality of AI and systems certain.</p>
   </header>
@@ -70,9 +70,8 @@
       <li><strong>Stops where it should, and asks only when it must</strong> — not yet</li>
       <li><strong>Turns each failure into the next version</strong> — reached on the building side (promises, and tests checked by breaking code on purpose, turn each fix into a gate); the product does not learn by itself</li>
     </ul>
-    <!--measure: count each product's active promises from its ledger just before publishing (12-11: AMATE 651, AMATE app 31, rust-idp 169)-->
     <div class="grid">
-      <article class="card" data-product="amate"><h3>AMATE</h3><p>An AI bot colleague for everyone at work. Drafts replies and materials from mail, calendars, documents and company data, works on schedules and events, and is used from the web, Slack and the iPhone and Mac apps, acting only within the asker's permissions.</p><p class="links"><a href="/amate/">English</a><a href="/amate/ja/">日本語</a></p></article>
+      <article class="card" data-product="amate"><h3>AMATE</h3><p>An AI bot colleague for everyone at work. Drafts replies and materials from mail, calendars, documents and company data, keeps working on a schedule and on incoming events, and is used from the web, Slack and the iPhone and Mac apps, acting only within the asker's permissions.</p><p class="links"><a href="/amate/">English</a><a href="/amate/ja/">日本語</a></p></article>
       <article class="card" data-product="apple"><h3>AMATE app</h3><p>iPhone and Mac apps that bring the assistant to you; on the Mac it reads only the apps you choose, and you can stop it at any time.</p><p class="links"><a href="/apple/">English</a><a href="/apple/ja/">日本語</a></p></article>
       <article class="card" data-product="idp"><h3>rust-idp</h3><p>A single-organization OpenID Connect provider with passkeys that starts on a free cloud tier and sits beside the sign-in you already have.</p><p class="links"><a href="/idp/">English</a><a href="/idp/ja/">日本語</a></p></article>
     </div>
@@ -82,7 +81,7 @@
     <h2>What we do not do, what we cannot do yet, and what people decide</h2>
     <ul class="list">
       <li><strong>We do not</strong> make models smarter, and failures do not go to zero. A test can show only that the promises we made still hold.</li>
-      <li><strong>Not yet</strong>: a single wrong step can now be stopped on the spot. But finishing a whole piece of work toward its goal alone, and not losing time to waiting, we cannot yet show to have improved.<!--measure: approve-only, minutes waiting for approval, declared-and-stopped: baseline and current values from both machines' scorecards--></li>
+      <li><strong>Not yet</strong>: a single wrong step can now be stopped on the spot. But finishing a whole piece of work toward its goal alone, and not losing time to waiting, we cannot yet show to have improved.</li>
       <li><strong>People decide</strong> what counts as a failure and what to keep. AI proposes and runs the checks.</li>
     </ul>
   </section>
