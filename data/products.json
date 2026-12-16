@@ -1,0 +1,88 @@
+{
+ "_about": "One card per product: names, one-line descriptions and links, kept here so the same product is described one way. No tool reads this file yet: the cards in index.html and ja/index.html are written by hand, so change both pages when a card here changes. Fields marked TODO are filled in by the product's own team.",
+ "_fields": {
+  "id": "short name used in links and in data-product attributes",
+  "kind": "service (people use it) or tool (people build with it)",
+  "axis": "what it keeps: agent (how AI agents act), requirements (what a system must do), or both",
+  "solves": "the trouble it answers, in everyday words, one line",
+  "how": "how it answers, one line",
+  "docs": "path of the product's documents on this site, or its repository's README while it has no pages here",
+  "public": "true when the code is public",
+  "ledger": "where its promises are kept, relative to its own repository; null when it has none yet",
+  "section": "the section of the top page it appears in (see data/page-types.json)"
+ },
+ "products": [
+  {
+   "id": "amate",
+   "name": "AMATE",
+   "kind": "service",
+   "axis": "both",
+   "solves": "An AI bot colleague for everyone at work.",
+   "how": "Drafts replies and materials from mail, calendars, documents and company data, keeps working on a schedule and on incoming events, and is used from the web, Slack and the iPhone and Mac apps, acting only within the asker's permissions.",
+   "docs": "/amate/",
+   "public": true,
+   "ledger": ".vicara/ledger/",
+   "section": "goal"
+  },
+  {
+   "id": "apple",
+   "name": "AMATE app",
+   "kind": "service",
+   "axis": "both",
+   "solves": "Working with an AI assistant often means leaving what you are doing and copying your screen into a chat.",
+   "how": "iPhone and Mac apps that bring the assistant to you; on the Mac it reads only the apps you choose, and you can stop it at any time.",
+   "docs": "/apple/",
+   "public": true,
+   "ledger": ".vicara/ledger/",
+   "section": "goal"
+  },
+  {
+   "id": "idp",
+   "name": "rust-idp",
+   "kind": "service",
+   "axis": "requirements",
+   "solves": "A small organization wants passkey sign-in for its own apps without running a heavy identity system.",
+   "how": "A single-organization OpenID Connect provider with passkeys that starts on a free cloud tier and sits beside the sign-in you already have.",
+   "docs": "/idp/",
+   "public": true,
+   "ledger": ".vicara/ledger/",
+   "section": "goal"
+  },
+  {
+   "id": "maynae",
+   "name": "maynae",
+   "kind": "tool",
+   "axis": "agent",
+   "solves": "AI agents repeat the same mistakes, and written rules alone are not kept.",
+   "how": "Turns experience into manners, gates and bodies that act at the moment of each step.",
+   "docs": "/maynae/",
+   "public": true,
+   "ledger": ".vicara/ledger/",
+   "section": "agent-side"
+  },
+  {
+   "id": "vicara",
+   "name": "vicara",
+   "kind": "tool",
+   "axis": "both",
+   "solves": "No one can tell whether a rule that was added still works.",
+   "how": "Breaks one spot on purpose and checks that a test notices, for each promise.",
+   "docs": "https://github.com/son-risa/vicara#readme",
+   "public": true,
+   "ledger": ".vicara/ledger/",
+   "section": "agent-side"
+  },
+  {
+   "id": "req-tools",
+   "name": "req-tools",
+   "kind": "tool",
+   "axis": "requirements",
+   "solves": "When a system is moved or rebuilt, requirements break without anyone noticing.",
+   "how": "Ties each requirement to code through a promise, and lays requirements on a grid to find code that differs from the rules.",
+   "docs": "https://github.com/son-risa/req-tools#readme",
+   "public": true,
+   "ledger": ".vicara/ledger/",
+   "section": "requirements-side"
+  }
+ ]
+}
