@@ -11,6 +11,8 @@
   3. Every link inside the site (href="/...") points at a page or file in this repo. Paths the router sends to other
      products (/idp/, /apple/, /maynae/, /amate/, /req-tools/) are skipped: they are not in this repo.
   6. Every page, 404.html too, has the bar at the top (<!--gen:bar-->, filled by tools/build.py) and loads /top.js (build.py adds ?v=<content hash> to /top.css and /top.js).
+  7. Links that lead on from a section are buttons in <p class="actions">: plain <p class="links"> is only for the
+     small links at the foot of a card (<article class="card">).
 """
 import json, re, sys
 from pathlib import Path
@@ -30,6 +32,12 @@ def exists(href: str) -> bool:
         return (ROOT / "index.html").exists()
     f = ROOT / path.lstrip("/")
     return (f / "index.html").exists() if path.endswith("/") else f.exists()
+
+
+def has_class(name: str) -> str:
+    """A regex for a class attribute whose value holds the class name (quoted with " or ', or bare)."""
+    n = re.escape(name)
+    return rf"""class\s*=\s*(?:"[^"]*\b{n}\b[^"]*"|'[^']*\b{n}\b[^']*'|{n}(?=[\s>]))"""
 
 
 def main() -> int:
@@ -60,6 +68,10 @@ def main() -> int:
         t = (ROOT / p).read_text()
         if "<!--gen:bar-->" not in t or not re.search(r'<script src="/top\.js(\?v=[0-9a-f]+)?"></script>', t):
             bad.append(f"no bar or no /top.js: {p}")
+        outside = re.sub(r"<!--.*?-->", "", t, flags=re.S)
+        outside = re.sub(r"<article\b[^>]*\b" + has_class("card") + r"[^>]*>.*?</article>", "", outside, flags=re.S | re.I)
+        if re.search(r"<[a-z]+\b[^>]*\b" + has_class("links"), outside, flags=re.I):
+            bad.append(f"links outside a card (make them buttons in <p class=\"actions\">): {p}")
     for p in ps:
         if p in SKIP:
             continue
