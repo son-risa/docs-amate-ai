@@ -17,7 +17,7 @@ The failure patterns pages (`patterns/`, `ja/patterns/`) and every `<!--gen:NAME
 
 ## Look
 
-`top.css` follows the product sites (/amate/, /idp/, /apple/, /maynae/, built with Zensical): their colours (rust-idp's `site/overrides/assets/site.css`), a bar at the top with the language menu, the light/dark switch and the repository, a pill-shaped language link, cards and buttons. When the product sites' look changes, change `top.css` with it. req-tools copies the bar's markup from `bar()` in `tools/build.py` with its own paths and repository.
+`top.css` follows the product sites (/amate/, /idp/, /apple/, /maynae/, built with Zensical): their colours (rust-idp's `site/overrides/assets/site.css`), a bar at the top with the language menu, the light/dark switch and the repository, a pill-shaped language link, cards and buttons. When the product sites' look changes, change `top.css` with it. req-tools copies the bar's markup from `bar()` in `tools/build.py` with its own paths and repository. `top.css` is served with a 4-hour max-age, so `tools/build.py` adds `?v=<content hash>` to every page's `/top.css` and `/top.js`, and the bar's icons carry their own width and height: after changing `top.css` or `top.js`, run `python3 tools/build.py` (CI fails otherwise) and copy the new `?v=` into req-tools' pages.
 
 ## Page templates
 

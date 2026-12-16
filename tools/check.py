@@ -10,7 +10,7 @@
      once; and the page links to the pages the kind lists (the Japanese page to the ja/ ones).
   3. Every link inside the site (href="/...") points at a page or file in this repo. Paths the router sends to other
      products (/idp/, /apple/, /maynae/, /amate/, /req-tools/) are skipped: they are not in this repo.
-  6. Every page, 404.html too, has the bar at the top (<!--gen:bar-->, filled by tools/build.py) and loads /top.js.
+  6. Every page, 404.html too, has the bar at the top (<!--gen:bar-->, filled by tools/build.py) and loads /top.js (build.py adds ?v=<content hash> to /top.css and /top.js).
 """
 import json, re, sys
 from pathlib import Path
@@ -58,7 +58,7 @@ def main() -> int:
                 bad.append(f"broken link in {p}: {href}")
     for p in ps:
         t = (ROOT / p).read_text()
-        if "<!--gen:bar-->" not in t or '<script src="/top.js"></script>' not in t:
+        if "<!--gen:bar-->" not in t or not re.search(r'<script src="/top\.js(\?v=[0-9a-f]+)?"></script>', t):
             bad.append(f"no bar or no /top.js: {p}")
     for p in ps:
         if p in SKIP:
