@@ -22,17 +22,22 @@
 <main>
   <header class="hero">
     <p class="eyebrow">docs.amate.ai · Docs for AMATE and the tools around it <a class="lang" href="/ja/" hreflang="ja" lang="ja">日本語</a></p>
-    <h1>Even a smart AI makes big mistakes where no one is watching</h1>
-    <p class="lead">AI used to be an assistant that answered one question at a time. Now it is becoming an agent: you hand it a goal, and it works the outside tools itself and carries the work through over tens of minutes to hours.</p>
-    <p class="lead">But the longer you hand it the work, the more troublesome failures start where no one is watching. It searches one part and reports "I checked everything." It sends to the wrong place. It asks what it did not need to ask, and the work stops for hours. A smarter model alone does not make these mistakes go away.</p>
-    <p class="lead">What you need is not to ask in words, but to give the rules you must keep the form of a mechanism, and to keep checking with evidence, by breaking it on purpose, that it really works. From here we introduce, in order, the ideas and tools for preventing failures with mechanisms and making the quality of AI and systems certain.</p>
+    <h1>As the world widens, still notice the mistakes</h1>
+    <p class="lead">Until now, people built apps that work computer systems, and used them. Now people build AI apps that work AI. Next, AI agents will themselves build the mechanisms that work the real world (the world of people, society and things).</p>
+    <p class="lead">The line between computers and nature is fading (what Yoichi Ochiai calls "digital nature"). The worlds we work in are widening: from computers that always act the same way, to AI that acts a little differently each time, to a real world no one can fully predict.</p>
+    <p class="lead">The wider the world, the less the builders can watch all of it. So in every world we set two roles: the hands, which make a form that makes mistakes hard to make, and the eyes, which notice mistakes.</p>
+    <p class="lead">The hard part is knowing whether the eyes really work. When days pass with nothing going wrong, you cannot tell whether that is thanks to the eyes or just luck. So we put a mistake in on purpose and check whether the eyes notice, the same way a teacher writes a mistake on the board on purpose to see whether the students notice. In software, this is called mutation testing.</p>
+    <p class="lead">Mutation testing was born in the world of computers that always act the same way, and there it clearly works. With AI that acts differently each time, and in a real world no one can predict, the kind of mistake we put in, and the way we check, will have to change. Even so, we think the idea itself, putting a mistake in on purpose and checking whether the eyes notice, holds in every world. That is the thought we build on.</p>
   </header>
 
-  <section data-part="agent">
-    <h2>From assistant to agent</h2>
-    <p>From one person's assistant at hand to a colleague who joins the team's room, the place of AI is widening too.</p>
-    <figure class="figure"><img src="/img/ai-agent-en.png" alt="Diagram comparing a chat LLM and an AI agent. Left: a person sends a request and the chat LLM returns a response. Right: a person gives a goal, to move a store's online shop to a new platform by the March sale; the AI agent keeps reasoning and deciding, uses tools on the online shop, asks only what it needs and reports back." width="2000" height="800" loading="lazy"></figure>
-    <p class="actions"><a class="button primary" href="/patterns/">Failure patterns (<!--gen:patterns-count-->39<!--/gen-->)</a></p>
+  <section data-part="worlds">
+    <h2>Who works which world, with what</h2>
+    <div class="grid grid3">
+      <article class="card"><h3>1. Computers</h3><p>People build apps that work computer systems. They always act the same way (deterministic).</p><p>Our tools: req-tools (requirements and promises)</p></article>
+      <article class="card"><h3>2. AI</h3><p>People build AI apps that work AI. Asked the same thing, it acts a little differently each time (probabilistic).</p><p>Our tools: maynae (manners, gates, bodies), AMATE</p></article>
+      <article class="card"><h3>3. The real world</h3><p>AI agents build the mechanisms that work the world of people, society and things. Many things are tangled together, and no one can fully predict it (a complex system).</p><p>Our tools: none yet</p></article>
+    </div>
+    <p>We build vicara (break to check) as a tool for all three worlds. Today we use it in 1 and 2.</p>
   </section>
 
   <section data-part="loop">
@@ -43,12 +48,28 @@
       <li><strong>Training a craftsperson</strong>: the master stops the hand, and another pair of eyes checks the work.</li>
       <li><strong>Organizations that learn from failure</strong>: record each accident and fix the system instead of blaming people (aviation is the well-known example).</li>
     </ul>
-    <p>All three repeat one loop: <strong>people decide → give it a form → fix, add or remove</strong>. In upbringing and in training a craftsperson, the learner first gets a form into the hands that makes mistakes hard to make (training the hands), then grows eyes that notice mistakes (training the eyes). Whether the eyes have grown can be checked, for example, by a teacher who writes a mistake on the board on purpose and sees whether the students notice.</p>
-    <p>We make this "put a mistake in on purpose and see whether it is noticed" a fixed step of the loop: <strong>people decide → give it a form → break it on purpose to check → fix, add or remove</strong>. We apply this loop to two things: how AI agents act, and what a system must do.</p>
+    <p>All three repeat one loop: <strong>people decide → give it a form → fix, add or remove</strong>. In upbringing and in training a craftsperson, the learner first gets a form into the hands that makes mistakes hard to make (training the hands), then grows eyes that notice mistakes (training the eyes).</p>
+    <p>To this we add a fixed step: put a mistake in on purpose and check whether the eyes notice. <strong>People decide → give it a form → break it on purpose to check → fix, add or remove</strong>. We apply this loop in each world.</p>
+  </section>
+
+  <section data-part="requirements-side">
+    <h2>World one: computers — what a system must do</h2>
+    <p><strong>The trouble</strong>: when upstream code or the AI's version changes, or a system is moved or rebuilt, requirements break without anyone noticing.</p>
+    <p><strong>Give it a form</strong>: each requirement becomes a "promise" small enough to test in code, tied to the code that keeps it. Laid out on a grid, requirements show code that differs from the rules, permission gaps above all, as bug candidates.</p>
+    <p><strong>Check with evidence</strong>: we break one spot of the code on purpose and see whether the test tied to the promise notices. When a requirement changes, we fix, add or remove promises and check again. This is how a system can be moved or rebuilt without losing quality.</p>
+    <p class="actions"><a class="button primary" href="/req-tools/">req-tools (requirements and promises)</a><a class="button" href="https://github.com/son-risa/vicara#readme">vicara (break to check) on GitHub</a></p>
+  </section>
+
+  <section data-part="agent">
+    <h2>World two: AI — from assistant to agent</h2>
+    <p>AI used to be an assistant that answered one question at a time. Now it is becoming an agent: you hand it a goal, and it works the outside tools itself and carries the work through over tens of minutes to hours. From one person's assistant at hand to a colleague who joins the team's room, the place of AI is widening too.</p>
+    <p>But the longer you hand it the work, the more troublesome failures start where no one is watching. It searches one part and reports "I checked everything." It sends to the wrong place. It asks what it did not need to ask, and the work stops for hours. A smarter model alone does not make these mistakes go away.</p>
+    <figure class="figure"><img src="/img/ai-agent-en.png" alt="Diagram comparing a chat LLM and an AI agent. Left: a person sends a request and the chat LLM returns a response. Right: a person gives a goal, to move a store's online shop to a new platform by the March sale; the AI agent keeps reasoning and deciding, uses tools on the online shop, asks only what it needs and reports back." width="2000" height="800" loading="lazy"></figure>
+    <p class="actions"><a class="button primary" href="/patterns/">Failure patterns (<!--gen:patterns-count-->39<!--/gen-->)</a></p>
   </section>
 
   <section data-part="agent-side">
-    <h2>Side one: how AI agents act</h2>
+    <h2>Giving AI's actions a form</h2>
     <p><strong>The trouble</strong>: AI repeats the same mistakes. Rules written in words are dropped in the middle of long work.</p>
     <p><strong>Give it a form</strong>: each failure we lived through becomes one of three forms that act at every step of the work.</p>
     <div class="grid grid3">
@@ -61,12 +82,11 @@
     <p class="actions"><a class="button primary" href="/maynae/">maynae (manners, gates, bodies)</a><a class="button" href="https://github.com/son-risa/vicara#readme">vicara (break to check) on GitHub</a></p>
   </section>
 
-  <section data-part="requirements-side">
-    <h2>Side two: what a system must do</h2>
-    <p><strong>The trouble</strong>: when upstream code or the AI's version changes, or a system is moved or rebuilt, requirements break without anyone noticing.</p>
-    <p><strong>Give it a form</strong>: each requirement becomes a "promise" small enough to test in code, tied to the code that keeps it. Laid out on a grid, requirements show code that differs from the rules, permission gaps above all, as bug candidates.</p>
-    <p><strong>Check with evidence</strong>: here too, we break one spot of the code on purpose and see whether the test tied to the promise notices. When a requirement changes, we fix, add or remove promises and check again. This is how a system can be moved or rebuilt without losing quality.</p>
-    <p class="actions"><a class="button primary" href="/req-tools/">req-tools (requirements and promises)</a><a class="button" href="https://github.com/son-risa/vicara#readme">vicara (break to check) on GitHub</a></p>
+  <section data-part="real-world">
+    <h2>World three: the real world — next</h2>
+    <p>This is where AI agents build the mechanisms that work the world of people, society and things. We have built nothing here yet.</p>
+    <p>In this world, breaking one spot of code will not work as it is. We expect it to look more like this: put a mistake into what a decision is based on, run it dozens of times, and look at how often it is noticed. There are clues. Large online services deliberately cause failures in running systems to check that they notice and recover (chaos engineering).</p>
+    <p>Whether mutation testing works in this world is still an idea.</p>
   </section>
 
   <section data-part="goal">
@@ -90,7 +110,7 @@
     <h2>What we do not do, what we cannot do yet, and what people decide</h2>
     <ul class="list">
       <li><strong>We do not</strong> make models smarter, and failures do not go to zero. A test can show only that the promises we made still hold.</li>
-      <li><strong>Not yet</strong>: a single wrong step can now be stopped on the spot. But finishing a whole piece of work toward its goal alone, and not losing time to waiting, we cannot yet show to have improved.</li>
+      <li><strong>Not yet</strong>: a single wrong step can now be stopped on the spot. But finishing a whole piece of work toward its goal alone, and not losing time to waiting, we cannot yet show to have improved. We have not yet built anything that works the real world.</li>
       <li><strong>People decide</strong> what counts as a failure and what to keep. AI proposes and runs the checks.</li>
     </ul>
   </section>
