@@ -9,7 +9,7 @@
      has a data-part the kind defines, in the kind's order; required parts are there; only "repeat" parts appear more than
      once; and the page links to the pages the kind lists (the Japanese page to the ja/ ones).
   3. Every link inside the site (href="/...") points at a page or file in this repo. Paths the router sends to other
-     products (/idp/, /apple/, /maynae/, /amate/, /req-tools/) are skipped: they are not in this repo.
+     products (/idp/, /apple/, /maynae/, /amate/, /req-tools/, /vicara/) are skipped: they are not in this repo.
   6. Every page, 404.html too, has the bar at the top (<!--gen:bar-->, filled by tools/build.py) and loads /top.js (build.py adds ?v=<content hash> to /top.css and /top.js).
   7. Links that lead on from a section are buttons in <p class="actions">: plain <p class="links"> is only for the
      small links at the foot of a card (<article class="card">).
@@ -18,7 +18,7 @@ import json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OTHER = ("/idp/", "/apple/", "/maynae/", "/amate/", "/req-tools/")
+OTHER = ("/idp/", "/apple/", "/maynae/", "/amate/", "/req-tools/", "/vicara/")
 SKIP = {"404.html"}
 
 
