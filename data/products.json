@@ -67,7 +67,7 @@
    "worlds": [1, 2],
    "solves": "No one can tell whether a rule that was added still works.",
    "how": "Breaks one spot on purpose and checks that a test notices, for each promise.",
-   "docs": "https://github.com/son-risa/vicara#readme",
+   "docs": "/vicara/",
    "public": true,
    "ledger": ".vicara/ledger/",
    "section": "worlds"
