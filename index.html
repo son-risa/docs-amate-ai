@@ -34,10 +34,10 @@
     <h2>Who works which world, with what</h2>
     <div class="grid grid3">
       <article class="card"><h3>1. Computers</h3><p>People build apps that work computer systems. Computers always act the same way (deterministic).</p><p>Our tools: req-tools (requirements and promises)</p></article>
-      <article class="card"><h3>2. AI</h3><p>People build AI apps that work AI. Asked the same thing, it acts a little differently each time (probabilistic).</p><p>Our tools: maynae (manners, gates, bodies), AMATE</p></article>
-      <article class="card"><h3>3. The real world</h3><p>AI agents build the mechanisms that work the world of people, society and things. Many things are tangled together, and no one can fully predict it (a complex system).</p><p>Our tools: none yet</p></article>
+      <article class="card"><h3>2. AI</h3><p>People build AI apps that work AI. Asked the same thing, it acts a little differently each time (probabilistic).</p><p>Our tools: AMATE</p></article>
+      <article class="card"><h3>3. The real world</h3><p>AI agents build the mechanisms that work the world of people, society and things. Many things are tangled together, and no one can fully predict it (a complex system).</p><p>Our tools: maynae (manners, gates, bodies), starting where agents act on people and society</p></article>
     </div>
-    <p>We build vicara (break to check) as a tool for all three worlds. Today we use it in 1, and in 2 only on the gates' code, not on how the AI itself acts.</p>
+    <p>We build vicara (break to check) as a tool for all three worlds. Today we use it in 1, and in 3 only on the gates' code, not on how the AI itself acts.</p>
   </section>
 
   <section data-part="loop">
@@ -69,7 +69,8 @@
   </section>
 
   <section data-part="agent-side">
-    <h2>Giving AI's actions a form</h2>
+    <h2>World three: the real world — the hands and eyes of AI agents</h2>
+    <p>AI agents now act on people and society: they send mail and notices, publish to public places and run production systems. Each such step needs a guard.</p>
     <p><strong>The trouble</strong>: AI repeats the same mistakes. Rules written in words are dropped in the middle of long work.</p>
     <p><strong>Give it a form</strong>: each failure we lived through becomes one of three forms that act at every step of the work.</p>
     <div class="grid grid3">
@@ -83,10 +84,10 @@
   </section>
 
   <section data-part="real-world">
-    <h2>World three: the real world — next</h2>
-    <p>This is where AI agents build the mechanisms that work the world of people, society and things. We have built nothing here yet.</p>
-    <p>In this world, breaking one spot of code will probably not work as it is. We expect it to look more like this: put a mistake into what a decision is based on, run it dozens of times, and look at how often it is noticed. There are clues. Large online services deliberately cause failures in running systems to check that they notice and recover (chaos engineering).</p>
-    <p>Whether mutation testing works in this world is still an idea.</p>
+    <h2>Beyond world three: the world of things — next</h2>
+    <p>maynae watches only what is done through a screen. We have built nothing yet for machines, sites or other things.</p>
+    <p>Here, breaking one spot of code will probably not work as it is. We expect it to look more like this: put a mistake into what a decision is based on, run it dozens of times, and look at how often it is noticed. There are clues. Large online services deliberately cause failures in running systems to check that they notice and recover (chaos engineering).</p>
+    <p>Whether mutation testing works here is still an idea.</p>
   </section>
 
   <section data-part="goal">
@@ -110,7 +111,7 @@
     <h2>What we do not do, what we cannot do yet, and what people decide</h2>
     <ul class="list">
       <li><strong>We do not</strong> make models smarter, and failures do not go to zero. A test can show only that the promises we made still hold.</li>
-      <li><strong>Not yet</strong>: a single wrong step can now be stopped on the spot. But finishing a whole piece of work toward its goal alone, and not losing time to waiting, we cannot yet show to have improved. We have not yet built anything that works the real world.</li>
+      <li><strong>Not yet</strong>: a single wrong step can now be stopped on the spot. But finishing a whole piece of work toward its goal alone, and not losing time to waiting, we cannot yet show to have improved. We have not yet reached anything that works things (machines, sites).</li>
       <li><strong>People decide</strong> what counts as a failure and what to keep. AI proposes and runs the checks.</li>
     </ul>
   </section>
