@@ -4,10 +4,12 @@
   "top": {
    "pages": ["index.html"],
    "parts": [
-    {"name": "agent", "required": true, "why": "Readers need to know what an AI agent is, and that its failures happen where no one is watching, before the rest makes sense."},
-    {"name": "loop", "required": true, "why": "The one pattern every later section repeats: decide, give it a form, break it on purpose to check, fix. Shown first so the two sides read as one method."},
-    {"name": "agent-side", "required": true, "why": "The pattern applied to how AI agents act (maynae, vicara)."},
-    {"name": "requirements-side", "required": true, "why": "The same pattern applied to what a system must do (req-tools, vicara)."},
+    {"name": "worlds", "required": true, "why": "The three worlds, who works each and with what tools: computers (deterministic), AI (probabilistic), the real world (a complex system). Shown first so every later section has a place."},
+    {"name": "loop", "required": true, "why": "The one pattern every world repeats: decide, give it a form, break it on purpose to check, fix."},
+    {"name": "requirements-side", "required": true, "why": "World one, computers: the pattern applied to what a system must do (req-tools, vicara)."},
+    {"name": "agent", "required": true, "why": "World two, AI: what an AI agent is, and that its failures happen where no one is watching."},
+    {"name": "agent-side", "required": true, "why": "World two, AI: the pattern applied to how AI agents act (maynae, vicara)."},
+    {"name": "real-world", "required": true, "why": "World three, the real world: what we expect breaking on purpose to look like there, and that we have built nothing yet."},
     {"name": "goal", "required": true, "why": "What we aim for and how far each service has reached, so no claim is read as more than it is."},
     {"name": "limits", "required": true, "why": "What we do not do, what we cannot do yet, and what people decide."},
     {"name": "next", "required": false, "why": "Why open source, what we want to try next, and where to read more."}
