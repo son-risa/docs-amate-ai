@@ -9,7 +9,7 @@
   "docs": "path of the product's documents on this site, or its repository's README while it has no pages here",
   "public": "true when the code is public",
   "ledger": "where its promises are kept, relative to its own repository; null when it has none yet",
-  "section": "the section of the top page it appears in (see data/page-types.json)"
+  "section": "the section of the top page that describes it (see data/page-types.json); it may also be linked from other sections"
  },
  "products": [
   {
@@ -70,7 +70,7 @@
    "docs": "https://github.com/son-risa/vicara#readme",
    "public": true,
    "ledger": ".vicara/ledger/",
-   "section": "agent-side"
+   "section": "worlds"
   },
   {
    "id": "req-tools",
