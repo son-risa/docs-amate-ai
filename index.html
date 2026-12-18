@@ -85,10 +85,16 @@
   </section>
 
   <section data-part="real-world">
-    <h2>World three, further on: the world of things — next</h2>
-    <p>maynae watches only what agents do through software. We have built nothing yet for machines, work sites or other things.</p>
-    <p>Here, breaking one spot of code will probably not work as it is. We expect it to look more like this: put a mistake into what a decision is based on, run it dozens of times, and look at how often it is noticed. There are clues. Large online services deliberately cause failures in running systems to check that they notice and recover (chaos engineering).</p>
-    <p>Whether mutation testing works here is still an idea.</p>
+    <h2>World three, further on: robots (physical AI) — next</h2>
+    <p>maynae watches only what agents do through software. We have built nothing yet for robots or anything else that moves things.</p>
+    <p>Still, robot research is starting to show the same pattern.</p>
+    <ul class="list">
+      <li><strong>Hands</strong>: before a robot moves, its plan is checked against safety rules and corrected (<a href="https://arxiv.org/abs/2503.07885">RoboGuard</a>).</li>
+      <li><strong>Eyes</strong>: tests built from risky scenes that measure safety before, during and after a task (<a href="https://arxiv.org/abs/2609.21223">SafeStage</a>).</li>
+      <li><strong>Checking the eyes</strong>: research on mutation testing for industrial robots. Instead of changing one character of code, it breaks things on purpose at the level of movements, gripper actions and sensor noise (<a href="https://arxiv.org/abs/2511.14432">mutation testing for industrial robots</a>; it was tried on one scenario).</li>
+      <li><strong>A place to practise</strong>: research that tests robot policies inside a world model (an AI that recreates the world as video) instead of running a real robot (<a href="https://arxiv.org/abs/2506.00613">WorldGym</a>).</li>
+    </ul>
+    <p>We think the pattern we grew in software can join this work. Whether mutation testing works for robots is still an idea.</p>
   </section>
 
   <section data-part="goal">
@@ -112,7 +118,7 @@
     <h2>What we do not do, what we cannot do yet, and what people decide</h2>
     <ul class="list">
       <li><strong>We do not</strong> make models smarter, and failures do not go to zero. A test can show only that the promises we made still hold.</li>
-      <li><strong>Not yet</strong>: a single wrong step can now be stopped on the spot. But finishing a whole piece of work toward its goal alone, and not losing time to waiting, we cannot yet show to have improved. We have not yet reached work that handles things (machines, work sites).</li>
+      <li><strong>Not yet</strong>: a single wrong step can now be stopped on the spot. But finishing a whole piece of work toward its goal alone, and not losing time to waiting, we cannot yet show to have improved. We have not yet reached robots or anything else that moves things.</li>
       <li><strong>People decide</strong> what counts as a failure and what to keep. AI proposes and runs the checks.</li>
     </ul>
   </section>
