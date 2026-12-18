@@ -61,6 +61,7 @@
 
   <section data-part="requirements-side">
     <h2>World one: computers — what a system must do</h2>
+    <p>From here on, we apply this loop to the three worlds, one at a time. We start with computers, where checking is easiest. A computer acts the same way every time it gets the same input, so once we decide how it must act, a test can say yes or no. We built the loop here first, and are taking it on to AI and to the real world.</p>
     <p><strong>The trouble</strong>: when upstream code or the AI's version changes, or a system is moved or rebuilt, requirements break without anyone noticing.</p>
     <p><strong>Give it a form</strong>: each requirement becomes a "promise" small enough to test in code, tied to the code that keeps it. Laid out on a grid, requirements show code that differs from the rules, permission gaps above all, as bug candidates.</p>
     <p><strong>Check with evidence</strong>: we break one spot of the code on purpose and see whether the test tied to the promise notices. When a requirement changes, we fix, add or remove promises and check again. This is how a system can be moved or rebuilt without losing quality.</p>
