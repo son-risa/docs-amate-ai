@@ -7,10 +7,11 @@
     {"name": "worlds", "required": true, "why": "The three worlds, who works each and with what tools: computers (deterministic), AI (probabilistic), the real world (a complex system). Shown first so every later section has a place."},
     {"name": "loop", "required": true, "why": "The one pattern every world repeats: decide, give it a form, break it on purpose to check, fix; and four things we take from Black Box Thinking (accept failure honestly, do not punish it, do not demand perfection, aim to keep every record)."},
     {"name": "requirements-side", "required": true, "why": "World one, computers: the pattern applied to what a system must do (req-tools, vicara)."},
-    {"name": "agent", "required": true, "why": "World two, AI: what an AI agent is, that its failures happen where no one is watching, and AMATE, where world one's method is used most (promises and mutation testing on its code, not on the AI's answers)."},
+    {"name": "agent", "required": true, "why": "World two, AI: what an AI agent is, that its failures happen where no one is watching, and that AMATE uses world one's method on its code, not on the AI's answers (numbers in track-record)."},
     {"name": "agent-side", "required": true, "why": "World three, first step: the pattern applied to how AI agents act on people and society (maynae, vicara)."},
     {"name": "real-world", "required": true, "why": "World three, further on, robots (physical AI): that we have built nothing there yet, and the research that shows the same pattern (hands, eyes, checking the eyes, a place to practise), with sources."},
     {"name": "goal", "required": true, "why": "What we aim for and how far each service has reached, so no claim is read as more than it is."},
+    {"name": "track-record", "required": true, "why": "vicara's track record: promises and mutation targets per system, counted from each public ledger with the date, what it shows and what it does not; all three worlds rest on it."},
     {"name": "limits", "required": true, "why": "What we do not do, what we cannot do yet, and what people decide."},
     {"name": "next", "required": false, "why": "Why open source, and what comes next."}
    ],

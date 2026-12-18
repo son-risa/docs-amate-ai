@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://docs.amate.ai/ja/">
 <link rel="alternate" hreflang="en" href="https://docs.amate.ai/">
 <link rel="alternate" hreflang="ja" href="https://docs.amate.ai/ja/">
-<link rel="stylesheet" href="/top.css?v=efe83ca13d">
+<link rel="stylesheet" href="/top.css?v=b13c67c5f7">
 <script src="/top.js?v=119db265e3"></script>
 </head>
 <body>
@@ -76,7 +76,7 @@
     <p>これまでの AI は、人が質問すれば答える「一問一答の助手」でした。いまは、目的を渡すだけで外部の道具を自ら操り、数十分から数時間にわたって仕事をやり遂げる「エージェント型」へと進化しています。1 人の手元の助手から、チームの部屋に入る同僚へと、AI の居場所も広がっています。</p>
     <p>けれど、任せる時間が延びるほど、人の目の届かない所で厄介な失敗が起き始めます。一部だけを探して「全部確認しました」と報告する。送り先を取り違える。聞かなくてよいことを尋ねて、何時間も作業を止めてしまう——。こうしたミスは、AI の頭の良さだけでは無くなりません。</p>
     <figure class="figure"><img src="/img/ai-agent-ja.png" alt="従来の対話型 LLM と AI エージェントの違いの図。左: 人がリクエストを送り、対話型 LLM がレスポンスを返す。右: 人が「雑貨店の EC サイトを 3 月のセールまでに新規プラットフォームに移行してください」と目的を渡すと、AI エージェントが推論と判断を続け、ツールで EC サイトを操作し、必要なことだけを聞いて結果を報告する。" width="2000" height="800" loading="lazy"></figure>
-    <p><strong>いちばん実績がある所</strong>: AI アプリの AMATE には、世界その 1 と同じやり方を当てています。要件を 800 を超える「約束」にして実装と結び、2,000 を超える変異の的で、実装をわざと壊しては、試験が気づくかを確かめています（2026 年 12 月時点）。確かめているのは AMATE のコードのうち、いつも同じに動くべき所で、AI の答えそのものではありません。</p>
+    <p>AI アプリの AMATE にも、世界その 1 と同じやり方（約束と変異試験）を当てています。確かめているのは AMATE のコードのうち、いつも同じに動くべき所で、AI の答えそのものではありません。数は <a href="#track-record">vicara の実績</a> にあります。</p>
     <p class="actions"><a class="button primary" href="/amate/ja/">AMATE</a><a class="button" href="/ja/patterns/">失敗のパターン集（<!--gen:patterns-count-->39<!--/gen--> 個）</a></p>
   </section>
 
@@ -125,6 +125,23 @@
       <article class="card" data-product="apple"><h3>AMATE アプリ</h3><p>AI の助手に頼むには、いまの作業を離れ、画面の中身をチャットへ写すことが多い。助手を手元に呼ぶ iPhone と Mac のアプリ。Mac では選んだアプリだけを読み、いつでも止められる。</p><p class="links"><a href="/apple/">English</a><a href="/apple/ja/">日本語</a></p></article>
       <article class="card" data-product="idp"><h3>rust-idp</h3><p>小さな組織が、重い認証の仕組みを動かさずに、自社のアプリへパスキーのサインインを入れたい。パスキーで入る、1 組織向けの OpenID Connect の提供者。クラウドの無料枠で始められ、いまあるサインインの横に置ける。</p><p class="links"><a href="/idp/">English</a><a href="/idp/ja/">日本語</a></p></article>
     </div>
+  </section>
+
+  <section data-part="track-record" id="track-record">
+    <h2>vicara の実績: 約束と変異試験</h2>
+    <p>3 つの世界の確かめは、どれも vicara の変異試験にかかっています。約束ごとに「ここを壊せば、この試験が赤になるはず」という変異の的を台帳に書き、vicara の道具で実装を 1 か所ずつわざと壊して、試験が本当に赤になるかを確かめます。</p>
+    <div class="scroll"><table>
+      <tr><th>システム</th><th>守っているもの</th><th>約束</th><th>変異の的</th></tr>
+      <tr><td><a href="https://github.com/son-risa/amate/tree/main/.vicara/ledger">AMATE</a></td><td>AI アプリのコード（権限や記録など、いつも同じに動くべき所）</td><td>有効 766（引退 106、計 872）</td><td>1,654</td></tr>
+      <tr><td><a href="https://github.com/son-risa/rust-idp/tree/main/.vicara/ledger">rust-idp</a></td><td>パスキーのサインイン</td><td>有効 171（引退 3、計 174）</td><td>200</td></tr>
+      <tr><td><a href="https://github.com/son-risa/maynae/tree/main/.vicara/ledger">maynae</a></td><td>AI エージェントの門</td><td>有効 176（引退 1、計 177）</td><td>790</td></tr>
+      <tr><td><a href="https://github.com/son-risa/vicara/tree/main/.vicara/ledger">vicara</a></td><td>vicara 自身</td><td>有効 266（引退 180、候補 1、計 447）</td><td>1,336</td></tr>
+      <tr><td><a href="https://github.com/son-risa/amate-apple/tree/main/.vicara/ledger">amate-apple</a></td><td>iPhone と Mac のアプリ</td><td>有効 32</td><td>45</td></tr>
+      <tr><td><a href="https://github.com/son-risa/req-tools/tree/main/.vicara/ledger">req-tools</a></td><td>要件と約束の道具</td><td>有効 27</td><td>32</td></tr>
+    </table></div>
+    <p>数は、2026 年 12 月 18 日に、各 repo の公開の台帳（<code>.vicara/ledger/</code>）で数えました。表のシステム名から、その台帳を開けます。</p>
+    <p>ここから分かるのは、約束の見張りが働いているかです。壊しても試験が気づかなければ（生き残った変異）、その約束は見張られていないと分かります。不具合が実際に減ったかは、まだ測っていません。</p>
+    <p class="actions"><a class="button primary" href="/vicara/ja/">vicara（壊して確かめる）</a></p>
   </section>
 
   <section data-part="limits">
