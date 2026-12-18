@@ -11,7 +11,7 @@
     {"name": "agent-side", "required": true, "why": "World three, first step: the pattern applied to how AI agents act on people and society (maynae, vicara)."},
     {"name": "real-world", "required": true, "why": "World three, further on, robots (physical AI): that we have built nothing there yet, and the research that shows the same pattern (hands, eyes, checking the eyes, a place to practise), with sources."},
     {"name": "goal", "required": true, "why": "What we aim for and how far each service has reached, so no claim is read as more than it is."},
-    {"name": "track-record", "required": true, "why": "vicara's track record: promises and mutation targets per system, counted from each public ledger with the date, what it shows and what it does not; all three worlds rest on it."},
+    {"name": "track-record", "required": true, "why": "vicara's track record: promises and mutation targets per system, counted from each public ledger with the date, what it shows and what it does not; the checking in each world today uses it."},
     {"name": "limits", "required": true, "why": "What we do not do, what we cannot do yet, and what people decide."},
     {"name": "next", "required": false, "why": "Why open source, and what comes next."}
    ],
