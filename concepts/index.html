@@ -32,7 +32,7 @@
     <p>This page follows one scene: an AI agent sets a date for a meeting of ten people and sends the invitation. The instructions we give the AI for this job fall into six kinds, by their grounds.</p>
     <div class="scroll"><table>
       <tr><th>Kind of grounds</th><th>In this scene</th></tr>
-      <tr><td><strong>Rules</strong> (the world's rules: law, contracts, industry standards)</td><td>Do not put a meeting outside the working hours set by law.</td></tr>
+      <tr><td><strong>Rules</strong> (the world's rules: law, contracts, industry standards)</td><td>Do not book a meeting that would push anyone past the legal limit on working hours.</td></tr>
       <tr><td><strong>Norms</strong> (the organisation's rules: policies, requirements)</td><td>Our company holds no meetings on Friday afternoons. An invitation that includes people from outside is checked by a person before it is sent.</td></tr>
       <tr><td><strong>Experience</strong> (what we learned by measuring: records of failure)</td><td>The records showed a failure where the time difference with someone abroad was mixed up. So we made a procedure that writes the other person's time zone next to the time and checks it (an example for explanation).</td></tr>
       <tr><td><strong>Examples</strong> (good and bad shown by samples, when it is hard to put into words)</td><td>Samples of good and bad invitations. Care for the other person cannot be written out in full.</td></tr>
@@ -53,13 +53,14 @@
       <tr><td>References</td><td>The source.</td></tr>
       <tr><td>Solving methods</td><td>No one. A machine judges whether they are right.</td></tr>
     </table></div>
-    <p>Of these, only what we can change by measuring again, that is experience, may change as AI gets smarter. If the AI stops mixing up time differences, the procedure that checks them is no longer needed. But the working-hours rule and the Friday-afternoon rule stay, however smart the AI becomes.</p>
+    <p>Of these, only what we can change by measuring again, that is experience, may become unneeded as a whole as AI gets smarter. For the other kinds, at most the wording or the number of samples may shrink, and the promise stays. If the AI stops mixing up time differences, the procedure that checks them is no longer needed. But the working-hours rule and the Friday-afternoon rule stay, however smart the AI becomes.</p>
   </section>
 
   <section data-part="checking">
     <h2>The checking layer: the same for every kind</h2>
     <p>We check every kind of instruction the same way. The instruction becomes a <strong>promise</strong> (a statement a test can answer yes or no). A <strong>promise test</strong> checks whether what the AI does matches the promise, and <strong>mutation testing</strong> checks whether that promise test really works: we break the mechanism that keeps the promise on purpose, and see whether the promise test turns red.</p>
-    <aside class="card"><p><strong>What we check is whether what the AI does matches the statement we decided.</strong> We do not check whether the law or the policy itself is right. For example, the promise test for "do not put a meeting outside working hours" checks that the AI does not book a meeting then. It does not test the law.</p></aside>
+    <p>This is how the checking layer is meant to work. Today we run it on code that keeps rules, norms and experience (rust-idp, AMATE, maynae's gates); the rows of the next table for examples, references and solving methods are not running yet.</p>
+    <aside class="card"><p><strong>What we check is whether what the AI does matches the statement we decided.</strong> We do not check whether the law or the policy itself is right. For example, the promise test for "do not book a meeting that would push anyone past the legal limit on working hours" checks that the AI does not book such a meeting. It does not test the law.</p></aside>
   </section>
 
   <section data-part="differences">
@@ -85,12 +86,12 @@
   <section data-part="choosing">
     <h2>The choosing layer</h2>
     <p>Several grounds can apply to one scene. Say an urgent meeting with outside guests can only fit everyone on a Friday afternoon: the AI has to choose between the urgency and the Friday-afternoon rule. The layer that chooses which grounds come first and records why we call the <strong>choosing layer</strong>.</p>
-    <p>A wrong choice (choosing the wrong procedure) is counted as a different failure from a slip (doing the chosen procedure wrong). The records of choices are checked too.</p>
+    <p>We plan to count a wrong choice (choosing the wrong procedure) as a different failure from a slip (doing the chosen procedure wrong), and to check the records of choices too (not built yet).</p>
   </section>
 
   <section data-part="upgrade">
     <h2>When the AI's version goes up</h2>
-    <p>With the new AI, we remove the paragraphs of an instruction one at a time, run it, and see whether what it does changes. If it changes, that paragraph still works, so we keep it. If it does not change, what we do depends on the kind.</p>
+    <p>We are trying this: with the new AI, we remove the paragraphs of an instruction one at a time, run it, and see whether what it does changes. If it changes, that paragraph still works, so we keep it. If it does not change, what we do depends on the kind.</p>
     <div class="scroll"><table>
       <tr><th>Kind</th><th>If removing it changes nothing</th></tr>
       <tr><td>Rules, norms</td><td>The instruction text may be shortened. <strong>The promise and its promise test stay</strong>, because the duty to keep it has nothing to do with how smart the AI is.</td></tr>
@@ -110,9 +111,9 @@
   <section data-part="related">
     <h2>Fields that sort things in a similar way</h2>
     <ul class="list">
-      <li><strong>Research on human error</strong>: Rasmussen sorted human behaviour into three levels: movements the hands have learned, "in this case, do this" procedures, and thinking through a new situation. Error classifications built on this separate choosing the wrong procedure from doing a procedure wrong. This is close to how we separate the choosing layer and the checking layer.</li>
+      <li><strong>Research on human error</strong>: Rasmussen (1983, IEEE Transactions on Systems, Man, and Cybernetics) sorted human behaviour into three levels: movements the hands have learned, "in this case, do this" procedures, and thinking through a new situation. Error classifications built on this separate choosing the wrong procedure from doing a procedure wrong. This is close to how we separate the choosing layer and the checking layer.</li>
       <li><strong>Evidence-based medicine</strong>: <a href="https://www.bmj.com/content/312/7023/71">Sackett and colleagues (1996)</a> described deciding by combining outside research evidence with a doctor's experience, and wrote that outside evidence does not replace that experience. This is close to our references and experience, and the choosing layer that combines them.</li>
-      <li><strong>Sorting learning goals</strong>: the revised Bloom's taxonomy sorts knowledge into factual, conceptual, procedural and metacognitive (knowing how you think, and when to use what). Metacognition is close to our choosing layer.</li>
+      <li><strong>Sorting learning goals</strong>: the revised Bloom's taxonomy (Anderson and Krathwohl, eds., 2001) sorts knowledge into factual, conceptual, procedural and metacognitive (knowing how you think, and when to use what). Metacognition is close to our choosing layer.</li>
       <li><strong>Skills for AI agents</strong>: <a href="https://agentskills.io/">Agent Skills</a> is a standard that defines a skill as a folder of procedural knowledge. As far as we know, there is no rule yet for sorting what is in a skill by its kind of grounds.</li>
     </ul>
   </section>
@@ -142,7 +143,7 @@
       <dt>Family</dt><dd>A recurring shape of failure, gathered together.</dd>
       <dt>Learning process</dt><dd>The mechanism that carries experience: audit log → spans → families → new promises, tests and mutation targets, fixed instructions.</dd>
       <dt>Choosing layer</dt><dd>The layer that chooses which of the grounds that apply to a scene comes first, and records why.</dd>
-      <dt>Wrong choice, slip</dt><dd>A wrong choice is choosing the wrong procedure; a slip is doing the chosen procedure wrong. Counted as different failures.</dd>
+      <dt>Wrong choice, slip</dt><dd>A wrong choice is choosing the wrong procedure; a slip is doing the chosen procedure wrong. We plan to count them as different failures (not built yet).</dd>
       <dt>Manners, gates, bodies</dt><dd>The three forms in which maynae makes instructions work. Manners are procedures for "in this case, go this way"; gates stop a forbidden action on the spot; bodies are small AIs that read with other eyes.</dd>
       <dt>Hands and eyes</dt><dd>Hands are forms that make mistakes hard to make (manners, gates); eyes are ways of noticing mistakes (tests, bodies).</dd>
     </dl>
