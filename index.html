@@ -108,16 +108,17 @@
   </section>
 
   <section data-part="goal">
-    <h2>The AI agent we aim for, and how far we have reached</h2>
-    <p>Everything about the three worlds above serves one end: being able to trust AI agents with work. Here is the AI agent we aim for, and how far we have reached.</p>
+    <h2>The AI agent we aim for, and what AMATE can do today</h2>
+    <p>The three worlds above share one loop. Where we most want it to pay off is in AI agents that people can trust with work.</p>
     <p>We aim for rooms where many people bring good ideas together and move toward agreement instead of quarrelling, with an AI teammate among them. For that, an AI needs to meet the conditions for being trusted with work.</p>
     <ul class="list">
-      <li><strong>Acts within the permissions of whoever asked</strong> — reached</li>
-      <li><strong>Leaves a record of what it did</strong> — reached</li>
-      <li><strong>Keeps a record of what a group decided, the open questions and the to-dos</strong> — partly: the AI keeps notes, but does not yet write down decisions from a conversation by itself</li>
-      <li><strong>Stops where it should, and asks only when it must</strong> — not yet</li>
-      <li><strong>Turns each failure into the next version</strong> — reached on the building side (promises, and tests checked by breaking code on purpose, turn each fix into a gate); the product does not learn by itself</li>
+      <li><strong>Acts within the permissions of whoever asked</strong> — done</li>
+      <li><strong>Leaves a record of what it did</strong> — done</li>
+      <li><strong>Keeps a record of what a group decided, the open questions and the to-dos</strong> — partly done: the AI keeps notes, but does not yet write down decisions from a conversation by itself</li>
+      <li><strong>Stops where it should, and asks only when it must</strong> — not yet done</li>
+      <li><strong>Turns each failure into the next version</strong> — done on the side that builds AMATE (promises, and tests checked by breaking code on purpose, turn each fix into a gate); the product does not learn by itself</li>
     </ul>
+    <p>The products that make it up:</p>
     <div class="grid">
       <article class="card" data-product="amate"><h3>AMATE</h3><p>An AI bot colleague for everyone at work. Drafts replies and materials from mail, calendars, documents and company data, keeps working on a schedule and on incoming events, and is used from the web, Slack and the iPhone and Mac apps, acting only within the asker's permissions.</p><p class="links"><a href="/amate/">English</a><a href="/amate/ja/">日本語</a></p></article>
       <article class="card" data-product="apple"><h3>AMATE app</h3><p>Working with an AI assistant often means leaving what you are doing and copying your screen into a chat. iPhone and Mac apps that bring the assistant to you; on the Mac it reads only the apps you choose, and you can stop it at any time.</p><p class="links"><a href="/apple/">English</a><a href="/apple/ja/">日本語</a></p></article>
@@ -137,8 +138,21 @@
   <section data-part="next">
     <h2>Why open source, and what comes next</h2>
     <ul class="list">
-      <li><strong>Why open source</strong>: we give the tools away. The knowledge of what to keep stays with you.</li>
-      <li><strong>What we want to try next</strong>: contracts, management policies and economic policies, checking where a text and the reasoning behind it disagree (no case yet).</li>
+      <li><strong>Why open source</strong>:
+        <ul>
+          <li>The tools work in any workplace. But what counts as a failure, and what must be kept, differs from one workplace to the next. So we give the tools away, and the knowledge of what to keep stays with you.</li>
+          <li>The ledgers of promises and tests are public too, in each repo (AMATE, maynae, vicara, rust-idp). Anyone can check what this page says.</li>
+          <li>AMATE itself is built on an AI agent base published under the MIT license (qm).</li>
+        </ul></li>
+      <li><strong>What comes next</strong>: the next step for each "not yet" above.
+        <ul>
+          <li>Make an AI agent that stops where it should, and asks only when it must.</li>
+          <li>Bring the checking layer to instructions grounded in examples, references and solving methods (today it runs only on code).</li>
+          <li>Count wrong choices apart from slips.</li>
+          <li>Measure whether promises and mutation testing actually reduce defects.</li>
+          <li>In contracts, management policies and economic policies, check where a text and the reasoning behind it disagree (no case yet).</li>
+          <li>Extend to the world of things that move, such as robots.</li>
+        </ul></li>
       <li>Our thinking as a story: <a href="/story/">Story</a>. How it works in detail, and our terms: <a href="/concepts/">How it works, and terms</a>.</li>
     </ul>
   </section>
