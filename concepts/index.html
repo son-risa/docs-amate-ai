@@ -82,6 +82,7 @@
     <p class="flow">audit log → spans → families → new promises, promise tests and mutation targets, fixed instructions → back to the audit log</p>
     <p>"Experience" is the name of a kind of content. The mechanism that carries experience into it we call the <strong>learning process</strong>. It does more than add experience instructions: it also finds unclear wording in norms and mistakes in samples.</p>
     <p><strong>A real case</strong>: when we began keeping records (July to August 2026), in more than 7 out of 10 cases where the AI stopped and a person pressed "go on", the AI had stopped to ask "what should I do?". The person's answer was usually one phrase: "your recommendation" or "go on". So we wrote down the reasons behind people's choices as "policies", and had the AI choose by itself against them. It asks only about steps that cannot be undone, money, law or secrets, and forks no policy covers yet. Stopping to ask fell to 1 to 3 cases out of 10, but not to zero. We began counting the remaining stops with a gate.</p>
+    <p><strong>An open problem</strong>: because the AI goes on without stopping, it does more looking up, checking and redoing by itself, and it uses more tokens. The AI agents that do reviews and similar jobs use the most. To keep going without stopping and still use fewer tokens, we plan the following (not built yet). From past audit logs, we pick typical scenes for each family. In those scenes we run the work before and after a change, such as handing fixed checks to scripts (<a href="https://www.anthropic.com/engineering/code-execution-with-mcp">a way Anthropic has published</a>), and measure the quality of the work and the tokens together. We take only the changes that use fewer tokens without lowering the quality.</p>
   </section>
 
   <section data-part="choosing">
@@ -101,6 +102,7 @@
       <tr><td>References</td><td>Unrelated to the AI's version: fix them when the source changes.</td></tr>
       <tr><td>Solving methods</td><td>Nothing changes.</td></tr>
     </table></div>
+    <p>When the version goes up, we plan to run the scenes of the open problem above at each setting of how much the AI thinks (its thinking level) too, and measure quality and tokens again (not built yet).</p>
   </section>
 
   <section data-part="next">
