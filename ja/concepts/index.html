@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>考え方 — docs.amate.ai</title>
-<meta name="description" content="AI エージェントとは何か。AI に渡す手順や決めごとを、根拠の 5 種と、作法・門・体の 3 つの形の 2 つの軸で整理します。">
+<title>しくみと用語 — docs.amate.ai</title>
+<meta name="description" content="AI に渡す指示の根拠の 6 種類、どの種類にも共通する確かめの層、学びのプロセス、選ぶ層、AI の版が上がったときの対応と、用語の一覧。">
 <link rel="canonical" href="https://docs.amate.ai/ja/concepts/">
 <link rel="alternate" hreflang="en" href="https://docs.amate.ai/concepts/">
 <link rel="alternate" hreflang="ja" href="https://docs.amate.ai/ja/concepts/">
 <link rel="stylesheet" href="/top.css?v=efe83ca13d">
 <script src="/top.js?v=119db265e3"></script>
-<style>table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--card)}.scroll{overflow-x:auto}</style>
+<style>table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--card)}.scroll{overflow-x:auto}.flow{font-weight:600}dl.glossary dt{font-weight:700;margin-top:.9em}dl.glossary dd{margin:.2em 0 0 1.2em}</style>
 </head>
 <body>
 <!--gen:bar--><header class="bar"><nav class="bar-inner" aria-label="ヘッダー">
@@ -22,41 +22,132 @@
 </nav></header><!--/gen-->
 <main>
   <header class="hero">
-    <p class="eyebrow"><a href="/ja/">docs.amate.ai</a> · 考え方 <a class="lang" href="/concepts/" hreflang="en" lang="en">English</a></p>
-    <h1>考え方</h1>
-    <p class="lead">AI エージェントに渡す手順や決めごとを、どう整理しているか。私たちの整理であって、学術の正解ではありません。</p>
+    <p class="eyebrow"><a href="/ja/">docs.amate.ai</a> · しくみと用語 <a class="lang" href="/concepts/" hreflang="en" lang="en">English</a></p>
+    <h1>しくみと用語</h1>
+    <p class="lead">AI が賢くなると、経験から作った手順は要らなくなりうる。けれど、規則や規範は残る。私たちは、AI に渡す指示ごとに「なぜそうするのか」（根拠の種類）を書き残し、どれを残しどれを外すかを判断できるようにしています。この頁では、そのしくみを詳しく説明し、最後に用語をまとめます。私たちの整理であって、学術の正解ではありません。</p>
   </header>
 
-  <section data-part="agent">
-    <h2>AI エージェントとは</h2>
-    <p>従来の対話型の AI は一問一答で、次の一手は人が決めていました。AI エージェントは、目的だけを渡すと、次に何をするか・どの道具を使うか・いつ止めるかを自分で決め続けます。数十分から数時間、人の手を借りずに進み、必要なときだけ人に聞きます。</p>
-    <div class="grid">
-      <article class="card"><h3>対話型の AI</h3><p>人が聞く → AI が答える → 人が次を決める。1 回ごとに人が見ているので、失敗はその場で気づけます。</p></article>
-      <article class="card"><h3>AI エージェント</h3><p>人が目的を渡す → AI が道具を使い、結果を見て、次を決める、を何十回もくり返す → 終わったら報告する。人が見ていない間の一手一手で、失敗が起きます。</p></article>
-    </div>
-    <p>任せる時間が長いほど、人が見ていない所での失敗が増えます。そこで、手順や決めごとを AI に渡し、走っている間に効かせます。</p>
+  <section data-part="example">
+    <h2>通しの例: 会議の日程を決めて、招待を送る</h2>
+    <p>この頁では、1 つの場面で説明を通します。AI エージェントが、10 人の会議の日程を決めて、招待を送る仕事です。この仕事のために AI に渡す指示は、根拠で 6 つの種類に分けられます。</p>
+    <div class="scroll"><table>
+      <tr><th>根拠の種類</th><th>この場面での例</th></tr>
+      <tr><td><strong>規則</strong>（世の中の決まり: 法・契約・業界の標準）</td><td>法で決まった労働時間の上限を超えるような会議を入れない。</td></tr>
+      <tr><td><strong>規範</strong>（組織の決まり: 方針・要件）</td><td>わが社は、金曜の午後に会議を入れない。社外の人を招く会議は、送る前に人が確かめる。</td></tr>
+      <tr><td><strong>経験</strong>（測って分かったこと: 失敗の記録）</td><td>海外の相手との時差を取り違えた失敗が、記録に残っていた。そこで、相手の時間帯を書き添えて確かめる手順を作った（説明のための例です）。</td></tr>
+      <tr><td><strong>例示</strong>（言葉にしにくい良し悪しを、見本で示すもの）</td><td>良い招待文と悪い招待文の見本。相手への配慮は、言葉で書き切れません。</td></tr>
+      <tr><td><strong>参照</strong>（出典つきの外の知見）</td><td>祝日の一覧（出典: 国が公表している暦）。</td></tr>
+      <tr><td><strong>解き方</strong>（数学・科学の、機械で確かめられる解き方）</td><td>10 人の予定と上の決まりをすべて満たす時間を、組み合わせを全部調べて探す。見つけた時間が本当に条件を満たすかは、機械が確かめる。</td></tr>
+    </table></div>
   </section>
 
-  <section data-part="axes">
-    <h2>2 つの軸</h2>
-    <p>AI に渡す手順や決めごとは、2 つの軸で整理できます。1 つは<strong>根拠の種類</strong>（なぜそうするのか）、もう 1 つは<strong>効かせる形</strong>（作法・門・体）です。</p>
+  <section data-part="kinds">
+    <h2>根拠の種類と、誰が変えられるか</h2>
+    <p>6 つの種類を分けるのは、「誰が、何を根拠に、その指示を変えられるか」です。</p>
     <div class="scroll"><table>
-      <tr><th>根拠の種類</th><th>作法（手順）</th><th>門（止める）</th><th>体（別の目）</th></tr>
-      <tr><td><strong>規則</strong>: 外が定めて、変えられないもの</td><td>法・規約に沿う手順</td><td>規約違反の操作を止める</td><td>—</td></tr>
-      <tr><td><strong>規範</strong>: 組織が決めたもの</td><td>方針の一覧</td><td>決めに反する一手を止める</td><td>—</td></tr>
-      <tr><td><strong>経験</strong>: 測って分かったもの</td><td>記録から学んだ手順</td><td>失敗のパターンを止める</td><td>確かめ役</td></tr>
-      <tr><td><strong>例示</strong>: 言葉にしにくい良し悪しを、見本で示すもの</td><td>見本</td><td>—</td><td>人と見比べて選ぶ</td></tr>
-      <tr><td><strong>参照</strong>: 出典つきの外の知見</td><td>出典つきの手順</td><td>—</td><td>出典を確かめる</td></tr>
+      <tr><th>種類</th><th>誰が、何を根拠に変えられるか</th></tr>
+      <tr><td>規則</td><td>国や取引先が、法や契約で。私たちには変えられません。</td></tr>
+      <tr><td>規範</td><td>組織が、決め直して。</td></tr>
+      <tr><td>経験</td><td>私たちが、測り直して。</td></tr>
+      <tr><td>例示</td><td>見本を選ぶ人が、判断で。</td></tr>
+      <tr><td>参照</td><td>出典の側が。</td></tr>
+      <tr><td>解き方</td><td>誰も変えられません。正しさは機械が判じます。</td></tr>
     </table></div>
-    <p>この 5 種の上に、<strong>選ぶ層</strong>があります。どの記述にどの根拠を当てるかを選び、その選び方を記録しておく層です。根拠が分かっていれば、AI の版が上がったときに、どの手順が要らなくなり、どれが残るべきかを判断できます。規則と規範は AI が賢くなっても残り、経験から作った手順の一部は要らなくなります。</p>
-    <p class="actions"><a class="button primary" href="/ja/patterns/">失敗のパターン集</a> <a class="button" href="/maynae/ja/">maynae の説明</a></p>
+    <p>AI が賢くなって丸ごと要らなくなりうるのは、この表のうち「私たちが、測り直して」変えられるもの、つまり経験だけです。ほかの種類では、縮むのはせいぜい指示の文や見本の数までで、約束は残ります。AI が時差を取り違えなくなれば、時差を確かめる手順は要らなくなります。けれど、労働時間の決まりも、金曜の午後の決まりも、AI がどれだけ賢くなっても残ります。</p>
+  </section>
+
+  <section data-part="checking">
+    <h2>確かめの層: どの種類にも共通</h2>
+    <p>どの種類の指示も、同じやり方で確かめます。指示を<strong>約束</strong>（試験で白黒をつけられる文）にし、<strong>約束試験</strong>で AI の動きが約束に合っているかを確かめ、<strong>変異試験</strong>でその約束試験が本当に働いているかを確かめます。変異試験では、約束を守るしくみをわざと壊し、約束試験が赤になるかを見ます。</p>
+    <p>これは、確かめの層のあるべき形です。いま実際に回しているのは、規則・規範・経験を守るコード（rust-idp、AMATE、maynae の門）への約束試験と変異試験です。次の節の表のうち、例示・参照・解き方の行は、まだ回していません。</p>
+    <aside class="card"><p><strong>確かめているのは、AI の動きが決めた文に合っているかです。</strong>法や方針そのものが正しいかを確かめるわけではありません。たとえば「労働時間の上限を超えるような会議を入れない」の約束試験は、AI がそうした会議を入れないかを見ます。法律の中身を試験するのではありません。</p></aside>
+  </section>
+
+  <section data-part="differences">
+    <h2>種類による確かめ方の違い</h2>
+    <p>確かめの層は共通ですが、種類によって、約束試験の形と、わざと壊す所が違います。</p>
+    <div class="scroll"><table>
+      <tr><th>種類</th><th>約束試験</th><th>変異試験（わざと壊す所）</th></tr>
+      <tr><td>規則・規範・経験</td><td>文のとおりに動くかを、赤か緑かで見る。</td><td>守るしくみのコードを壊し、約束試験が赤になるかを見る。</td></tr>
+      <tr><td>例示</td><td>判定役（採点の基準や、採点する AI）が見本と比べる。結果は赤か緑かではなく、割合になる。</td><td>見本を抜いたり入れ替えたりして、採点が下がるかを見る。</td></tr>
+      <tr><td>参照</td><td>出典がいまもそう言っているか。AI がそれを使ったか。</td><td>手元に写した出典の文をずらして、気づくかを見る。</td></tr>
+      <tr><td>解き方</td><td>機械（証明支援系など）が正しさを判じる。</td><td>確かめたい条件の文の方をわざと変え、それでも確かめが通ってしまわないかを見る。</td></tr>
+    </table></div>
+  </section>
+
+  <section data-part="learning">
+    <h2>学びのプロセス</h2>
+    <p>AI エージェントの操作は、監査ログに残します。監査ログから<strong>スパン</strong>（ひと続きの仕事）を取り出し、くり返し起きる失敗の形を<strong>族</strong>にまとめます。族から、新しい約束・約束試験・変異の的を作り、指示を直します。</p>
+    <p class="flow">監査ログ → スパン → 族 → 新しい約束・約束試験・変異の的、指示の直し → また監査ログへ</p>
+    <p>「経験」は中身の種類の名前です。そこへ経験を運ぶしくみを、<strong>学びのプロセス</strong>と呼びます。学びのプロセスは、経験の指示を増やすだけではありません。規範の書き方のあいまいさや、見本の誤りも見つけます。</p>
+    <p><strong>実例</strong>: 記録を始めたころ（2026 年 7〜8 月）、AI が止まって人が「進めて」と押した場面の 7 割あまりで、AI は「どうしますか」と聞いて止まっていました。人の答えは、たいてい「おすすめで」か「進めて」の一言です。そこで、人が選んだ理由を「方針」として書き残し、AI は方針に照らして自分で選ぶようにしました。聞いて止まる場面は 1〜3 割まで減りましたが、0 にはなりません。残った止まり方は、門で数えはじめました。</p>
+  </section>
+
+  <section data-part="choosing">
+    <h2>選ぶ層</h2>
+    <p>1 つの場面に、いくつもの根拠が当たることがあります。たとえば「社外の人も招く急ぎの会議を、金曜の午後にしか全員が空いていない」とき、急ぎを優先するか、金曜の午後の決まりを守るかを選ばなければなりません。どれを優先するかを選び、選んだ理由を記録する層を、<strong>選ぶ層</strong>と呼びます。</p>
+    <p>選び違い（違う手順を選んだ）は、やり損ない（選んだ手順をやり損ねた）とは別の失敗として数え、選んだ記録も確かめの対象にする計画です（まだ作っていません）。</p>
+  </section>
+
+  <section data-part="upgrade">
+    <h2>AI の版が上がったとき</h2>
+    <p>いま試しているのは、新しい AI で、指示の段落を 1 つずつ抜いて走らせ、動きが変わるかを見るやり方です。動きが変われば、その段落はいまも効いているので残します。変わらなかったときの対応は、種類で違います。</p>
+    <div class="scroll"><table>
+      <tr><th>種類</th><th>抜いても動きが変わらなかったら</th></tr>
+      <tr><td>規則・規範</td><td>指示の文は短くしてよい。<strong>約束と約束試験は残す</strong>。守る義務は、AI の賢さと関係が無いからです。</td></tr>
+      <tr><td>経験</td><td>手順は外してよい。約束試験はしばらく残し、また起きないかを見張る。</td></tr>
+      <tr><td>例示</td><td>見本は減らしてよい。採点は続ける。</td></tr>
+      <tr><td>参照</td><td>AI の版とは関係なく、出典が変わったときに直す。</td></tr>
+      <tr><td>解き方</td><td>変わらない。</td></tr>
+    </table></div>
   </section>
 
   <section data-part="next">
     <h2>これから: 解き方の型（網羅・判定・圧縮）</h2>
     <p>有限個の場合分けに落とせる難問（四色定理などの先例があります）では、AI が場合を片端から解き（網羅）、証明支援系などの機械が正しさを判じ（判定）、重複を削って人が読める形にまとめます（圧縮）。</p>
     <p>「自由なのは候補まで、判定は機械」という maynae の考え方を、発見の仕事に当てた形です。まだ私たちが自分で解いた実例は無いので、ここでは型だけを書きます。</p>
-    <p class="actions"><a class="button" href="/ja/">トップへ戻る</a></p>
+  </section>
+
+  <section data-part="related">
+    <h2>似た整理をしている分野</h2>
+    <ul class="list">
+      <li><strong>人の誤りの研究</strong>: Rasmussen（1983、IEEE Transactions on Systems, Man, and Cybernetics）は、人の行動を、手が覚えた動き・「この時はこう」の手順・初めての場面で考えること、の 3 段に分けました。この整理を使った誤りの分類では、手順の選び違いと、手順のやり損ないを分けます。私たちの選ぶ層と確かめの層の分け方に近い考えです。</li>
+      <li><strong>根拠に基づく医療</strong>: <a href="https://www.bmj.com/content/312/7023/71">Sackett ら（1996）</a>は、外の研究の証拠と医師の経験を組み合わせて決めるやり方を説きました。外の証拠は医師の経験を置き換えない、とも書いています。私たちの参照・経験と、それを組み合わせる選ぶ層に近い考えです。</li>
+      <li><strong>教育目標の分類</strong>: Bloom の分類の改訂版（Anderson・Krathwohl 編、2001）は、知識を事実・概念・手続き・メタ認知（自分の考え方を知り、使い分ける知識）に分けます。メタ認知は、私たちの選ぶ層に近い考えです。</li>
+      <li><strong>AI エージェントのスキル</strong>: <a href="https://agentskills.io/">Agent Skills</a> は、スキルを「手順の知識を入れたフォルダ」として決めた標準です。私たちの知る限り、スキルの中身を根拠の種類で分ける決まりは、まだありません。</li>
+    </ul>
+  </section>
+
+  <section data-part="glossary">
+    <h2>用語</h2>
+    <dl class="glossary">
+      <dt>3 つの世界</dt><dd>コンピュータ（いつも同じに動く）、AI（同じ頼みでも毎回少し違う）、実世界（多くのものが絡み合い、先が読み切れない）。トップの頁の整理です。</dd>
+      <dt>AI エージェント</dt><dd>目的だけを渡すと、次に何をするか・どの道具を使うか・いつ止めるかを自分で決め続け、数十分から数時間、仕事を進める AI。</dd>
+      <dt>スキル</dt><dd>AI に渡す手順や決めごとのまとまり。</dd>
+      <dt>根拠の種類</dt><dd>指示が「なぜそうするのか」の種類。規則・規範・経験・例示・参照・解き方の 6 つ。</dd>
+      <dt>規則</dt><dd>世の中の決まり（法・契約・業界の標準）。国や取引先が変える。</dd>
+      <dt>規範</dt><dd>組織の決まり（方針・要件）。組織が決め直して変える。</dd>
+      <dt>経験</dt><dd>測って分かったこと（失敗の記録から作った手順）。私たちが測り直して変える。AI が賢くなると要らなくなりうる。</dd>
+      <dt>例示</dt><dd>言葉にしにくい良し悪しを、見本で示すもの。</dd>
+      <dt>参照</dt><dd>出典つきの外の知見。出典の側が変える。</dd>
+      <dt>解き方</dt><dd>数学・科学の、機械で確かめられる解き方。誰も変えられない。</dd>
+      <dt>方針</dt><dd>人が選んだ理由を書き残したもの。AI は方針に照らして自分で選ぶ。規範の一つ。</dd>
+      <dt>約束</dt><dd>試験で白黒をつけられる細かさにした、指示や要件の文。</dd>
+      <dt>約束試験</dt><dd>AI やシステムの動きが、約束に合っているかを確かめる試験。</dd>
+      <dt>変異試験</dt><dd>約束を守るしくみをわざと壊し、約束試験が気づくかを確かめる試験。</dd>
+      <dt>変異の的</dt><dd>変異試験でわざと壊す所。1 つずつ、どの約束のためかを書いておく。</dd>
+      <dt>生き残った変異</dt><dd>わざと壊したのに、約束試験が気づかなかった変異。その約束の見張りが働いていないしるし。</dd>
+      <dt>確かめの層</dt><dd>約束 → 約束試験 → 変異試験。どの種類の指示にも共通。</dd>
+      <dt>監査ログ</dt><dd>AI エージェントの操作の記録。すべて残すことを目指す。</dd>
+      <dt>スパン</dt><dd>監査ログから取り出した、ひと続きの仕事。</dd>
+      <dt>族</dt><dd>くり返し起きる失敗の形をまとめたもの。</dd>
+      <dt>学びのプロセス</dt><dd>監査ログ → スパン → 族 → 新しい約束・試験・変異の的、指示の直し、と経験を運ぶしくみ。</dd>
+      <dt>選ぶ層</dt><dd>1 つの場面に当たる根拠のうち、どれを優先するかを選び、理由を記録する層。</dd>
+      <dt>選び違い・やり損ない</dt><dd>選び違いは違う手順を選ぶこと、やり損ないは選んだ手順をやり損ねること。別の失敗として数える計画（まだ作っていない）。</dd>
+      <dt>作法・門・体</dt><dd>maynae が指示を効かせる 3 つの形。作法はこういう時はこう進める手順、門はしてはいけない操作をその場で止めるしくみ、体は別の目で読む小さな AI。</dd>
+      <dt>手と目</dt><dd>手は間違いを起こしにくくする型（作法・門）、目は間違いに気づくしくみ（試験・体）。</dd>
+    </dl>
+    <p class="actions"><a class="button primary" href="/ja/patterns/">失敗のパターン集</a><a class="button" href="/maynae/ja/">maynae の説明</a><a class="button" href="/ja/">トップへ戻る</a></p>
   </section>
 </main>
 </body>

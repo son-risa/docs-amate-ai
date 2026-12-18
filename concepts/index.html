@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Concepts — docs.amate.ai</title>
-<meta name="description" content="What an AI agent is. How we sort the procedures and rules given to an AI along two axes: five kinds of grounds, and three forms (manners, gates, bodies).">
+<title>How it works, and terms — docs.amate.ai</title>
+<meta name="description" content="Six kinds of grounds for the instructions we give an AI, the checking layer shared by every kind, the learning process, the choosing layer, what to do when the AI's version goes up, and a list of terms.">
 <link rel="canonical" href="https://docs.amate.ai/concepts/">
 <link rel="alternate" hreflang="en" href="https://docs.amate.ai/concepts/">
 <link rel="alternate" hreflang="ja" href="https://docs.amate.ai/ja/concepts/">
 <link rel="stylesheet" href="/top.css?v=efe83ca13d">
 <script src="/top.js?v=119db265e3"></script>
-<style>table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--card)}.scroll{overflow-x:auto}</style>
+<style>table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--card)}.scroll{overflow-x:auto}.flow{font-weight:600}dl.glossary dt{font-weight:700;margin-top:.9em}dl.glossary dd{margin:.2em 0 0 1.2em}</style>
 </head>
 <body>
 <!--gen:bar--><header class="bar"><nav class="bar-inner" aria-label="Header">
@@ -22,41 +22,132 @@
 </nav></header><!--/gen-->
 <main>
   <header class="hero">
-    <p class="eyebrow"><a href="/">docs.amate.ai</a> · Concepts <a class="lang" href="/ja/concepts/" hreflang="ja" lang="ja">日本語</a></p>
-    <h1>Concepts</h1>
-    <p class="lead">How we sort the procedures and rules we give to AI agents. This is our own way of sorting them, not an academic answer.</p>
+    <p class="eyebrow"><a href="/">docs.amate.ai</a> · How it works, and terms <a class="lang" href="/ja/concepts/" hreflang="ja" lang="ja">日本語</a></p>
+    <h1>How it works, and terms</h1>
+    <p class="lead">As AI gets smarter, procedures we made from experience may no longer be needed. But rules and norms stay. For every instruction we give an AI, we write down why it is there (its kind of grounds), so we can judge which to keep and which to drop. This page explains how that works, and gathers our terms at the end. It is our own way of sorting things, not an academic answer.</p>
   </header>
 
-  <section data-part="agent">
-    <h2>What an AI agent is</h2>
-    <p>A conversational AI answers one question at a time, and a person decides the next step. An AI agent is given only a goal, and keeps deciding by itself what to do next, which tool to use and when to stop. It goes on for tens of minutes to hours without a person's hand, and asks a person only when it needs to.</p>
-    <div class="grid">
-      <article class="card"><h3>Conversational AI</h3><p>A person asks → the AI answers → the person decides what comes next. A person sees every turn, so a failure is noticed on the spot.</p></article>
-      <article class="card"><h3>AI agent</h3><p>A person gives a goal → the AI uses tools, looks at the results and decides the next step, dozens of times over → it reports when done. Failures happen in the steps no one is watching.</p></article>
-    </div>
-    <p>The longer the task, the more failures happen where no one is watching. So we give procedures and rules to the AI, and make them work while it runs.</p>
+  <section data-part="example">
+    <h2>One example throughout: setting a meeting and sending the invitation</h2>
+    <p>This page follows one scene: an AI agent sets a date for a meeting of ten people and sends the invitation. The instructions we give the AI for this job fall into six kinds, by their grounds.</p>
+    <div class="scroll"><table>
+      <tr><th>Kind of grounds</th><th>In this scene</th></tr>
+      <tr><td><strong>Rules</strong> (the world's rules: law, contracts, industry standards)</td><td>Do not book a meeting that would push anyone past the legal limit on working hours.</td></tr>
+      <tr><td><strong>Norms</strong> (the organisation's rules: policies, requirements)</td><td>Our company holds no meetings on Friday afternoons. An invitation that includes people from outside is checked by a person before it is sent.</td></tr>
+      <tr><td><strong>Experience</strong> (what we learned by measuring: records of failure)</td><td>The records showed a failure where the time difference with someone abroad was mixed up. So we made a procedure that writes the other person's time zone next to the time and checks it (an example for explanation).</td></tr>
+      <tr><td><strong>Examples</strong> (good and bad shown by samples, when it is hard to put into words)</td><td>Samples of good and bad invitations. Care for the other person cannot be written out in full.</td></tr>
+      <tr><td><strong>References</strong> (outside knowledge with a source)</td><td>The list of public holidays (source: the calendar the government publishes).</td></tr>
+      <tr><td><strong>Solving methods</strong> (ways of solving from mathematics and science that a machine can check)</td><td>Search every combination for a time that fits all ten people's schedules and all the rules above. A machine checks that the time found really meets every condition.</td></tr>
+    </table></div>
   </section>
 
-  <section data-part="axes">
-    <h2>Two axes</h2>
-    <p>The procedures and rules given to an AI can be sorted along two axes: the <strong>kind of grounds</strong> (why do it this way), and the <strong>form that makes it work</strong> (manners, gates, bodies).</p>
+  <section data-part="kinds">
+    <h2>Kinds of grounds, and who can change them</h2>
+    <p>What separates the six kinds is who can change the instruction, and on what grounds.</p>
     <div class="scroll"><table>
-      <tr><th>Kind of grounds</th><th>Manners (procedures)</th><th>Gates (stopping)</th><th>Bodies (other eyes)</th></tr>
-      <tr><td><strong>Rules</strong>: set from outside, cannot be changed</td><td>Procedures that follow the law and the terms</td><td>Stop a move that breaks the terms</td><td>—</td></tr>
-      <tr><td><strong>Norms</strong>: decided by the organization</td><td>A list of policies</td><td>Stop a move against a decision</td><td>—</td></tr>
-      <tr><td><strong>Experience</strong>: learned by measuring</td><td>Procedures learned from the records</td><td>Stop failure patterns</td><td>A checker</td></tr>
-      <tr><td><strong>Examples</strong>: what is good or bad but hard to put into words, shown by samples</td><td>Samples</td><td>—</td><td>Compare with a person and choose</td></tr>
-      <tr><td><strong>References</strong>: outside knowledge with a source</td><td>Procedures with sources</td><td>—</td><td>Check the source</td></tr>
+      <tr><th>Kind</th><th>Who can change it, and on what grounds</th></tr>
+      <tr><td>Rules</td><td>The state or a business partner, by law or contract. We cannot change them.</td></tr>
+      <tr><td>Norms</td><td>The organisation, by deciding again.</td></tr>
+      <tr><td>Experience</td><td>We can, by measuring again.</td></tr>
+      <tr><td>Examples</td><td>Whoever chooses the samples, by judgement.</td></tr>
+      <tr><td>References</td><td>The source.</td></tr>
+      <tr><td>Solving methods</td><td>No one. A machine judges whether they are right.</td></tr>
     </table></div>
-    <p>Above these five kinds there is a <strong>layer of choosing</strong>: choosing which grounds each written rule rests on, and keeping a record of that choice. When the grounds are known, a new AI version tells us which procedures are no longer needed and which must stay. Rules and norms stay however smart the AI becomes; some procedures built from experience stop being needed.</p>
-    <p class="actions"><a class="button primary" href="/patterns/">Failure patterns</a> <a class="button" href="/maynae/">About maynae</a></p>
+    <p>Of these, only what we can change by measuring again, that is experience, may become unneeded as a whole as AI gets smarter. For the other kinds, at most the wording or the number of samples may shrink, and the promise stays. If the AI stops mixing up time differences, the procedure that checks them is no longer needed. But the working-hours rule and the Friday-afternoon rule stay, however smart the AI becomes.</p>
+  </section>
+
+  <section data-part="checking">
+    <h2>The checking layer: the same for every kind</h2>
+    <p>We check every kind of instruction the same way. The instruction becomes a <strong>promise</strong> (a statement a test can answer yes or no). A <strong>promise test</strong> checks whether what the AI does matches the promise, and <strong>mutation testing</strong> checks whether that promise test really works: we break the mechanism that keeps the promise on purpose, and see whether the promise test turns red.</p>
+    <p>This is how the checking layer is meant to work. Today we run it on code that keeps rules, norms and experience (rust-idp, AMATE, maynae's gates); the rows of the next table for examples, references and solving methods are not running yet.</p>
+    <aside class="card"><p><strong>What we check is whether what the AI does matches the statement we decided.</strong> We do not check whether the law or the policy itself is right. For example, the promise test for "do not book a meeting that would push anyone past the legal limit on working hours" checks that the AI does not book such a meeting. It does not test the law.</p></aside>
+  </section>
+
+  <section data-part="differences">
+    <h2>How checking differs by kind</h2>
+    <p>The checking layer is shared, but the form of the promise test and the spot we break differ by kind.</p>
+    <div class="scroll"><table>
+      <tr><th>Kind</th><th>Promise test</th><th>Mutation testing (what we break)</th></tr>
+      <tr><td>Rules, norms, experience</td><td>Whether it acts as the statement says, red or green.</td><td>Break the code that keeps it, and see whether the promise test turns red.</td></tr>
+      <tr><td>Examples</td><td>A judge (a scoring guide, or an AI that scores) compares with the samples. The result is a rate, not red or green.</td><td>Remove or swap samples, and see whether the score drops.</td></tr>
+      <tr><td>References</td><td>Whether the source still says so, and whether the AI used it.</td><td>Shift the wording of our copy of the source, and see whether that is noticed.</td></tr>
+      <tr><td>Solving methods</td><td>A machine (a proof assistant, for example) judges whether it is right.</td><td>Change the statement of the conditions on purpose, and see that the check does not still pass.</td></tr>
+    </table></div>
+  </section>
+
+  <section data-part="learning">
+    <h2>The learning process</h2>
+    <p>We keep an AI agent's actions in an audit log. From the audit log we take <strong>spans</strong> (stretches of one piece of work), and gather failures that recur into <strong>families</strong>. From a family we make new promises, promise tests and mutation targets, and we fix instructions.</p>
+    <p class="flow">audit log → spans → families → new promises, promise tests and mutation targets, fixed instructions → back to the audit log</p>
+    <p>"Experience" is the name of a kind of content. The mechanism that carries experience into it we call the <strong>learning process</strong>. It does more than add experience instructions: it also finds unclear wording in norms and mistakes in samples.</p>
+    <p><strong>A real case</strong>: when we began keeping records (July to August 2026), in more than 7 out of 10 cases where the AI stopped and a person pressed "go on", the AI had stopped to ask "what should I do?". The person's answer was usually one phrase: "your recommendation" or "go on". So we wrote down the reasons behind people's choices as "policies", and had the AI choose by itself against them. Stopping to ask fell to 1 to 3 cases out of 10, but not to zero. We began counting the remaining stops with a gate.</p>
+  </section>
+
+  <section data-part="choosing">
+    <h2>The choosing layer</h2>
+    <p>Several grounds can apply to one scene. Say an urgent meeting with outside guests can only fit everyone on a Friday afternoon: the AI has to choose between the urgency and the Friday-afternoon rule. The layer that chooses which grounds come first and records why we call the <strong>choosing layer</strong>.</p>
+    <p>We plan to count a wrong choice (choosing the wrong procedure) as a different failure from a slip (doing the chosen procedure wrong), and to check the records of choices too (not built yet).</p>
+  </section>
+
+  <section data-part="upgrade">
+    <h2>When the AI's version goes up</h2>
+    <p>We are trying this: with the new AI, we remove the paragraphs of an instruction one at a time, run it, and see whether what it does changes. If it changes, that paragraph still works, so we keep it. If it does not change, what we do depends on the kind.</p>
+    <div class="scroll"><table>
+      <tr><th>Kind</th><th>If removing it changes nothing</th></tr>
+      <tr><td>Rules, norms</td><td>The instruction text may be shortened. <strong>The promise and its promise test stay</strong>, because the duty to keep it has nothing to do with how smart the AI is.</td></tr>
+      <tr><td>Experience</td><td>The procedure may be dropped. Keep the promise test for a while, to watch that the failure does not come back.</td></tr>
+      <tr><td>Examples</td><td>Samples may be reduced. Scoring goes on.</td></tr>
+      <tr><td>References</td><td>Unrelated to the AI's version: fix them when the source changes.</td></tr>
+      <tr><td>Solving methods</td><td>Nothing changes.</td></tr>
+    </table></div>
   </section>
 
   <section data-part="next">
-    <h2>Next: a way of solving (cover, judge, compress)</h2>
-    <p>For a hard problem that can be reduced to a finite number of cases (the four color theorem is an earlier example), the AI works through the cases one by one (cover), a machine such as a proof assistant judges whether each is right (judge), and the overlaps are cut into a form a person can read (compress).</p>
-    <p>It applies maynae's idea, "free only up to the candidates; the machine judges", to the work of discovery. We have not yet solved an example ourselves, so this page gives only the shape.</p>
-    <p class="actions"><a class="button" href="/">Back to the top</a></p>
+    <h2>Next: a pattern for solving (enumerate, judge, compress)</h2>
+    <p>For hard problems that reduce to a finite number of cases (the four colour theorem is a precedent), an AI works through the cases one by one (enumerate), a machine such as a proof assistant judges whether each is right (judge), and duplicates are removed so that people can read the result (compress).</p>
+    <p>This applies maynae's idea, "free up to the candidates, the machine judges", to the work of discovery. We have not yet solved a real case ourselves, so here we write only the pattern.</p>
+  </section>
+
+  <section data-part="related">
+    <h2>Fields that sort things in a similar way</h2>
+    <ul class="list">
+      <li><strong>Research on human error</strong>: Rasmussen (1983, IEEE Transactions on Systems, Man, and Cybernetics) sorted human behaviour into three levels: movements the hands have learned, "in this case, do this" procedures, and thinking through a new situation. Error classifications built on this separate choosing the wrong procedure from doing a procedure wrong. This is close to how we separate the choosing layer and the checking layer.</li>
+      <li><strong>Evidence-based medicine</strong>: <a href="https://www.bmj.com/content/312/7023/71">Sackett and colleagues (1996)</a> described deciding by combining outside research evidence with a doctor's experience, and wrote that outside evidence does not replace that experience. This is close to our references and experience, and the choosing layer that combines them.</li>
+      <li><strong>Sorting learning goals</strong>: the revised Bloom's taxonomy (Anderson and Krathwohl, eds., 2001) sorts knowledge into factual, conceptual, procedural and metacognitive (knowing how you think, and when to use what). Metacognition is close to our choosing layer.</li>
+      <li><strong>Skills for AI agents</strong>: <a href="https://agentskills.io/">Agent Skills</a> is a standard that defines a skill as a folder of procedural knowledge. As far as we know, there is no rule yet for sorting what is in a skill by its kind of grounds.</li>
+    </ul>
+  </section>
+
+  <section data-part="glossary">
+    <h2>Terms</h2>
+    <dl class="glossary">
+      <dt>The three worlds</dt><dd>Computers (always act the same way), AI (acts a little differently each time it is asked the same thing), the real world (many things tangled together, hard to foresee). The sorting used on the home page.</dd>
+      <dt>AI agent</dt><dd>An AI that is given only a goal, keeps deciding by itself what to do next, which tool to use and when to stop, and works for tens of minutes to hours.</dd>
+      <dt>Skill</dt><dd>A bundle of procedures and rules given to an AI.</dd>
+      <dt>Kind of grounds</dt><dd>The kind of reason an instruction is there. Six kinds: rules, norms, experience, examples, references, solving methods.</dd>
+      <dt>Rules</dt><dd>The world's rules (law, contracts, industry standards). Changed by the state or a business partner.</dd>
+      <dt>Norms</dt><dd>The organisation's rules (policies, requirements). Changed by the organisation deciding again.</dd>
+      <dt>Experience</dt><dd>What we learned by measuring (procedures made from records of failure). Changed by us measuring again. May no longer be needed as AI gets smarter.</dd>
+      <dt>Examples</dt><dd>Good and bad shown by samples, when it is hard to put into words.</dd>
+      <dt>References</dt><dd>Outside knowledge with a source. Changed by the source.</dd>
+      <dt>Solving methods</dt><dd>Ways of solving from mathematics and science that a machine can check. No one can change them.</dd>
+      <dt>Policy</dt><dd>The written-down reason behind a person's choice. The AI chooses by itself against its policies. A kind of norm.</dd>
+      <dt>Promise</dt><dd>An instruction or requirement written small enough for a test to answer yes or no.</dd>
+      <dt>Promise test</dt><dd>A test that checks whether what an AI or a system does matches a promise.</dd>
+      <dt>Mutation testing</dt><dd>Breaking the mechanism that keeps a promise on purpose, to check whether the promise test notices.</dd>
+      <dt>Mutation target</dt><dd>A spot broken on purpose in mutation testing. Each one records which promise it is for.</dd>
+      <dt>Surviving mutant</dt><dd>A break the promise test did not notice. A sign that the watch over that promise is not working.</dd>
+      <dt>Checking layer</dt><dd>Promise → promise test → mutation testing. The same for every kind of instruction.</dd>
+      <dt>Audit log</dt><dd>The record of an AI agent's actions. We aim to keep every record.</dd>
+      <dt>Span</dt><dd>A stretch of one piece of work, taken from the audit log.</dd>
+      <dt>Family</dt><dd>A recurring shape of failure, gathered together.</dd>
+      <dt>Learning process</dt><dd>The mechanism that carries experience: audit log → spans → families → new promises, tests and mutation targets, fixed instructions.</dd>
+      <dt>Choosing layer</dt><dd>The layer that chooses which of the grounds that apply to a scene comes first, and records why.</dd>
+      <dt>Wrong choice, slip</dt><dd>A wrong choice is choosing the wrong procedure; a slip is doing the chosen procedure wrong. We plan to count them as different failures (not built yet).</dd>
+      <dt>Manners, gates, bodies</dt><dd>The three forms in which maynae makes instructions work. Manners are procedures for "in this case, go this way"; gates stop a forbidden action on the spot; bodies are small AIs that read with other eyes.</dd>
+      <dt>Hands and eyes</dt><dd>Hands are forms that make mistakes hard to make (manners, gates); eyes are ways of noticing mistakes (tests, bodies).</dd>
+    </dl>
+    <p class="actions"><a class="button primary" href="/patterns/">Patterns of failure</a><a class="button" href="/maynae/">About maynae</a><a class="button" href="/">Back to the top</a></p>
   </section>
 </main>
 </body>
