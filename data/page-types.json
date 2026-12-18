@@ -5,7 +5,7 @@
    "pages": ["index.html"],
    "parts": [
     {"name": "worlds", "required": true, "why": "The three worlds, who works each and with what tools: computers (deterministic), AI (probabilistic), the real world (a complex system). Shown first so every later section has a place."},
-    {"name": "loop", "required": true, "why": "The one pattern every world repeats: decide, give it a form, break it on purpose to check, fix."},
+    {"name": "loop", "required": true, "why": "The one pattern every world repeats: decide, give it a form, break it on purpose to check, fix; and four things we take from Black Box Thinking (accept failure honestly, do not punish it, do not demand perfection, keep every record)."},
     {"name": "requirements-side", "required": true, "why": "World one, computers: the pattern applied to what a system must do (req-tools, vicara)."},
     {"name": "agent", "required": true, "why": "World two, AI: what an AI agent is, that its failures happen where no one is watching, and AMATE, where world one's method is used most (promises and mutation testing on its code, not on the AI's answers)."},
     {"name": "agent-side", "required": true, "why": "World three, first step: the pattern applied to how AI agents act on people and society (maynae, vicara)."},
