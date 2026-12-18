@@ -83,3 +83,7 @@ p { margin: 0 0 12px; }
 .button.primary:hover { color: var(--accent-ink); filter: brightness(1.08); }
 .figure { margin: 24px 0 0; }
 .figure img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+.scroll { overflow-x: auto; margin: 16px 0 0; }
+.scroll table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+.scroll th, .scroll td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+.scroll th { background: var(--card); }

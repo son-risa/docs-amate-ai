@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://docs.amate.ai/">
 <link rel="alternate" hreflang="en" href="https://docs.amate.ai/">
 <link rel="alternate" hreflang="ja" href="https://docs.amate.ai/ja/">
-<link rel="stylesheet" href="/top.css?v=efe83ca13d">
+<link rel="stylesheet" href="/top.css?v=b13c67c5f7">
 <script src="/top.js?v=119db265e3"></script>
 </head>
 <body>
@@ -76,7 +76,7 @@
     <p>AI used to be an assistant that answered one question at a time. Now it is becoming an agent: you hand it a goal, and it works the outside tools itself and carries the work through over tens of minutes to hours. From one person's assistant at hand to a colleague who joins the team's room, the place of AI is widening too.</p>
     <p>But the longer you hand it the work, the more troublesome failures start where no one is watching. It searches one part and reports "I checked everything." It sends to the wrong place. It asks what it did not need to ask, and the work stops for hours. A smarter model alone does not make these mistakes go away.</p>
     <figure class="figure"><img src="/img/ai-agent-en.png" alt="Diagram comparing a chat LLM and an AI agent. Left: a person sends a request and the chat LLM returns a response. Right: a person gives a goal, to move a store's online shop to a new platform by the March sale; the AI agent keeps reasoning and deciding, uses tools on the online shop, asks only what it needs and reports back." width="2000" height="800" loading="lazy"></figure>
-    <p><strong>Where we have the most to show</strong>: we use the same method as in world one on AMATE, an AI app. Its requirements are over 800 "promises" tied to the code, and over 2,000 mutation targets break the code on purpose to check that a test notices (as of December 2026). What this checks is the part of AMATE's code that must always act the same way, not the AI's answers themselves.</p>
+    <p>We use the same method as in world one (promises and mutation testing) on AMATE, an AI app too. What this checks is the part of AMATE's code that must always act the same way, not the AI's answers themselves. The numbers are in <a href="#track-record">vicara's track record</a>.</p>
     <p class="actions"><a class="button primary" href="/amate/">AMATE</a><a class="button" href="/patterns/">Failure patterns (<!--gen:patterns-count-->39<!--/gen-->)</a></p>
   </section>
 
@@ -125,6 +125,23 @@
       <article class="card" data-product="apple"><h3>AMATE app</h3><p>Working with an AI assistant often means leaving what you are doing and copying your screen into a chat. iPhone and Mac apps that bring the assistant to you; on the Mac it reads only the apps you choose, and you can stop it at any time.</p><p class="links"><a href="/apple/">English</a><a href="/apple/ja/">日本語</a></p></article>
       <article class="card" data-product="idp"><h3>rust-idp</h3><p>A small organization wants passkey sign-in for its own apps without running a heavy identity system. A single-organization OpenID Connect provider with passkeys that starts on a free cloud tier and sits beside the sign-in you already have.</p><p class="links"><a href="/idp/">English</a><a href="/idp/ja/">日本語</a></p></article>
     </div>
+  </section>
+
+  <section data-part="track-record" id="track-record">
+    <h2>vicara's track record: promises and mutation testing</h2>
+    <p>Wherever we check by breaking on purpose today (world one, AMATE's code in world two, and the gates in world three), we use vicara's mutation testing. For a promise, the ledger records mutation targets ("break this, and this test should turn red"), and vicara's tools break the code on purpose, one place at a time, to see whether the test really turns red.</p>
+    <div class="scroll"><table>
+      <tr><th>System</th><th>What it keeps</th><th>Promises</th><th>Active promises with a target</th><th>Mutation targets</th></tr>
+      <tr><td><a href="https://github.com/son-risa/amate/tree/main/.vicara/ledger">AMATE</a></td><td>The AI app's code (the parts that must always act the same way, such as permissions and records)</td><td>766 active (106 retired, 872 in all)</td><td>688</td><td>1,654</td></tr>
+      <tr><td><a href="https://github.com/son-risa/rust-idp/tree/main/.vicara/ledger">rust-idp</a></td><td>Passkey sign-in</td><td>171 active (3 retired, 174 in all)</td><td>143</td><td>200</td></tr>
+      <tr><td><a href="https://github.com/son-risa/maynae/tree/main/.vicara/ledger">maynae</a></td><td>The gates for AI agents</td><td>176 active (1 retired, 177 in all)</td><td>166</td><td>790</td></tr>
+      <tr><td><a href="https://github.com/son-risa/vicara/tree/main/.vicara/ledger">vicara</a></td><td>vicara itself</td><td>266 active (180 retired, 1 candidate, 447 in all)</td><td>249</td><td>1,336</td></tr>
+      <tr><td><a href="https://github.com/son-risa/amate-apple/tree/main/.vicara/ledger">amate-apple</a></td><td>The iPhone and Mac apps</td><td>32 active</td><td>25</td><td>45</td></tr>
+      <tr><td><a href="https://github.com/son-risa/req-tools/tree/main/.vicara/ledger">req-tools</a></td><td>The tools for requirements and promises</td><td>27 active</td><td>27</td><td>32</td></tr>
+    </table></div>
+    <p>We counted these on December 18, 2026, in each repo's public ledger (<code>.vicara/ledger/</code>). Each system name opens its ledger. Not every promise has a target yet.</p>
+    <p>Mutation testing shows whether the watch over each promise works. If a test does not notice a break (a surviving mutant), that promise is not being watched. The table counts promises and targets; it does not show how many targets turned red. We have not yet measured whether defects actually went down.</p>
+    <p class="actions"><a class="button primary" href="/vicara/">vicara (break to check)</a></p>
   </section>
 
   <section data-part="limits">
