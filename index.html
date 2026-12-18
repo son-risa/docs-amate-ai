@@ -66,6 +66,7 @@
     <p><strong>The trouble</strong>: when upstream code or the AI's version changes, or a system is moved or rebuilt, requirements break without anyone noticing.</p>
     <p><strong>Give it a form</strong>: each requirement becomes a "promise" small enough to test in code, tied to the code that keeps it. Laid out on a grid, requirements show code that differs from the rules, permission gaps above all, as bug candidates.</p>
     <p><strong>Check with evidence</strong>: we break one spot of the code on purpose and see whether the test tied to the promise notices. When a requirement changes, we fix, add or remove promises and check again. This is how a system can be moved or rebuilt without losing quality.</p>
+    <p><strong>Why we break only what promises cover</strong>: mutation testing is an old idea, but the industry has not used it widely. Breaking all of the code is heavy to compute, people cannot read through all the mutants that survive, and its value has been hard to see (as <a href="https://arxiv.org/abs/2102.11378">Google</a>, <a href="https://arxiv.org/abs/2010.13464">Facebook</a> and a <a href="https://arxiv.org/abs/2103.07189">follow-up study at Google</a> report). Even large companies use it in narrowed forms: Google only on changed code, and <a href="https://arxiv.org/abs/2501.12862">Meta</a> with AI writing the mutants and the tests. We break only what promises cover. That means fewer spots to break, and fewer mutants that change nothing. A mutant that survives is not a number like a mutation score; it can be explained in the words of the requirements, as which promise's watch is not working.</p>
     <p class="actions"><a class="button primary" href="/req-tools/">req-tools (requirements and promises)</a><a class="button" href="/vicara/">vicara (break to check)</a></p>
   </section>
 
@@ -127,7 +128,7 @@
     <h2>What we do not do, what we cannot do yet, and what people decide</h2>
     <ul class="list">
       <li><strong>We do not</strong> make models smarter, and failures do not go to zero. A test can show only that the promises we made still hold.</li>
-      <li><strong>Not yet</strong>: a single wrong step can now be stopped on the spot. But finishing a whole piece of work toward its goal alone, and not losing time to waiting, we cannot yet show to have improved. We have not yet reached robots or anything else that moves things.</li>
+      <li><strong>Not yet</strong>: a single wrong step can now be stopped on the spot. But finishing a whole piece of work toward its goal alone, and not losing time to waiting, we cannot yet show to have improved. We have not yet reached robots or anything else that moves things. Nor have we measured whether promises and mutation testing actually reduce bugs.</li>
       <li><strong>People decide</strong> what counts as a failure and what to keep. AI proposes and runs the checks.</li>
     </ul>
   </section>
