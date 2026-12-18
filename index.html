@@ -34,10 +34,10 @@
     <h2>Who works which world, with what</h2>
     <div class="grid grid3">
       <article class="card"><h3>1. Computers</h3><p>People build apps that work computer systems. Computers always act the same way (deterministic).</p><p>Our tools: req-tools (requirements and promises)</p></article>
-      <article class="card"><h3>2. AI</h3><p>People build AI apps that work AI. Asked the same thing, it acts a little differently each time (probabilistic).</p><p>Our tools: AMATE</p></article>
+      <article class="card"><h3>2. AI</h3><p>People build AI apps that work AI. Asked the same thing, it acts a little differently each time (probabilistic).</p><p>Our tools: AMATE, where we use promises and mutation testing the most</p></article>
       <article class="card"><h3>3. The real world</h3><p>AI agents build the mechanisms that work the world of people, society and things. Many things are tangled together, and no one can fully predict it (a complex system).</p><p>Our tools: maynae (manners, gates, bodies), starting where agents act on people and society</p></article>
     </div>
-    <p>We build vicara (break to check) as a tool for all three worlds. Today we use it in 1, and in 3 only on the gates' code, not on how the AI itself acts.</p>
+    <p>We build vicara (break to check) as a tool for all three worlds. Today we use it in 1, on AMATE's code in 2, and on the gates' code in 3. AMATE is where we use it the most (not yet on how the AI itself acts).</p>
   </section>
 
   <section data-part="loop">
@@ -65,7 +65,8 @@
     <p>AI used to be an assistant that answered one question at a time. Now it is becoming an agent: you hand it a goal, and it works the outside tools itself and carries the work through over tens of minutes to hours. From one person's assistant at hand to a colleague who joins the team's room, the place of AI is widening too.</p>
     <p>But the longer you hand it the work, the more troublesome failures start where no one is watching. It searches one part and reports "I checked everything." It sends to the wrong place. It asks what it did not need to ask, and the work stops for hours. A smarter model alone does not make these mistakes go away.</p>
     <figure class="figure"><img src="/img/ai-agent-en.png" alt="Diagram comparing a chat LLM and an AI agent. Left: a person sends a request and the chat LLM returns a response. Right: a person gives a goal, to move a store's online shop to a new platform by the March sale; the AI agent keeps reasoning and deciding, uses tools on the online shop, asks only what it needs and reports back." width="2000" height="800" loading="lazy"></figure>
-    <p class="actions"><a class="button primary" href="/patterns/">Failure patterns (<!--gen:patterns-count-->39<!--/gen-->)</a></p>
+    <p><strong>Where we have the most to show</strong>: we use the same method as in world one on AMATE, an AI app. Its requirements are over 800 "promises" tied to the code, and over 2,000 mutation targets break the code on purpose to check that a test notices (as of December 2026). What this checks is the part of AMATE's code that must always act the same way, not the AI's answers themselves.</p>
+    <p class="actions"><a class="button primary" href="/amate/">AMATE</a><a class="button" href="/patterns/">Failure patterns (<!--gen:patterns-count-->39<!--/gen-->)</a></p>
   </section>
 
   <section data-part="agent-side">
