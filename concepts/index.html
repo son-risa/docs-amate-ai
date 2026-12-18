@@ -49,7 +49,7 @@
       <tr><td>Rules</td><td>The state or a business partner, by law or contract. We cannot change them.</td></tr>
       <tr><td>Norms</td><td>The organization, by deciding again.</td></tr>
       <tr><td>Experience</td><td>We can, by measuring again.</td></tr>
-      <tr><td>Examples</td><td>Whoever chooses the samples, by judgement.</td></tr>
+      <tr><td>Examples</td><td>Whoever chooses the samples, by judgment.</td></tr>
       <tr><td>References</td><td>The source.</td></tr>
       <tr><td>Solving methods</td><td>No one. A machine judges whether they are right.</td></tr>
     </table></div>
@@ -80,7 +80,7 @@
     <p>We keep an AI agent's actions in an audit log. From the audit log we take <strong>spans</strong> (stretches of one piece of work), and gather failures that recur into <strong>families</strong>. From a family we make new promises, promise tests and mutation targets, and we fix instructions.</p>
     <p class="flow">audit log → spans → families → new promises, promise tests and mutation targets, fixed instructions → back to the audit log</p>
     <p>"Experience" is the name of a kind of content. The mechanism that carries experience into it we call the <strong>learning process</strong>. It does more than add experience instructions: it also finds unclear wording in norms and mistakes in samples.</p>
-    <p><strong>A real case</strong>: when we began keeping records (July to August 2026), in more than 7 out of 10 cases where the AI stopped and a person pressed "go on", the AI had stopped to ask "what should I do?". The person's answer was usually one phrase: "your recommendation" or "go on". So we wrote down the reasons behind people's choices as "policies", and had the AI choose by itself against them. Stopping to ask fell to 1 to 3 cases out of 10, but not to zero. We began counting the remaining stops with a gate.</p>
+    <p><strong>A real case</strong>: when we began keeping records (July to August 2026), in more than 7 out of 10 cases where the AI stopped and a person pressed "go on", the AI had stopped to ask "what should I do?". The person's answer was usually one phrase: "your recommendation" or "go on". So we wrote down the reasons behind people's choices as "policies", and had the AI choose by itself against them. It asks only about steps that cannot be undone, money, law or secrets, and forks no policy covers yet. Stopping to ask fell to 1 to 3 cases out of 10, but not to zero. We began counting the remaining stops with a gate.</p>
   </section>
 
   <section data-part="choosing">
@@ -104,14 +104,14 @@
 
   <section data-part="next">
     <h2>Next: a pattern for solving (enumerate, judge, compress)</h2>
-    <p>For hard problems that reduce to a finite number of cases (the four colour theorem is a precedent), an AI works through the cases one by one (enumerate), a machine such as a proof assistant judges whether each is right (judge), and duplicates are removed so that people can read the result (compress).</p>
+    <p>For hard problems that reduce to a finite number of cases (the four color theorem is a precedent), an AI works through the cases one by one (enumerate), a machine such as a proof assistant judges whether each is right (judge), and duplicates are removed so that people can read the result (compress).</p>
     <p>This applies maynae's idea, "free up to the candidates, the machine judges", to the work of discovery. We have not yet solved a real case ourselves, so here we write only the pattern.</p>
   </section>
 
   <section data-part="related">
     <h2>Fields that sort things in a similar way</h2>
     <ul class="list">
-      <li><strong>Research on human error</strong>: Rasmussen (1983, IEEE Transactions on Systems, Man, and Cybernetics) sorted human behaviour into three levels: movements the hands have learned, "in this case, do this" procedures, and thinking through a new situation. Error classifications built on this separate choosing the wrong procedure from doing a procedure wrong. This is close to how we separate the choosing layer and the checking layer.</li>
+      <li><strong>Research on human error</strong>: Rasmussen (1983, IEEE Transactions on Systems, Man, and Cybernetics) sorted human behavior into three levels: movements the hands have learned, "in this case, do this" procedures, and thinking through a new situation. Error classifications built on this separate choosing the wrong procedure from doing a procedure wrong. This is close to how we separate the choosing layer and the checking layer.</li>
       <li><strong>Evidence-based medicine</strong>: <a href="https://www.bmj.com/content/312/7023/71">Sackett and colleagues (1996)</a> described deciding by combining outside research evidence with a doctor's experience, and wrote that outside evidence does not replace that experience. This is close to our references and experience, and the choosing layer that combines them.</li>
       <li><strong>Sorting learning goals</strong>: the revised Bloom's taxonomy (Anderson and Krathwohl, eds., 2001) sorts knowledge into factual, conceptual, procedural and metacognitive (knowing how you think, and when to use what). Metacognition is close to our choosing layer.</li>
       <li><strong>Skills for AI agents</strong>: <a href="https://agentskills.io/">Agent Skills</a> is a standard that defines a skill as a folder of procedural knowledge. As far as we know, there is no rule yet for sorting what is in a skill by its kind of grounds.</li>
@@ -145,6 +145,7 @@
       <dt>Choosing layer</dt><dd>The layer that chooses which of the grounds that apply to a scene comes first, and records why.</dd>
       <dt>Wrong choice, slip</dt><dd>A wrong choice is choosing the wrong procedure; a slip is doing the chosen procedure wrong. We plan to count them as different failures (not built yet).</dd>
       <dt>Manners, gates, bodies</dt><dd>The three forms in which maynae makes instructions work. Manners are procedures for "in this case, go this way"; gates stop a forbidden action on the spot; bodies are small AIs that read with other eyes.</dd>
+      <dt>maynae</dt><dd>The tool that turns experience of failure into the three forms (manners, gates, bodies) that act on an AI. maynae is a Thai word meaning "not sure". We borrowed it from a teacher of the Thai forest monasteries, who used it to say: stop and look again at exactly the moment you feel certain.</dd>
       <dt>Hands and eyes</dt><dd>Hands are forms that make mistakes hard to make (manners, gates); eyes are ways of noticing mistakes (tests, bodies).</dd>
     </dl>
     <p class="actions"><a class="button primary" href="/patterns/">Patterns of failure</a><a class="button" href="/maynae/">About maynae</a><a class="button" href="/">Back to the top</a></p>

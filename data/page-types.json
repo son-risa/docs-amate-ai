@@ -12,14 +12,14 @@
     {"name": "real-world", "required": true, "why": "World three, further on, robots (physical AI): that we have built nothing there yet, and the research that shows the same pattern (hands, eyes, checking the eyes, a place to practise), with sources."},
     {"name": "goal", "required": true, "why": "What we aim for and how far each service has reached, so no claim is read as more than it is."},
     {"name": "limits", "required": true, "why": "What we do not do, what we cannot do yet, and what people decide."},
-    {"name": "next", "required": false, "why": "Why open source, what we want to try next, and where to read more."}
+    {"name": "next", "required": false, "why": "Why open source, and what comes next."}
    ],
-   "links": ["patterns/", "concepts/", "story/"]
+   "links": ["patterns/", "concepts/"]
   },
   "story": {
    "pages": ["story/index.html"],
    "parts": [
-    {"name": "chapter", "required": true, "repeat": true, "why": "The story is told in chapters, in order."}
+    {"name": "moved", "required": true, "why": "The story was folded into the home page and How it works, and terms; this page only sends old links to the home page."}
    ],
    "links": [""]
   },
