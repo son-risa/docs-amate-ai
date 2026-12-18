@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>How it works, and terms — docs.amate.ai</title>
-<meta name="description" content="Six kinds of grounds for the instructions we give an AI, the checking layer shared by every kind, the learning process, the choosing layer, what to do when the AI's version goes up, and a list of terms.">
+<meta name="description" content="Six kinds of grounds for the instructions we give an AI, the checking layer for instructions that can take a form, the learning process, the choosing layer, what to do when the AI's version goes up, and a list of terms.">
 <link rel="canonical" href="https://docs.amate.ai/concepts/">
 <link rel="alternate" hreflang="en" href="https://docs.amate.ai/concepts/">
 <link rel="alternate" hreflang="ja" href="https://docs.amate.ai/ja/concepts/">
@@ -53,25 +53,26 @@
       <tr><td>References</td><td>The source.</td></tr>
       <tr><td>Solving methods</td><td>No one. A machine judges whether they are right.</td></tr>
     </table></div>
-    <p>Of these, only what we can change by measuring again, that is experience, may become unneeded as a whole as AI gets smarter. For the other kinds, at most the wording or the number of samples may shrink, and the promise stays. If the AI stops mixing up time differences, the procedure that checks them is no longer needed. But the working-hours rule and the Friday-afternoon rule stay, however smart the AI becomes.</p>
+    <p>Of these, only what we can change by measuring again, that is experience, may become unneeded as a whole as AI gets smarter. For the other kinds, at most the wording or the number of samples may shrink; the gates and promises that keep rules and norms stay. If the AI stops mixing up time differences, the procedure that checks them is no longer needed. But the working-hours rule and the Friday-afternoon rule stay, however smart the AI becomes.</p>
   </section>
 
   <section data-part="checking">
-    <h2>The checking layer: the same for every kind</h2>
-    <p>We check every kind of instruction the same way. The instruction becomes a <strong>promise</strong> (a statement a test can answer yes or no). A <strong>promise test</strong> checks whether what the AI does matches the promise, and <strong>mutation testing</strong> checks whether that promise test really works: we break the mechanism that keeps the promise on purpose, and see whether the promise test turns red.</p>
-    <p>This is how the checking layer is meant to work. Today we run it on code that keeps rules, norms and experience (rust-idp, AMATE, maynae's gates); the rows of the next table for examples, references and solving methods are not running yet.</p>
-    <aside class="card"><p><strong>What we check is whether what the AI does matches the statement we decided.</strong> We do not check whether the law or the policy itself is right. For example, the promise test for "do not book a meeting that would push anyone past the legal limit on working hours" checks that the AI does not book such a meeting. It does not test the law.</p></aside>
+    <h2>The checking layer: for instructions that can take a form</h2>
+    <p>Instructions that can take the form of a gate or of code are all checked the same way. The instruction becomes a <strong>promise</strong> (a statement a test can answer yes or no). A <strong>promise test</strong> checks whether what happens matches the promise, and <strong>mutation testing</strong> checks whether that promise test really works: we break the mechanism that keeps the promise on purpose, and see whether the promise test turns red.</p>
+    <p>Rules, norms and experience can take a form. Today we run promise tests and mutation testing on the code of rust-idp and AMATE, and on maynae's gates. A gate made from experience runs at fixed points, such as the end of a turn, and is checked there.</p>
+    <aside class="card"><p><strong>What we check is whether what happens matches the statement we decided.</strong> We do not check whether the law or the policy itself is right. For example, the promise test for "do not book a meeting that would push anyone past the legal limit on working hours" checks that no such meeting gets booked. It does not test the law.</p></aside>
   </section>
 
-  <section data-part="differences">
-    <h2>How checking differs by kind</h2>
-    <p>The checking layer is shared, but the form of the promise test and the spot we break differ by kind.</p>
+  <section data-part="forms">
+    <h2>By kind: give it a form, or leave it as manners</h2>
+    <p>In the meeting example, "an invitation that includes people from outside is checked by a person before it is sent" and "do not book a meeting past the legal limit on working hours" are both kept more surely by a gate than by asking the AI in words. Rules and norms above all should take a form, not be left to how smart the AI is. On the other hand, what is shown by samples to imitate cannot become a yes-or-no promise.</p>
     <div class="scroll"><table>
-      <tr><th>Kind</th><th>Promise test</th><th>Mutation testing (what we break)</th></tr>
-      <tr><td>Rules, norms, experience</td><td>Whether it acts as the statement says, red or green.</td><td>Break the code that keeps it, and see whether the promise test turns red.</td></tr>
-      <tr><td>Examples</td><td>A judge (a scoring guide, or an AI that scores) compares with the samples. The result is a rate, not red or green.</td><td>Remove or swap samples, and see whether the score drops.</td></tr>
-      <tr><td>References</td><td>Whether the source still says so, and whether the AI used it.</td><td>Shift the wording of our copy of the source, and see whether that is noticed.</td></tr>
-      <tr><td>Solving methods</td><td>A machine (a proof assistant, for example) judges whether it is right.</td><td>Change the statement of the conditions on purpose, and see that the check does not still pass.</td></tr>
+      <tr><th>Kind</th><th>How it is kept</th><th>Checking</th></tr>
+      <tr><td>Rules, norms</td><td>Made into a gate or code, and kept.</td><td>Promise tests and mutation testing.</td></tr>
+      <tr><td>Experience</td><td>First made into a gate; removed once a smarter AI no longer needs it.</td><td>Promise tests and mutation testing. Before removing it, take it out and see whether what happens changes.</td></tr>
+      <tr><td>Examples</td><td>Left as manners (text that shows samples to imitate).</td><td>Not on the checking layer.</td></tr>
+      <tr><td>References</td><td>Left as material; fixed when the source changes.</td><td>Not on the checking layer.</td></tr>
+      <tr><td>Solving methods</td><td>Left as a procedure.</td><td>The machine's own verification checks whether the answer is right.</td></tr>
     </table></div>
   </section>
 
@@ -137,7 +138,7 @@
       <dt>Mutation testing</dt><dd>Breaking the mechanism that keeps a promise on purpose, to check whether the promise test notices.</dd>
       <dt>Mutation target</dt><dd>A spot broken on purpose in mutation testing. Each one records which promise it is for.</dd>
       <dt>Surviving mutant</dt><dd>A break the promise test did not notice. A sign that the watch over that promise is not working.</dd>
-      <dt>Checking layer</dt><dd>Promise → promise test → mutation testing. The same for every kind of instruction.</dd>
+      <dt>Checking layer</dt><dd>Promise → promise test → mutation testing. Used on instructions for rules, norms and experience that can be made into a gate or code.</dd>
       <dt>Audit log</dt><dd>The record of an AI agent's actions. We aim to keep every record.</dd>
       <dt>Span</dt><dd>A stretch of one piece of work, taken from the audit log.</dd>
       <dt>Family</dt><dd>A recurring shape of failure, gathered together.</dd>
