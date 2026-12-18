@@ -28,8 +28,8 @@
    "parts": [
     {"name": "example", "required": true, "why": "One scene (setting a meeting) runs through the page, so each kind of grounds has a concrete example."},
     {"name": "kinds", "required": true, "why": "The six kinds of grounds, sorted by who can change them; the core claim: only experience may become unneeded as AI gets smarter."},
-    {"name": "checking", "required": true, "why": "The checking layer (promise, promise test, mutation testing) is the same for every kind, and checks behaviour against the statement, not the law itself."},
-    {"name": "differences", "required": true, "why": "How the promise test and what we break differ by kind."},
+    {"name": "checking", "required": true, "why": "The checking layer (promise, promise test, mutation testing) is for instructions that can take a form (rules, norms, experience), and checks behavior against the statement, not the law itself."},
+    {"name": "forms", "required": true, "why": "By kind, whether an instruction is made into a gate or code, or left as manners or material, and how each is checked."},
     {"name": "learning", "required": true, "why": "The learning process from the audit log, with the two senses of experience kept apart and one real case."},
     {"name": "choosing", "required": true, "why": "The choosing layer, and wrong choices counted apart from slips."},
     {"name": "upgrade", "required": true, "why": "What to do by kind when removing an instruction changes nothing on a new AI version."},
