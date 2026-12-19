@@ -91,7 +91,7 @@
     <p>We plan to count a wrong choice (choosing the wrong procedure) as a different failure from a slip (doing the chosen procedure wrong), and to check the records of choices too (not built yet).</p>
   </section>
 
-  <section data-part="upgrade">
+  <section data-part="upgrade" id="upgrade">
     <h2>When the AI's version goes up</h2>
     <p>We are trying this: with the new AI, we remove the paragraphs of an instruction one at a time, run it, and see whether what it does changes. If it changes, that paragraph still works, so we keep it. If it does not change, what we do depends on the kind.</p>
     <div class="scroll"><table>
@@ -102,7 +102,13 @@
       <tr><td>References</td><td>Unrelated to the AI's version: fix them when the source changes.</td></tr>
       <tr><td>Solving methods</td><td>Nothing changes.</td></tr>
     </table></div>
-    <p>When the version goes up, we plan to run the scenes of the open problem above at each setting of how much the AI thinks (its thinking level) too, and measure quality and tokens again (not built yet).</p>
+    <p>Anthropic sums up how six teams test a new AI version in four best practices (<a href="https://claude.com/resources/articles/how-teams-evaluate-new-models">How to evaluate new models: four best practices from six teams</a>). This is how they map to our system.</p>
+    <ul class="list">
+      <li><strong>Build your eval from real work</strong>: we group real failures found in the audit logs into families, and build a gate and promise tests for each family (the same direction as the article; running).</li>
+      <li><strong>Check the eval, not just the model</strong>: what the article advises is keeping the eval up (retiring tasks that became too easy and adding harder ones), which we do not do yet. In another way, mutation testing breaks the code on purpose and checks that the promise tests really turn red (running).</li>
+      <li><strong>Score more than pass or fail</strong> (time, tokens and spread too): in the paragraph-dropping trial above, each scene usually runs 40 times and each run records its tokens and seconds (in part). Measuring the scenes of the open problem again is not built yet.</li>
+      <li><strong>Re-test every effort level when a new model lands</strong>: we plan to run the scenes of the open problem above at each thinking level too, and measure quality and tokens again (not built yet).</li>
+    </ul>
   </section>
 
   <section data-part="next">
