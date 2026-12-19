@@ -77,7 +77,7 @@
     <p>けれど、任せる時間が延びるほど、人の目の届かない所で厄介な失敗が起き始めます。一部だけを探して「全部確認しました」と報告する。送り先を取り違える。聞かなくてよいことを尋ねて、何時間も作業を止めてしまう——。こうしたミスは、AI の頭の良さだけでは無くなりません。</p>
     <figure class="figure"><img src="/img/ai-agent-ja.png" alt="従来の対話型 LLM と AI エージェントの違いの図。左: 人がリクエストを送り、対話型 LLM がレスポンスを返す。右: 人が「雑貨店の EC サイトを 3 月のセールまでに新規プラットフォームに移行してください」と目的を渡すと、AI エージェントが推論と判断を続け、ツールで EC サイトを操作し、必要なことだけを聞いて結果を報告する。" width="2000" height="800" loading="lazy"></figure>
     <p>AI アプリの AMATE にも、世界その 1 と同じやり方（約束と変異試験）を当てています。確かめているのは AMATE のコードのうち、いつも同じに動くべき所で、AI の答えそのものではありません。数は <a href="#track-record">vicara の実績</a> にあります。</p>
-    <p>Anthropic は、6 つのチームが新しい AI の版を試すやり方を、4 つの勧めにまとめています（<a href="https://claude.com/ja/resources/articles/how-teams-evaluate-new-models">How to evaluate new models: four best practices from six teams</a>、英語）。そのうち「実際の仕事から試験を作る」と「試験そのものを確かめる」は、私たちの約束と変異試験と考え方が近く、すでに動いています。残りの 2 つ（版が上がったら考えさせる量ごとに試し直す、合否だけでなく時間と消費も見る）は、一部を試している段階で、多くはこれからです。対応は <a href="/ja/concepts/#upgrade">しくみと用語</a> にあります。</p>
+    <p>Anthropic は、6 つのチームが新しい AI の版を試すやり方を、4 つの勧めにまとめています（<a href="https://claude.com/resources/articles/how-teams-evaluate-new-models">How to evaluate new models: four best practices from six teams</a>、英語）。そのうち「実際の仕事から試験を作る」は、私たちが監査ログの失敗から約束と試験を作るやり方と同じ向きで、すでに動いています。「試験そのものも確かめる」は、記事では試験の手入れ（易しすぎる問題を外す）のことです。私たちは手入れはまだですが、別のやり方として、わざと壊して試験が気づくかを確かめています（変異試験）。残りの 2 つ（版が上がったら考えさせる量ごとに試し直す、合否だけでなく時間と消費も見る）は、一部を試している段階で、多くはこれからです。対応は <a href="/ja/concepts/#upgrade">しくみと用語</a> にあります。</p>
     <p class="actions"><a class="button primary" href="/amate/ja/">AMATE</a><a class="button" href="/ja/patterns/">失敗のパターン集（<!--gen:patterns-count-->39<!--/gen--> 個）</a></p>
   </section>
 

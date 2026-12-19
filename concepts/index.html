@@ -104,8 +104,8 @@
     </table></div>
     <p>Anthropic sums up how six teams test a new AI version in four best practices (<a href="https://claude.com/resources/articles/how-teams-evaluate-new-models">How to evaluate new models: four best practices from six teams</a>). This is how they map to our system.</p>
     <ul class="list">
-      <li><strong>Build your eval from real work</strong>: we group real failures found in the audit logs into families, and build a gate and promise tests for each family (running).</li>
-      <li><strong>Check the eval, not just the model</strong>: mutation testing breaks the code on purpose and checks that the promise tests really turn red (running). We do not yet do what the article also advises, retiring saturated tasks and adding harder ones.</li>
+      <li><strong>Build your eval from real work</strong>: we group real failures found in the audit logs into families, and build a gate and promise tests for each family (the same direction; running).</li>
+      <li><strong>Check the eval, not just the model</strong>: what the article advises is keeping the eval up (retiring tasks that became too easy and adding harder ones), which we do not do yet. In another way, mutation testing breaks the code on purpose and checks that the promise tests really turn red (running).</li>
       <li><strong>Score more than pass or fail</strong> (time, tokens and spread too): in the paragraph-dropping trial above, each scene usually runs 40 times and each run records its tokens and seconds (in part). Measuring the scenes of the open problem again is not built yet.</li>
       <li><strong>Re-test every effort level when a new model lands</strong>: we plan to run the scenes of the open problem above at each thinking level too, and measure quality and tokens again (not built yet).</li>
     </ul>
