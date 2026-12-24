@@ -1,0 +1,54 @@
+name: counts
+# Once a day: count the public ledgers again and, if a number changed, open (or refresh) one pull request on the
+# branch auto/counts. It never merges: a person does.
+on:
+  schedule:
+    - cron: "10 21 * * *" # 06:10 in Japan
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write # to start check.yml, which a push made with this token does not start by itself
+concurrency: counts
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Keep a copy of main to compare with
+        run: mkdir "$RUNNER_TEMP/base" && git archive HEAD | tar -x -C "$RUNNER_TEMP/base"
+      - name: Count the ledgers
+        id: count
+        run: |
+          python3 tools/update_counts.py --date "$(TZ=Asia/Tokyo date +%F)" --report "$RUNNER_TEMP/report.md"
+          if [ -s "$RUNNER_TEMP/report.md" ]; then echo "changed=yes" >> "$GITHUB_OUTPUT"; fi
+      - name: Rebuild the pages and check that only the counts changed
+        if: steps.count.outputs.changed == 'yes'
+        run: |
+          python3 tools/build.py
+          python3 tools/check.py
+          python3 tools/test_update_counts.py
+          python3 tools/update_counts.py --only-counts "$RUNNER_TEMP/base"
+      - name: Push the branch and open or refresh the pull request
+        if: steps.count.outputs.changed == 'yes'
+        run: |
+          title="Counts of the public ledgers, $(TZ=Asia/Tokyo date +%F)"
+          if grep -q '^A person must look' "$RUNNER_TEMP/report.md"; then title="$title (a person must look)"; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c auto/counts
+          git commit -q -m "$title" -- data/counts.json index.html ja/index.html
+          git push -q --force origin auto/counts
+          # --head also finds a fork's branch of the same name, so only a pull request from this repository counts
+          number="$(gh pr list --head auto/counts --base main --state open --json number,isCrossRepository --jq 'map(select(.isCrossRepository | not))[0].number // empty')"
+          if [ -n "$number" ]; then
+            gh pr edit "$number" --title "$title" --body-file "$RUNNER_TEMP/report.md"
+          else
+            gh pr create --head auto/counts --base main --title "$title" --body-file "$RUNNER_TEMP/report.md"
+          fi
+          gh workflow run check.yml --ref auto/counts

@@ -11,6 +11,10 @@ The top page of https://docs.amate.ai/ .
 
 The failure patterns pages (`patterns/`, `ja/patterns/`) and every `<!--gen:NAME-->…<!--/gen-->` span (for example the pattern count on the top pages, and the bar at the top of every page, `<!--gen:bar-->`) are built by `tools/build.py`, from `data/patterns.json` for the patterns. Edit the data, then run `python3 tools/build.py`. CI runs `python3 tools/build.py --check` and fails if a generated file is out of date.
 
+## The counts table
+
+The table of promises and mutation targets on the home pages comes from `data/counts.json`. Once a day `.github/workflows/counts.yml` counts each repo's public ledger again (`tools/update_counts.py`), rebuilds the pages and, if a number changed, opens or refreshes one pull request on the branch `auto/counts`. **It never merges; a person does.** Do not add commits to that branch: the next run replaces it. If the numbers go back to those on `main`, close the open pull request by hand. If a ledger cannot be read, or has a shape the tool does not know, the run fails and nothing changes. If a number became 0 or fell by more than a tenth, the title says "a person must look". `python3 tools/update_counts.py --only-counts DIR` says whether anything other than the counts differs from the copy of `main` in DIR. The workflow needs the repository setting "Allow GitHub Actions to create and approve pull requests".
+
 ## Checks
 
 `python3 tools/check.py` (also in CI) checks what needs no judgment: every page has its English or Japanese pair, the pair has the same card ids, links inside the site point at pages in this repo, every page has the head it needs (lang, title, description, canonical, hreflang), and every page has the bar and loads `/top.js`.
