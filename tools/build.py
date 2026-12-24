@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the pages that come from data/ (see data/patterns.json).
+"""Build the pages that come from data/ (see data/patterns.json and data/counts.json).
 
   python3 tools/build.py          write the generated pages and counts
   python3 tools/build.py --check  write nothing; exit 1 if any file differs from what would be generated
@@ -11,6 +11,8 @@ ROOT = Path(__file__).resolve().parent.parent
 E = html.escape
 DATA = json.loads((ROOT / "data/patterns.json").read_text())
 PATS, GROUPS = DATA["patterns"], DATA["groups"]
+COUNTS = json.loads((ROOT / "data/counts.json").read_text())
+MONTHS = "January February March April May June July August September October November December".split()
 
 T = {
  "ja": dict(title="失敗のパターン集 — docs.amate.ai", h1="AI エージェントの失敗のパターン",
@@ -141,6 +143,29 @@ def group_cards(lang: str) -> str:
     return "\n".join(o)
 
 
+def promise_cell(lang: str, s: dict) -> str:
+    """Active promises, then the retired and candidate ones and the total when there are any."""
+    total = s["active"] + s["retired"] + s["candidate"]
+    if lang == "ja":
+        rest = [f"{w} {s[k]:,}" for k, w in (("retired", "引退"), ("candidate", "候補")) if s[k]]
+        return f"有効 {s['active']:,}" + (f"（{'、'.join(rest)}、計 {total:,}）" if rest else "")
+    rest = [f"{s[k]:,} {k}" for k in ("retired", "candidate") if s[k]]
+    return f"{s['active']:,} active" + (f" ({', '.join(rest)}, {total:,} in all)" if rest else "")
+
+
+def counts_rows(lang: str) -> str:
+    """The rows of the counts table, from data/counts.json."""
+    return "\n".join(
+        f'      <tr><td><a href="https://github.com/{s["repo"]}/tree/main/.vicara/ledger">{E(s["name"])}</a></td>'
+        f'<td>{E(s["keeps"][lang], quote=False)}</td><td>{promise_cell(lang, s)}</td><td>{s["with_target"]:,}</td><td>{s["targets"]:,}</td></tr>'
+        for s in COUNTS["systems"])
+
+
+def counted_on(lang: str, date: str) -> str:
+    y, m, d = (int(x) for x in date.split("-"))
+    return f"{y} 年 {m} 月 {d} 日" if lang == "ja" else f"{MONTHS[m - 1]} {d}, {y}"
+
+
 def outputs() -> dict:
     out = {"patterns/index.html": stamp(patterns_page("en")), "ja/patterns/index.html": stamp(patterns_page("ja"))}
     for f in sorted(ROOT.glob("**/*.html")):
@@ -150,7 +175,8 @@ def outputs() -> dict:
         s = f.read_text()
         if "<!--gen:" in s:
             lang = "ja" if rel.startswith("ja/") else "en"
-            out[rel] = stamp(fill(s, {"patterns-count": str(len(PATS)), "pattern-groups": group_cards(lang), "bar": bar(rel)}))
+            out[rel] = stamp(fill(s, {"patterns-count": str(len(PATS)), "pattern-groups": group_cards(lang), "bar": bar(rel),
+                                       "counts-rows": counts_rows(lang), "counts-date": counted_on(lang, COUNTS["counted"])}))
     return out
 
 

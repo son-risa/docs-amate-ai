@@ -1,0 +1,90 @@
+{
+ "_about": "The counts table of the home pages. tools/update_counts.py rewrites the numbers and the date from the public ledgers once a day; edit the names and what each system keeps by hand. Then run: python3 tools/build.py",
+ "counted": "2026-12-18",
+ "systems": [
+  {
+   "id": "amate",
+   "name": "AMATE",
+   "repo": "son-risa/amate",
+   "keeps": {
+    "en": "The AI app's code (the parts that must always act the same way, such as permissions and records)",
+    "ja": "AI アプリのコード（権限や記録など、いつも同じに動くべき所）"
+   },
+   "active": 766,
+   "retired": 106,
+   "candidate": 0,
+   "with_target": 688,
+   "targets": 1654
+  },
+  {
+   "id": "rust-idp",
+   "name": "rust-idp",
+   "repo": "son-risa/rust-idp",
+   "keeps": {
+    "en": "Passkey sign-in",
+    "ja": "パスキーのサインイン"
+   },
+   "active": 171,
+   "retired": 3,
+   "candidate": 0,
+   "with_target": 143,
+   "targets": 200
+  },
+  {
+   "id": "maynae",
+   "name": "maynae",
+   "repo": "son-risa/maynae",
+   "keeps": {
+    "en": "The gates for AI agents",
+    "ja": "AI エージェントの門"
+   },
+   "active": 176,
+   "retired": 1,
+   "candidate": 0,
+   "with_target": 166,
+   "targets": 790
+  },
+  {
+   "id": "vicara",
+   "name": "vicara",
+   "repo": "son-risa/vicara",
+   "keeps": {
+    "en": "vicara itself",
+    "ja": "vicara 自身"
+   },
+   "active": 266,
+   "retired": 180,
+   "candidate": 1,
+   "with_target": 249,
+   "targets": 1336
+  },
+  {
+   "id": "amate-apple",
+   "name": "amate-apple",
+   "repo": "son-risa/amate-apple",
+   "keeps": {
+    "en": "The iPhone and Mac apps",
+    "ja": "iPhone と Mac のアプリ"
+   },
+   "active": 32,
+   "retired": 0,
+   "candidate": 0,
+   "with_target": 25,
+   "targets": 45
+  },
+  {
+   "id": "req-tools",
+   "name": "req-tools",
+   "repo": "son-risa/req-tools",
+   "keeps": {
+    "en": "The tools for requirements and promises",
+    "ja": "要件と約束の道具"
+   },
+   "active": 27,
+   "retired": 0,
+   "candidate": 0,
+   "with_target": 27,
+   "targets": 32
+  }
+ ]
+}
