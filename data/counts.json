@@ -10,11 +10,11 @@
     "en": "The AI app's code (the parts that must always act the same way, such as permissions and records)",
     "ja": "AI アプリのコード（権限や記録など、いつも同じに動くべき所）"
    },
-   "active": 1036,
+   "active": 1055,
    "retired": 109,
    "candidate": 0,
-   "with_target": 1034,
-   "targets": 3565
+   "with_target": 1052,
+   "targets": 3602
   },
   {
    "id": "rust-idp",
@@ -38,11 +38,11 @@
     "en": "The gates for AI agents",
     "ja": "AI エージェントの門"
    },
-   "active": 255,
+   "active": 256,
    "retired": 1,
    "candidate": 0,
-   "with_target": 255,
-   "targets": 1060
+   "with_target": 256,
+   "targets": 1069
   },
   {
    "id": "vicara",
@@ -66,7 +66,7 @@
     "en": "The iPhone and Mac apps",
     "ja": "iPhone と Mac のアプリ"
    },
-   "active": 32,
+   "active": 59,
    "retired": 0,
    "candidate": 0,
    "with_target": 25,
