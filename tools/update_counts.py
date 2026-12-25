@@ -18,14 +18,14 @@ removed or relinked.
 The third form answers whether this tree may go out without a person: only the counts differ from BASE_DIR, and no count
 became 0 or fell by more than a tenth. It reads the numbers themselves, not the pull request's title or text.
 """
-import argparse, json, re, sys, time, urllib.error, urllib.request
+import argparse, http.client, json, re, sys, time, urllib.error, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = "https://raw.githubusercontent.com/{repo}/main/.vicara/ledger/{name}.json"
 # amate writes "current" where the other ledgers write "active"
 STATES = {"active": "active", "current": "active", "retired": "retired", "candidate": "candidate"}
-# A candidate that was turned down never was a promise in force. The ledger keeps its record; no number here has it
+# A candidate that was turned down never was a promise in force. The ledger keeps its record; it is in none of the promise numbers
 NOT_COUNTED = {"rejected"}
 TRIES = 3
 WAIT = 20  # seconds between two reads
@@ -45,8 +45,8 @@ def fetch(repo: str, name: str):
         try:
             with urllib.request.urlopen(RAW.format(repo=repo, name=name), timeout=60) as r:
                 return json.load(r)
-        except (OSError, ValueError) as e:
-            passing = e.code >= 500 if isinstance(e, urllib.error.HTTPError) else isinstance(e, OSError)
+        except (OSError, ValueError, http.client.HTTPException) as e:
+            passing = e.code >= 500 if isinstance(e, urllib.error.HTTPError) else not isinstance(e, ValueError)
             if not passing or n == TRIES:
                 raise LedgerError(f"{repo} {name}.json: {e}") from e
             time.sleep(WAIT)
