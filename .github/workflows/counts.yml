@@ -1,6 +1,7 @@
 name: counts
 # Once a day: count the public ledgers again and, if a number changed, open (or refresh) one pull request on the
-# branch auto/counts. It never merges: a person does.
+# branch auto/counts. It merges that pull request itself only when nothing but the counts changed, no count became 0 or fell
+# by more than a tenth, and check.yml is green on that very commit. Otherwise the pull request stays open for a person.
 on:
   schedule:
     - cron: "10 21 * * *" # 06:10 in Japan
@@ -8,7 +9,9 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  pages: write # a merge made with this token does not start the Pages build by itself
   actions: write # to start check.yml, which a push made with this token does not start by itself
+  statuses: write # to put the answer of check.yml on the commit: main asks for it, and a run started by hand is not counted
 concurrency: counts
 jobs:
   update:
@@ -27,6 +30,11 @@ jobs:
         run: |
           python3 tools/update_counts.py --date "$(TZ=Asia/Tokyo date +%F)" --report "$RUNNER_TEMP/report.md"
           if [ -s "$RUNNER_TEMP/report.md" ]; then echo "changed=yes" >> "$GITHUB_OUTPUT"; fi
+      - name: Close a pull request whose numbers are old
+        if: steps.count.outputs.changed != 'yes'
+        run: |
+          number="$(gh pr list --head auto/counts --base main --state open --json number,isCrossRepository --jq 'map(select(.isCrossRepository | not))[0].number // empty')"
+          if [ -n "$number" ]; then gh pr close "$number" --comment "The ledgers have the numbers of main again."; fi
       - name: Rebuild the pages and check that only the counts changed
         if: steps.count.outputs.changed == 'yes'
         run: |
@@ -52,3 +60,32 @@ jobs:
             gh pr create --head auto/counts --base main --title "$title" --body-file "$RUNNER_TEMP/report.md"
           fi
           gh workflow run check.yml --ref auto/counts
+      - name: Merge it if no person has to look
+        if: steps.count.outputs.changed == 'yes'
+        run: |
+          if ! python3 tools/update_counts.py --may-merge "$RUNNER_TEMP/base"; then
+            echo "left open for a person"
+            exit 0
+          fi
+          sha="$(git rev-parse HEAD)"
+          green=""
+          for _ in $(seq 40); do
+            green="$(gh run list --workflow check.yml --event workflow_dispatch --commit "$sha" --json status,conclusion --jq '.[0] | select(.status == "completed") | .conclusion')"
+            if [ -n "$green" ]; then break; fi
+            sleep 15
+          done
+          if [ "$green" != "success" ]; then
+            echo "check.yml is not green on $sha: ${green:-no answer in 10 minutes}" >&2
+            exit 1
+          fi
+          # main moved while check.yml ran: that mix was never checked, so the next run starts again from the new main
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" != "$(git rev-parse HEAD^)" ]; then
+            echo "main moved; left open for the next run"
+            exit 0
+          fi
+          # main's protection asks for "generated". GitHub holds back the run of a pull request made with this token and does not
+          # count the run started above (2026-12-25, #35), so its answer, read as success just now, is written on the same commit
+          gh api -X POST "repos/$GITHUB_REPOSITORY/statuses/$sha" -f state=success -f context=generated \
+            -f description="check.yml, started by counts.yml, is green on this commit" >/dev/null
+          gh pr merge auto/counts --squash --match-head-commit "$sha"
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
