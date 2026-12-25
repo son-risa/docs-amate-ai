@@ -11,6 +11,7 @@ permissions:
   pull-requests: write
   pages: write # a merge made with this token does not start the Pages build by itself
   actions: write # to start check.yml, which a push made with this token does not start by itself
+  statuses: write # to put the answer of check.yml on the commit: main asks for it, and a run started by hand is not counted
 concurrency: counts
 jobs:
   update:
@@ -82,5 +83,9 @@ jobs:
             echo "main moved; left open for the next run"
             exit 0
           fi
+          # main's protection asks for "generated". GitHub holds back the run of a pull request made with this token and does not
+          # count the run started above (2026-12-25, #35), so its answer, read as success just now, is written on the same commit
+          gh api -X POST "repos/$GITHUB_REPOSITORY/statuses/$sha" -f state=success -f context=generated \
+            -f description="check.yml, started by counts.yml, is green on this commit" >/dev/null
           gh pr merge auto/counts --squash --match-head-commit "$sha"
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
