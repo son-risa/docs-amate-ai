@@ -71,8 +71,10 @@ def concerns(old: dict, new: dict) -> list:
     """Why a person must look before the new numbers go out."""
     out = []
     for sid, n in new.items():
-        for f in ("active", "with_target", "targets"):
+        for f in FIELDS:
             a, b = old[sid][f], n[f]
+            if b == a:
+                continue
             if b == 0:
                 out.append(f"{sid}: {f} is 0 (was {a})")
             elif b < a * (1 - DROP):

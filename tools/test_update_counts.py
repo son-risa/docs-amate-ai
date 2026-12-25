@@ -64,6 +64,12 @@ class Update(unittest.TestCase):
         old = {"s": dict(ONE, active=100, with_target=100, targets=100)}
         self.assertEqual(u.concerns(old, {"s": dict(old["s"], active=90, targets=101)}), [])
         self.assertEqual(len(u.concerns(old, {"s": dict(old["s"], active=89, targets=0)})), 2)
+        for f in u.FIELDS:
+            many = {"s": dict.fromkeys(u.FIELDS, 100)}
+            for now in (0, 50, 89):
+                self.assertEqual(len(u.concerns(many, {"s": dict(many["s"], **{f: now})})), 1, (f, now))
+        none = {"s": dict(ONE, retired=0, candidate=0)}
+        self.assertEqual(u.concerns(none, none), [])
         self.assertIn("A person must look: s: targets is 0", u.report(old, {"s": dict(old["s"], targets=0)}, ["s: targets is 0"]))
 
 
