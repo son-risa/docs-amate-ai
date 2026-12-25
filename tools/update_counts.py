@@ -3,6 +3,7 @@
 
   python3 tools/update_counts.py --date YYYY-MM-DD [--report FILE]
   python3 tools/update_counts.py --only-counts BASE_DIR
+  python3 tools/update_counts.py --may-merge BASE_DIR
 
 The first form reads promises.json and mutations.json of every system in data/counts.json from the public
 repositories. If no number changed it writes nothing. If any ledger cannot be read or has a shape this file does not
@@ -13,6 +14,9 @@ fell by more than a tenth). Run tools/build.py afterwards to rebuild the pages.
 The second form compares this tree with BASE_DIR (a checkout of main) and exits 1 if anything other than the counts
 differs: a file other than data/counts.json and the two home pages, a character outside a counts span, a system added,
 removed or relinked.
+
+The third form answers whether this tree may go out without a person: only the counts differ from BASE_DIR, and no count
+became 0 or fell by more than a tenth. It reads the numbers themselves, not the pull request's title or text.
 """
 import argparse, json, re, sys, urllib.request
 from pathlib import Path
@@ -146,12 +150,30 @@ def other_changes(base: Path, root: Path) -> list:
     return bad
 
 
+def table(root: Path) -> dict:
+    return {s["id"]: {k: s[k] for k in FIELDS} for s in json.loads((root / "data/counts.json").read_text())["systems"]}
+
+
+def stops(base: Path, root: Path) -> list:
+    """Why this tree must not be merged without a person."""
+    bad = other_changes(base, root)
+    if bad:
+        return ["changed outside the counts: " + ", ".join(bad)]
+    old, new = table(base), table(root)
+    return concerns(old, new) if new != old else ["no number changed"]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--date")
     ap.add_argument("--report", type=Path)
     ap.add_argument("--only-counts", type=Path, metavar="BASE_DIR")
+    ap.add_argument("--may-merge", type=Path, metavar="BASE_DIR")
     a = ap.parse_args()
+    if a.may_merge:
+        why = stops(a.may_merge.resolve(), ROOT)
+        print("A person must look: " + "; ".join(why) if why else "may be merged without a person")
+        return 1 if why else 0
     if a.only_counts:
         bad = other_changes(a.only_counts.resolve(), ROOT)
         print("changed outside the counts: " + ", ".join(bad) if bad else "only the counts changed")

@@ -100,6 +100,30 @@ class OnlyCounts(unittest.TestCase):
             self.assertEqual(u.other_changes(u.ROOT, t), ["new.html", "top.js"])
 
 
+class MayMerge(unittest.TestCase):
+    def stops(self, field, value, *edits) -> list:
+        with tempfile.TemporaryDirectory() as d:
+            t = tree(d)
+            f = t / "data/counts.json"
+            data = json.loads(f.read_text())
+            data["systems"][0][field] = value(data["systems"][0][field])
+            f.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
+            for e in edits:
+                edit(t / e[0], *e[1:])
+            return u.stops(u.ROOT, t)
+
+    def test_a_small_change_may_go(self):
+        self.assertEqual(self.stops("targets", lambda n: n + 3), [])
+
+    def test_the_rest_waits_for_a_person(self):
+        for field in u.FIELDS:
+            if json.loads((u.ROOT / "data/counts.json").read_text())["systems"][0][field]:
+                self.assertEqual(len(self.stops(field, lambda n: 0)), 1, field)
+        self.assertEqual(len(self.stops("targets", lambda n: n // 2)), 1)
+        self.assertEqual(self.stops("targets", lambda n: n), ["no number changed"])
+        self.assertIn("README.md", self.stops("targets", lambda n: n + 3, ("README.md", "docs", "doc"))[0])
+
+
 class Table(unittest.TestCase):
     def test_cells(self):
         self.assertEqual(build.promise_cell("en", ONE), "2 active (1 retired, 1 candidate, 4 in all)")
