@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Tests of tools/update_counts.py and the counts table. No network: python3 tools/test_update_counts.py"""
-import json, shutil, sys, tempfile, unittest
+import http.client, io, json, shutil, sys, tempfile, unittest, urllib.error
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build, update_counts as u
@@ -28,11 +29,35 @@ class Count(unittest.TestCase):
     def test_counts_states_and_active_promises_with_a_target(self):
         self.assertEqual(u.count("r", P, M), ONE)
 
+    def test_a_candidate_turned_down_is_in_no_promise_number(self):
+        self.assertEqual(u.count("r", dict(P, **{"A-5": {"state": "rejected"}}), M + [{"promise": "A-5"}]), dict(ONE, targets=4))
+
     def test_unknown_shape_is_an_error(self):
         for p, m in (({"A": {"state": "odd"}}, []), ({"A": 1}, []), ([], []), ({}, {}), ({}, [1]),
                      ({"A": {"state": ["active"]}}, []), ({}, [{"promise": 1}]), ({}, [{"promise": [[]]}])):
             with self.assertRaises(u.LedgerError):
                 u.count("r", p, m)
+
+
+class Fetch(unittest.TestCase):
+    def read(self, *answers):
+        """What fetch gives when the reads answer in this order, and how many reads and waits it made."""
+        with mock.patch.object(u.urllib.request, "urlopen", side_effect=list(answers)) as o, mock.patch.object(u.time, "sleep") as s:
+            try:
+                got = u.fetch("r", "promises")
+            except u.LedgerError:
+                got = "error"
+            return got, o.call_count, s.call_count
+
+    def test_a_passing_failure_is_read_again_and_any_other_is_not(self):
+        status = lambda code: urllib.error.HTTPError("u", code, "x", {}, None)
+        good = lambda: io.BytesIO(b'{"a": 1}')
+        self.assertEqual(self.read(status(503), good()), ({"a": 1}, 2, 1))
+        self.assertEqual(self.read(urllib.error.URLError("reset"), TimeoutError(), good()), ({"a": 1}, 3, 2))
+        self.assertEqual(self.read(status(503), status(503), status(503), good()), ("error", 3, 2))
+        self.assertEqual(self.read(http.client.IncompleteRead(b"{"), good()), ({"a": 1}, 2, 1))
+        self.assertEqual(self.read(status(404), good()), ("error", 1, 0))
+        self.assertEqual(self.read(io.BytesIO(b"{"), good()), ("error", 1, 0))
 
 
 class Update(unittest.TestCase):
