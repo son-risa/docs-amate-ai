@@ -1,6 +1,6 @@
 {
  "_about": "The counts table of the home pages. tools/update_counts.py rewrites the numbers and the date from the public ledgers once a day; edit the names and what each system keeps by hand. Then run: python3 tools/build.py",
- "counted": "2026-12-25",
+ "counted": "2026-12-26",
  "systems": [
   {
    "id": "amate",
@@ -10,11 +10,11 @@
     "en": "The AI app's code (the parts that must always act the same way, such as permissions and records)",
     "ja": "AI アプリのコード（権限や記録など、いつも同じに動くべき所）"
    },
-   "active": 1055,
+   "active": 1455,
    "retired": 109,
    "candidate": 0,
-   "with_target": 1052,
-   "targets": 3602
+   "with_target": 1451,
+   "targets": 4746
   },
   {
    "id": "rust-idp",
@@ -42,7 +42,7 @@
    "retired": 1,
    "candidate": 0,
    "with_target": 256,
-   "targets": 1069
+   "targets": 1071
   },
   {
    "id": "vicara",
@@ -52,11 +52,11 @@
     "en": "vicara itself",
     "ja": "vicara 自身"
    },
-   "active": 810,
-   "retired": 190,
-   "candidate": 1,
-   "with_target": 524,
-   "targets": 1716
+   "active": 821,
+   "retired": 193,
+   "candidate": 0,
+   "with_target": 535,
+   "targets": 1739
   },
   {
    "id": "amate-apple",
@@ -66,11 +66,11 @@
     "en": "The iPhone and Mac apps",
     "ja": "iPhone と Mac のアプリ"
    },
-   "active": 59,
+   "active": 69,
    "retired": 0,
    "candidate": 0,
-   "with_target": 25,
-   "targets": 46
+   "with_target": 69,
+   "targets": 98
   },
   {
    "id": "req-tools",
@@ -80,11 +80,11 @@
     "en": "The tools for requirements and promises",
     "ja": "要件と約束の道具"
    },
-   "active": 51,
+   "active": 83,
    "retired": 0,
    "candidate": 0,
-   "with_target": 51,
-   "targets": 109
+   "with_target": 83,
+   "targets": 224
   }
  ]
 }
