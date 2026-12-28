@@ -1,6 +1,6 @@
 {
  "_about": "The counts table of the home pages. tools/update_counts.py rewrites the numbers and the date from the public ledgers once a day; edit the names and what each system keeps by hand. Then run: python3 tools/build.py",
- "counted": "2026-12-28",
+ "counted": "2026-12-29",
  "systems": [
   {
    "id": "amate",
@@ -10,11 +10,11 @@
     "en": "The AI app's code (the parts that must always act the same way, such as permissions and records)",
     "ja": "AI アプリのコード（権限や記録など、いつも同じに動くべき所）"
    },
-   "active": 1540,
+   "active": 1553,
    "retired": 188,
    "candidate": 0,
-   "with_target": 1536,
-   "targets": 5146
+   "with_target": 1549,
+   "targets": 5199
   },
   {
    "id": "rust-idp",
@@ -24,11 +24,11 @@
     "en": "Passkey sign-in",
     "ja": "パスキーのサインイン"
    },
-   "active": 171,
+   "active": 172,
    "retired": 3,
    "candidate": 0,
-   "with_target": 171,
-   "targets": 229
+   "with_target": 172,
+   "targets": 233
   },
   {
    "id": "maynae",
@@ -38,11 +38,11 @@
     "en": "The gates for AI agents",
     "ja": "AI エージェントの門"
    },
-   "active": 265,
-   "retired": 2,
+   "active": 280,
+   "retired": 5,
    "candidate": 0,
-   "with_target": 265,
-   "targets": 1128
+   "with_target": 280,
+   "targets": 1213
   },
   {
    "id": "vicara",
@@ -52,11 +52,11 @@
     "en": "vicara itself",
     "ja": "vicara 自身"
    },
-   "active": 866,
-   "retired": 200,
+   "active": 886,
+   "retired": 202,
    "candidate": 0,
-   "with_target": 576,
-   "targets": 2034
+   "with_target": 596,
+   "targets": 2127
   },
   {
    "id": "amate-apple",
@@ -66,11 +66,11 @@
     "en": "The iPhone and Mac apps",
     "ja": "iPhone と Mac のアプリ"
    },
-   "active": 69,
+   "active": 74,
    "retired": 0,
    "candidate": 0,
-   "with_target": 69,
-   "targets": 98
+   "with_target": 74,
+   "targets": 108
   },
   {
    "id": "req-tools",
@@ -80,11 +80,11 @@
     "en": "The tools for requirements and promises",
     "ja": "要件と約束の道具"
    },
-   "active": 89,
+   "active": 101,
    "retired": 0,
    "candidate": 0,
-   "with_target": 89,
-   "targets": 267
+   "with_target": 101,
+   "targets": 358
   }
  ]
 }
