@@ -135,14 +135,14 @@
     <p>Wherever we check by breaking on purpose today (world one, AMATE's code in world two, and the gates in world three), we use vicara's mutation testing. For a promise, the ledger records mutation targets ("break this, and this test should turn red"), and vicara's tools break the code on purpose, one place at a time, to see whether the test really turns red.</p>
     <div class="scroll"><table>
       <tr><th>System</th><th>What it keeps</th><th>Promises</th><th>Active promises with a target</th><th>Mutation targets</th></tr>
-<!--gen:counts-rows-->      <tr><td><a href="https://github.com/son-risa/amate/tree/main/.vicara/ledger">AMATE</a></td><td>The AI app's code (the parts that must always act the same way, such as permissions and records)</td><td>1,576 active (188 retired, 1,764 in all)</td><td>1,572</td><td>5,335</td></tr>
-      <tr><td><a href="https://github.com/son-risa/rust-idp/tree/main/.vicara/ledger">rust-idp</a></td><td>Passkey sign-in</td><td>172 active (3 retired, 175 in all)</td><td>172</td><td>233</td></tr>
-      <tr><td><a href="https://github.com/son-risa/maynae/tree/main/.vicara/ledger">maynae</a></td><td>The gates for AI agents</td><td>312 active (10 retired, 322 in all)</td><td>312</td><td>1,303</td></tr>
-      <tr><td><a href="https://github.com/son-risa/vicara/tree/main/.vicara/ledger">vicara</a></td><td>vicara itself</td><td>894 active (265 retired, 1,159 in all)</td><td>577</td><td>2,087</td></tr>
+<!--gen:counts-rows-->      <tr><td><a href="https://github.com/son-risa/amate/tree/main/.vicara/ledger">AMATE</a></td><td>The AI app's code (the parts that must always act the same way, such as permissions and records)</td><td>1,578 active (188 retired, 1,766 in all)</td><td>1,574</td><td>5,357</td></tr>
+      <tr><td><a href="https://github.com/son-risa/rust-idp/tree/main/.vicara/ledger">rust-idp</a></td><td>Passkey sign-in</td><td>175 active (3 retired, 178 in all)</td><td>175</td><td>244</td></tr>
+      <tr><td><a href="https://github.com/son-risa/maynae/tree/main/.vicara/ledger">maynae</a></td><td>The gates for AI agents</td><td>329 active (10 retired, 339 in all)</td><td>329</td><td>1,358</td></tr>
+      <tr><td><a href="https://github.com/son-risa/vicara/tree/main/.vicara/ledger">vicara</a></td><td>vicara itself</td><td>892 active (276 retired, 1,168 in all)</td><td>615</td><td>2,123</td></tr>
       <tr><td><a href="https://github.com/son-risa/amate-apple/tree/main/.vicara/ledger">amate-apple</a></td><td>The iPhone and Mac apps</td><td>82 active</td><td>82</td><td>124</td></tr>
-      <tr><td><a href="https://github.com/son-risa/req-tools/tree/main/.vicara/ledger">req-tools</a></td><td>The tools for requirements and promises</td><td>192 active</td><td>192</td><td>644</td></tr><!--/gen-->
+      <tr><td><a href="https://github.com/son-risa/req-tools/tree/main/.vicara/ledger">req-tools</a></td><td>The tools for requirements and promises</td><td>193 active</td><td>193</td><td>654</td></tr><!--/gen-->
     </table></div>
-    <p>We counted these on <!--gen:counts-date-->January 1, 2027<!--/gen-->, in each repo's public ledger (<code>.vicara/ledger/</code>). Each system name opens its ledger. Not every promise has a target yet.</p>
+    <p>We counted these on <!--gen:counts-date-->January 2, 2027<!--/gen-->, in each repo's public ledger (<code>.vicara/ledger/</code>). Each system name opens its ledger. Not every promise has a target yet.</p>
     <p>Mutation testing shows whether the watch over each promise works. If a test does not notice a break (a surviving mutant), that promise is not being watched. The table counts promises and targets; it does not show how many targets turned red. We have not yet measured whether defects actually went down.</p>
     <p class="actions"><a class="button primary" href="/vicara/">vicara (break to check)</a></p>
   </section>
